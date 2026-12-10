@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kırmaksan · Yön karşılaştırması</title>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Onest,system-ui,sans-serif;background:#f4f5f6;color:#111417;padding:48px 32px}
+.wrap{max-width:1360px;margin:0 auto}
+h1{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em}
+.lead{margin-top:12px;color:#5d646b;max-width:46rem;line-height:1.6}
+.yon{margin-top:64px;display:grid;grid-template-columns:1fr 220px;gap:24px;align-items:start}
+.yon h2{grid-column:1/-1;font-size:1.6rem;letter-spacing:-.02em}
+.yon p{grid-column:1/-1;color:#5d646b;line-height:1.6;max-width:60rem}
+.yon img{width:100%;display:block;border-radius:16px;box-shadow:0 20px 50px -24px rgba(0,0,0,.35)}
+.yon a{display:inline-flex;margin-top:4px;height:44px;align-items:center;padding:0 20px;border-radius:999px;background:#111417;color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:background-color .16s}
+.yon a:hover{background:#e10600}
+@media (max-width:800px){.yon{grid-template-columns:1fr}.yon img.m{max-width:220px}}
+</style>
+</head>
+<body><div class="wrap">
+<h1>Kırmaksan, hero yön karşılaştırması</h1>
+<p class="lead">Üç yönde aynı başlık, aynı metin ve canlı siteden alınan gerçek görseller kullanıldı. Fark yalnızca ton, yerleşim ve imza öğesinde. Solda 1440px, sağda 375px görünüm var. Canlı mock'u açıp inceleyebilirsiniz.</p>
+
+<section class="yon">
+<h2>A · Fabrika gecesi (koyu, sinematik)</h2>
+<p>Fabrika binası tam ekran ve koyu perde altında. Vurgu rengi zeytinyağı altını, dolgu rengi logo kırmızısı. Altta kapasite şeridi var, son hücresi kırmızı teklif hücresi. Referanslar: WEIMA, OneTech.</p>
+<img src="ekran/yon-a-1440.jpg" alt="Yön A, 1440px"><img class="m" src="ekran/yon-a-375.jpg" alt="Yön A, 375px">
+<div><a href="yon-a.html">Mock'u aç</a></div>
+</section>
+
+<section class="yon">
+<h2>B · Mühendislik çizimi (açık çelik, önerilen)</h2>
+<p>Çelik-beyaz zemin ve ince ızgara. İmza öğesi <b>kapasite seçici</b>: 40 / 120 / 400 ton seçildikçe gerçek hat render'ı değişiyor (mock'ta tıklanabilir). Render'ların gri zemini bu tona doğal olarak oturuyor. Referanslar: Mecha, Euroinox, Cly-Del.</p>
+<img src="ekran/yon-b-1440.jpg" alt="Yön B, 1440px"><img class="m" src="ekran/yon-b-375.jpg" alt="Yön B, 375px">
+<div><a href="yon-b.html">Mock'u aç</a></div>
+</section>
+
+<section class="yon">
+<h2>C · Edremit zeytinliği (sıcak, nötr)</h2>
+<p>Krem zemin ve koyu zeytin yeşili. Bina fotoğrafının üzerine binen fuar kartı ve alttan yükselen yeşil bant var. Firma hikâyesi ve yerellik öne çıkıyor. Referanslar: Frantoio Cavalli, Olymp.</p>
+<img src="ekran/yon-c-1440.jpg" alt="Yön C, 1440px"><img class="m" src="ekran/yon-c-375.jpg" alt="Yön C, 375px">
+<div><a href="yon-c.html">Mock'u aç</a></div>
+</section>
+</div></body>
+</html>
