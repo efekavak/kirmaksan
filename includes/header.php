@@ -1,109 +1,124 @@
 <?php
-/**
- * Header — logo solda, menü ortada (Tesisler ve Makineler mega menü), sağda telefon + "Teklif alın" (kırmızı).
- * Boy sabit; kayınca yalnız gölge eklenir (titreme dersi). Mega menü solid beyaz.
- * 1100px altında menü düğmesi + soldan tam genişlik çekmece.
- * Mega menü tetikleyicisi hub sayfasına giden bağlantıdır (JS yoksa oraya gider); JS onu açılır düğme yapar (data-mega-ac).
- */
-$site      = km_site();
-$tesisler  = km_tesisler();
-$makineler = km_makineler();
+/* Header: yüzen beyaz kart (2026-12-11): solda büyük harf menü, ortada logo, sağda dil seçici + telefon + sade kırmızı Teklif Al.
+   Kurumsal → küçük açılır liste, Ürünler → sade mega menü. Mobilde menü düğmesi soldan çekmece açar. */
+$tesisler  = URUN_GRUPLARI['tesisler'];
+$makineler = URUN_GRUPLARI['makineler'];
 ?>
-<header class="hdr" data-hdr>
-  <div class="kap hdr__ic">
-    <a class="hdr__logo" href="<?= e(url('')) ?>" aria-label="Kırmaksan ana sayfa">
-      <img src="<?= e(asset($site['logo'])) ?>" alt="Kırmaksan" width="188" height="91">
-    </a>
+<header class="ust" data-ust>
+  <div class="ust-serit">
+    <div class="ust-serit-ic">
+      <button class="ust-menu-btn" type="button" aria-expanded="false" aria-controls="cekmece" data-cekmece-ac>
+        <span class="ust-menu-cizgi" aria-hidden="true"></span>
+        <span class="gizli">Menüyü aç</span>
+      </button>
 
-    <nav class="nav" aria-label="Ana menü">
-      <ul class="nav__liste">
-        <?php foreach (km_menu() as $oge): ?>
-        <?php if (!empty($oge['mega'])): ?>
-        <li class="nav__mega" data-mega>
-          <a class="nav__a" href="<?= e(url($oge['href'])) ?>" data-mega-ac aria-controls="mega-<?= e($oge['mega']) ?>"<?= etkin($oge['href']) ? ' aria-current="page"' : '' ?>><?= e($oge['ad']) ?><?php partial('ikon', ['ad' => 'asagi']); ?></a>
-          <div class="mega" id="mega-<?= e($oge['mega']) ?>" hidden>
-            <div class="kap mega__ic">
-              <?php if ($oge['mega'] === 'tesisler'): ?>
-              <ul class="mega__kartlar">
-                <?php foreach ($tesisler as $yol => $tesis): ?>
-                <li>
-                  <a class="mega__kart" href="<?= e(url($yol)) ?>">
-                    <?php if ($tesis['gorsel']): ?><span class="mega__resim"><?= gorsel($tesis['gorsel'], $tesis['ad']) ?></span><?php else: /* gerçek görsel yok: yazı karosu (boş kutu ya da sahte görsel değil) */ ?><span class="mega__resim mega__resim--yazi" aria-hidden="true"><?= e($tesis['karo'] ?? $tesis['ad']) ?></span><?php endif; ?>
-                    <strong><?= e($tesis['ad']) ?></strong>
-                    <span class="sayi"><?= e($tesis['kapasite']) ?></span>
-                    <small><?= e($tesis['ozet']) ?></small>
-                  </a>
-                </li>
-                <?php endforeach; ?>
-              </ul>
-              <aside class="mega__yan">
-                <p class="mega__yan-h">Günde kaç ton zeytin işleyeceksiniz?</p>
-                <p>Kapasitenizi söyleyin, size uygun hattı ve yerleşimi birlikte planlayalım.</p>
-                <a class="mega__hepsi" href="<?= e(url('zeytinyagi-tesisleri')) ?>">Bütün tesisler<?php partial('ikon', ['ad' => 'ok']); ?></a>
-                <a class="mega__hepsi" href="<?= e(url('muhendislik')) ?>">Proje ve ruhsat<?php partial('ikon', ['ad' => 'ok']); ?></a>
-                <?php partial('buton', ['metin' => 'Teklif alın', 'href' => 'iletisim', 'tur' => 'koyu', 'ok' => true]); ?>
-              </aside>
-              <?php else: ?>
-              <ul class="mega__satirlar">
-                <?php foreach ($makineler as $yol => $makine): ?>
-                <li>
-                  <a class="mega__satir" href="<?= e(url($yol)) ?>">
-                    <?php if ($makine['gorsel']): ?><span class="mega__resim"><?= gorsel($makine['gorsel'], $makine['ad']) ?></span><?php else: ?><span class="mega__resim mega__resim--yazi" aria-hidden="true"><?= e($makine['karo'] ?? $makine['ad']) ?></span><?php endif; ?>
-                    <span><strong><?= e($makine['ad']) ?></strong><small><?= e($makine['ozet']) ?></small></span>
-                  </a>
-                </li>
-                <?php endforeach; ?>
-              </ul>
-              <aside class="mega__yan">
-                <p class="mega__yan-h">Servis ve yedek parça</p>
-                <p>Sezon öncesi bakım, arıza, revizyon ve orijinal yedek parça için arayın.</p>
-                <a class="mega__tel" href="<?= e(tel_href($site['telefon'])) ?>"><?php partial('ikon', ['ad' => 'telefon']); ?><?= e($site['telefon']) ?></a>
-                <a class="mega__hepsi" href="<?= e(url('makineler')) ?>">Bütün makineler<?php partial('ikon', ['ad' => 'ok']); ?></a>
-                <a class="mega__hepsi" href="<?= e(url('servis')) ?>">Servis talebi<?php partial('ikon', ['ad' => 'ok']); ?></a>
-              </aside>
-              <?php endif; ?>
-            </div>
-          </div>
-        </li>
-        <?php else: ?>
-        <li><a class="nav__a" href="<?= e(url($oge['href'])) ?>"<?= etkin($oge['href']) ? ' aria-current="page"' : '' ?>><?= e($oge['ad']) ?></a></li>
-        <?php endif; ?>
-        <?php endforeach; ?>
-      </ul>
-    </nav>
+      <nav class="ust-menu" aria-label="Ana menü">
+        <ul>
+          <?php foreach (MENU as $m): ?>
+            <?php if ($m['tur'] === 'mega'): ?>
+              <li><a href="<?= url($m['yol']) ?>" data-mega-ac aria-haspopup="true" aria-expanded="false"><?= e($m['ad']) ?><?= ikon('asagi', 'ikon menu-ok') ?></a></li>
+            <?php elseif ($m['tur'] === 'acilir'): ?>
+              <li class="menu-acilir" data-acilir>
+                <a href="<?= url($m['yol']) ?>" aria-haspopup="true" aria-expanded="false"><?= e($m['ad']) ?><?= ikon('asagi', 'ikon menu-ok') ?></a>
+                <ul class="acilir">
+                  <?php foreach ($m['alt'] as $a): ?>
+                    <li><a href="<?= url($a['yol']) ?>"><?= e($a['ad']) ?><?= ikon('sag') ?></a></li>
+                  <?php endforeach; ?>
+                </ul>
+              </li>
+            <?php else: ?>
+              <li><a href="<?= url($m['yol']) ?>" data-mega-kapat-uzerine><?= e($m['ad']) ?></a></li>
+            <?php endif; ?>
+          <?php endforeach; ?>
+        </ul>
+      </nav>
 
-    <div class="hdr__sag">
-      <a class="hdr__tel" href="<?= e(tel_href($site['telefon'])) ?>" aria-label="Telefon: <?= e($site['telefon']) ?>"><?php partial('ikon', ['ad' => 'telefon']); ?><span><?= e($site['telefon']) ?></span></a>
-      <span class="hdr__cta"><?php partial('buton', ['metin' => 'Teklif alın', 'href' => 'iletisim', 'tur' => 'birincil']); ?></span>
-      <button class="hdr__menu" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="cekmece" data-cekmece-ac><?php partial('ikon', ['ad' => 'menu']); ?></button>
+      <a class="ust-logo" href="<?= url() ?>" aria-label="Kırmaksan ana sayfa">
+        <img src="<?= asset('assets/logo/kirmaksan.png') ?>" alt="Kırmaksan" width="188" height="91">
+      </a>
+
+      <div class="ust-sag">
+        <div class="dil menu-acilir" data-acilir>
+          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Dil seçimi: Türkçe">TR<?= ikon('asagi', 'ikon menu-ok') ?></button>
+          <ul class="acilir dil-liste">
+            <?php foreach (DILLER as $d): ?>
+              <li><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+        <a class="ust-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><span><?= e(SITE['tel']) ?></span></a>
+        <a class="btn btn-kirmizi ust-teklif" href="<?= url('iletisim') ?>">Teklif Al</a>
+      </div>
+    </div>
+  </div>
+
+  <?php /* ---------- Ürünler mega menüsü (masaüstü): sade iki liste + kısa iletişim kolonu ---------- */ ?>
+  <div class="mega" id="mega" data-mega>
+    <div class="kap mega-kutu">
+      <?php foreach ([$tesisler, $makineler] as $grup): ?>
+        <div class="mega-kolon">
+          <p class="mega-etiket"><?= e($grup['ad']) ?></p>
+          <ul>
+            <?php foreach ($grup['urunler'] as $u): ?>
+              <li><a href="<?= url($u['yol']) ?>"><span><?= e($u['ad']) ?></span><small><?= e($u['ozellik']) ?></small></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+      <?php endforeach; ?>
+      <div class="mega-yan">
+        <p>Kapasitenizi söyleyin, hattı birlikte çizelim.</p>
+        <a class="mega-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
+        <a class="mega-tumu" href="<?= url('urunler') ?>">Tüm ürünler<?= ikon('sag') ?></a>
+      </div>
     </div>
   </div>
 </header>
+<div class="mega-perde" data-mega-perde></div>
 
-<div class="cekmece" id="cekmece" hidden data-cekmece>
-  <div class="cekmece__ust">
-    <img src="<?= e(asset($site['logo'])) ?>" alt="Kırmaksan" width="188" height="91">
-    <button class="hdr__menu" type="button" aria-label="Menüyü kapat" data-cekmece-kapat><?php partial('ikon', ['ad' => 'kapat']); ?></button>
+<?php /* ---------- Mobil çekmece ---------- */ ?>
+<div class="cekmece" id="cekmece" data-cekmece aria-label="Site menüsü">
+  <div class="cekmece-ust">
+    <a class="ust-logo" href="<?= url() ?>" aria-label="Kırmaksan ana sayfa">
+      <img src="<?= asset('assets/logo/kirmaksan.png') ?>" alt="Kırmaksan" width="188" height="91">
+    </a>
+    <button class="cekmece-kapat" type="button" data-cekmece-kapat><?= ikon('kapat') ?><span class="gizli">Menüyü kapat</span></button>
   </div>
-  <nav class="cekmece__nav" aria-label="Mobil menü">
-    <?php foreach (km_menu() as $oge): ?>
-    <?php if (!empty($oge['mega'])): ?>
-    <details class="cekmece__grup">
-      <summary><?= e($oge['ad']) ?><?php partial('ikon', ['ad' => 'asagi']); ?></summary>
-      <a class="cekmece__alt" href="<?= e(url($oge['href'])) ?>">Bütün <?= e(mb_strtolower($oge['ad'], 'UTF-8')) ?></a>
-      <?php foreach ($oge['mega'] === 'tesisler' ? $tesisler : $makineler as $yol => $alt): ?>
-      <a class="cekmece__alt" href="<?= e(url($yol)) ?>"><span><?= e($alt['ad']) ?></span><?php if (!empty($alt['kapasite'])): ?><span class="sayi"><?= e($alt['kapasite']) ?></span><?php endif; ?></a>
-      <?php endforeach; ?>
-    </details>
-    <?php else: ?>
-    <a href="<?= e(url($oge['href'])) ?>"<?= etkin($oge['href']) ? ' aria-current="page"' : '' ?>><?= e($oge['ad']) ?></a>
-    <?php endif; ?>
+  <nav aria-label="Mobil menü">
+    <?php foreach (MENU as $m): ?>
+      <?php if ($m['tur'] === 'link'): ?>
+        <a class="cek-baslik" href="<?= url($m['yol']) ?>"><?= e($m['ad']) ?></a>
+      <?php else: ?>
+        <div class="cek-oge" data-akordeon>
+          <button class="cek-baslik" type="button" aria-expanded="false"><?= e($m['ad']) ?><?= ikon('asagi', 'ikon cek-ok') ?></button>
+          <div class="cek-liste"><div>
+            <?php if ($m['tur'] === 'mega'): ?>
+              <?php foreach ([$tesisler, $makineler] as $g): ?>
+                <p class="mega-etiket"><?= e($g['ad']) ?></p>
+                <ul>
+                  <?php foreach ($g['urunler'] as $u): ?>
+                    <li><a href="<?= url($u['yol']) ?>"><span><?= e($u['ad']) ?></span><small><?= e($u['ozellik']) ?></small></a></li>
+                  <?php endforeach; ?>
+                </ul>
+              <?php endforeach; ?>
+            <?php else: ?>
+              <ul>
+                <?php foreach ($m['alt'] as $a): ?>
+                  <li><a href="<?= url($a['yol']) ?>"><span><?= e($a['ad']) ?></span></a></li>
+                <?php endforeach; ?>
+              </ul>
+            <?php endif; ?>
+          </div></div>
+        </div>
+      <?php endif; ?>
     <?php endforeach; ?>
-    <a href="<?= e(url('blog')) ?>">Blog</a>
-    <a href="<?= e(url('iletisim')) ?>">İletişim</a>
   </nav>
-  <div class="cekmece__alt-bilgi">
-    <?php partial('buton', ['metin' => 'Teklif alın', 'href' => 'iletisim', 'tur' => 'birincil', 'ok' => true]); ?>
-    <?php partial('buton', ['metin' => $site['telefon'], 'href' => tel_href($site['telefon']), 'tur' => 'hayalet', 'ikon' => 'telefon']); ?>
+  <div class="cekmece-alt">
+    <div class="cek-dil"><?php foreach (DILLER as $d): ?><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['kod']) ?></a><?php endforeach; ?></div>
+    <a class="cek-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
+    <div class="mega-alt-eylem">
+      <a class="btn btn-cizgili mega-wa" href="https://wa.me/<?= SITE['wa_href'] ?>" target="_blank" rel="noopener"><?= ikon('whatsapp') ?>WhatsApp</a>
+      <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
+    </div>
   </div>
 </div>
+

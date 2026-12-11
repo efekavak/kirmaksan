@@ -1,78 +1,104 @@
-# Kırmaksan — Proje durumu
+# Kırmaksan — durum
 
-Son güncelleme: 10.12.2026. Adım 5 tamamlandı: tasarım sözleşmesi yazıldı. Sırada Adım 6, ortak bileşenler.
+## Kilitli kararlar (2026-12-10)
+- Yön: **C Hibrit** — koyu hero, açık gövde, koyu bantlar.
+- Header (2026-12-11): yüzen beyaz kart (6px köşe, hep beyaz), üst şerit yok. Solda büyük harf menü, ORTADA logo, sağda dil seçici (TR/EN açılır liste) + telefon simgesi + sade tek renk kırmızı Teklif Al. Mobil: solda menü düğmesi, ortada logo, sağda Teklif Al; dil seçimi çekmecenin altında.
+- Header kayınca tam genişlik bar (köşesiz, ince alt çizgi); en üstte yüzen kart.
+- Sadeleştirme (2026-12-11): hero yüzen kapasite kartı, hizmet/blog kartlarındaki kırmızı ok kutuları, cam buton kaldırıldı; hero ikinci eylemi yazı bağlantısı; rakam birimleri, tesis kapasite etiketleri ve SSS artı işareti kırmızıdan nötre alındı. Kırmızı yalnız ana butonlarda.
+- RENK (2026-12-11): site yalnız BEYAZ, SİYAH, KIRMIZI. Gri zemin/dolgu yok (bantlar beyaz/siyah, aynı renk yan yana gelince ince çizgi). İkincil metin siyahın açık tonu. Kırmızı NADİR: yalnız header ve slider'daki Teklif Al butonu + logo; diğer butonlar siyah (açık zeminde) / beyaz (koyu zeminde); hover'lar kırmızı değil.
+- Header kararı (2026-12-11): her durumda TAM GENİŞLİK beyaz bar (yüzen kart kaldırıldı), altında ince çizgi; logo ortada, solda menü, sağda dil + telefon + Teklif Al.
+- GÖRSEL KURALI (2026-12-11): yapay zekâ görsellerinde İNSAN KESİNLİKLE OLMAYACAK. hero.jpg, uretim.jpg, servis.jpg, projelendirme.jpg insansız olarak yeniden üretildi (2026-12-11, Magnific, toplam 330 kredi).
+- Hakkımızda (2026-12-11): "Basamaklı" seçildi — metin solda, sağda biri büyük biri küçük iki görsel (dekantor.jpg + zeytin-bant.jpg); mobilde görseller üstte.
+- Footer üstü kapanış (2026-12-11): koyu footer içinde başlık + kısa metin solda, WhatsApp (beyaz) + telefon (çizgili) sağda, altında ince çizgi.
+- GENEL YÖN (2026-12-11): site genelinde MİNİMAL çizgi — süs, çift renkli/iç içe buton, ağır kutu ve gereksiz öğe yok; her yeni alan sade tutulur.
+- [ ] Diller (mevcut siteden): TR, AR (Arapça, sağdan sola düzen gerekecek), GR (Yunanca). AR/GR sayfaları yok, şimdilik ana sayfaya düşer; iç sayfalarla birlikte çeviri yapılacak.
+- Site içerik genişliği **1400px** (`--kap`, yan boşluklar hariç; geniş ekranda 1400px içerik) — 2026-12-10 (1200 ve 1440 dahil denendi).
+- Başlıklarda kelime başları büyük ("Projeden Hasada, Tek Elden." — iki satır); bağlaçlar (ve, ile) küçük.
+- Köşe yuvarlığı sitede en fazla **6px** (butonlar dahil, hap/yuvarlak şekil yok).
+- Vurgu: **logo kırmızısı** (`--marka #e30000` dolgu, koyu zeminde metin `--marka-acik #ff4d4d`). Eski sitenin yeşili kullanılmaz.
+- Font: Onest (latin + latin-ext, yerel).
+- Görseller: müşteri gerçek fotoğrafları + Magnific yapay zekâ üretimi (maliyet önceden söylenir).
+- Altyapı: PHP (app/veri.php tek içerik kaynağı), sonra panel. Plesk'e kurulacak.
+- Referanslardan ALINMAYACAK: paket/fiyat bölümü (VoltPro), 01/02 numara rozetleri, başlık üstü etiketler, kayan logo şeridi.
 
-Adımlar ve kontroller [CALISMA.md](CALISMA.md) içinde. Bu dosya kilitlenen kararları ve yapılan işin tarihli kaydını tutar. [AGENT_CONTRACT.md](AGENT_CONTRACT.md) içine giren her kural burada da yazılıdır.
+## Yapılanlar
+- [x] İskelet: index.php yönlendirici, app/ (yardimci, veri, ikon), includes/ (head, header), pages/anasayfa.php
+- [x] Header + Ürünler mega menüsü + mobil soldan çekmece (akordeon)
+- [x] Hero: 3 görselli zamanlı slider (6 sn, üzerine gelince durur, azaltılmış harekette otomatik geçiş yok), alt kısımda 3 zaman çubuğu; başlık beyaz ve küçültüldü (kırmızı vurgu kalktı), butonlar normal boy (2026-12-10). Görseller: hero.jpg, hero-2.jpg (dekantör), hero-3.jpg (renk ayırma).
+- [x] Hizmet kartları (hero altı): Projelendirme · Üretim ve kurulum · Servis — 3 görselli kart, Magnific görseller (projelendirme/uretim/servis.jpg). Rakam şeridi bunun altına alındı ve siyah zemine çevrildi (2026-12-10). Başlık solda, tek satır.
+- [x] Hizmet bölümü: "Üstte toplu" seçildi — sol sütunda başlık (iki satır), açıklama ve Teklif Al alt alta; başlığın üstü kartların üstüyle aynı hizada, sağda üç kart (2026-12-10).
+- [x] Rakam alanı (2026-12-11 güncel): başlık ve cümle kaldırıldı; tam genişlik koyu bant, alçaltıldı (dikey boşluk 48–72px), atölye görseli + %74 siyah perde, dikey çizgilerle ayrılmış dört rakam.
+- [x] Ana sayfanın kalan bölümleri (2026-12-10): Kapasitenize Göre Tesis (4 kart) · Makineler (görsel + 6 satırlık liste) · Servis (koyu, Tamir/Bakım/Revizyon/Yedek Parça) · Blog (eski sitedeki 3 yazı) · siyah iletişim kapanışı (footer ile birleşik). Hakkımızda hero'nun hemen altında (2026-12-10). Sıra (2026-12-10 düzenlendi): hero → hakkımızda → rakamlar → hizmetler → tesisler → servis → SSS → blog → iletişim + harita → footer. Ayrı kapanış bandı kaldırıldı (iletişim alanı footer üstünde aynı işi görüyor). Metinler eski siteden; Alfa Laval/distribütörlük teyit gelene kadar yazılmadı.
+- [x] Footer: logo, tesisler, makineler, kurumsal (Kariyer burada), iletişim + fabrika/ofis adresi, sosyal, unvan, Site Destek imzası (köşe 6px).
+- [x] Servis alanı: "Dört sütun" seçildi — üstte tek satır başlık (Sezon Boyunca Yanınızdayız.), sağda açıklama + Servis Talebi; altta dikey çizgili dört kalem (2026-12-10).
+- [x] Makineler bölümü kaldırıldı; yerine SSS (5 soru, cevaplar eski siteden) ve haritalı iletişim (fabrika konumu, Google Maps) geldi (2026-12-10).
+- [x] Renk ritmi: krem/bej kaldırıldı, ara bantlar nötr açık gri (#f4f4f5); koyu ve açık bantlar sırayla (blog gri bant + beyaz kartlar, iletişim beyaz), aynı renkte iki bölüm yan yana gelmez (2026-12-10).
+- [ ] Ana sayfa onayı → iç sayfalar (Hakkımızda, ürün sayfaları, Servis, Blog, İletişim, Kariyer, 404)
 
-## Kilitlenen kararlar
+## Eksik / müşteriden istenecek
+- Hakkımızda, tesis ve makine bölümlerinde görseller geçici olarak tekrar kullanılıyor (hero, dekantör, projelendirme); gerçek tesis/ekip fotoğrafları gelince değişecek.
+- Vektörel (SVG/AI) logo — eldeki PNG 188×91, retina ekranda bulanık. Koyu zemin için logodaki siyah dişli beyaza çevrildi (assets/logo/kirmaksan-acik.png).
+- Gerçek tesis/referans fotoğrafları (Alemizade, Anbarlıoğlu, Havran Tariş) yüksek çözünürlükte.
+- Alfa Laval yetkili temsilciliği teyidi.
 
-| Konu | Karar | Kaynak |
-|---|---|---|
-| Altyapı | PHP 8.2, `index.php` yönlendirici, build yok (Akyol / maikurumsal mimarisi). Panel ana sayfa onayından sonra | CALISMA 1.4 (varsayım, itiraz gelmedi) |
-| Yön | B · Mühendislik çizimi. Müşteri onayı bekleniyor | YON.md |
-| Palet | `--bg #EEF0F1` · `--bg-2 #E4E7E9` · `--surface #FFF` · `--render #D0D0D0` · `--fg #111417` · `--muted #5D646B` · `--dark #0B0C0E` · çizgiler alfa | YON.md §2 |
-| Vurgu | Logo kırmızısı `#E10600`, yalnız dolgu (yüzeyin yaklaşık %5'i). Yazı rengi olarak yalnız H1'deki tek vurgu kelimesinde. Koyu zeminde kırmızı yazı yok | YON.md §2 |
-| Yeşil | Mevcut sitedeki `#2E735F` kullanılmaz (müşteriye soruldu) | MUSTERI-TALEP.md |
-| Makine mavisi | Tanımlanmadı. Müşteri onay verirse sözleşmeye OVERRIDE olarak eklenir | MUSTERI-TALEP.md |
-| Font | Onest, tek aile, kendi sunucumuzda, latin + latin-ext, 400/500/600/700 | web_dizayn_efe |
-| Başlık sistemi | Bütün H2'ler `includes/bolum-baslik.php` ile. İç sayfalarda tek hero (`includes/sayfa-ust.php`). Eyebrow yok, başlık altında çizgi yok | AGENT_CONTRACT |
-| Butonlar | `rounded-full`, 52px. Birincil kırmızı (yalnız teklif ve iletişim), koyu, hayalet. Hover'da 2px yukarı, ok sağa | YON.md §5 |
-| Header | Solid zemin, boy sabit; kayınca yalnız zemin ve gölge değişir (titreme dersi). Mega menü solid beyaz. Mobilde soldan tam genişlik çekmece | YON.md §5 |
-| Koyu sahneler | Sayfa başına en fazla 2: üretim hattı ve kapanış + footer | YON.md §4 |
-| Hareket | Tek easing `cubic-bezier(.16,1,.3,1)`. Reveal: opacity + 24px, 700ms, bir kez. Mikro etkileşim 160ms. Hareket azaltma açıkken her şey kapanır | YON.md §7 |
-| Form | Odakta ve hover'da kenar, hale ve outline değişmez. Hata alanın altında kırmızı cümle. Ad alanında uydurma isim yok | web_dizayn_efe |
-| Bağlantı | Alt çizgi yok (hover dahil), yalnız renk | web_dizayn_efe |
-| Görsel | Önce firmanın kendi görselleri, sonra müşteriden gelecek saha fotoğrafları, sonra yapay zekâ görseli (maliyet önceden). Stok fotoğraf yok. Hover'da yakınlaşma yok | YON.md §8 |
-| Adresler | Uzantısız, sonda `/` yok. Blog yazıları kökte kalır. Eski adresler 301 ile yönlenir | .seokome/kelime-haritasi.md, yonlendirme.md |
-| SEO | Title, description, H1 ve şema kelime haritasından. Alan adı netleşmeden canonical, `og:url` ve `@id` yok. Yerelde `noindex` | .seokome/ |
-| İçerik dürüstlüğü | Rakam ve iddia yalnız marka.md'deki "Gerçek kanıtlar" tablosunda "Evet" olanlardan. "Alfa Laval yetkili" ifadesi yok. Fiyat yok | .seokome/marka.md |
-| Dokunulmaz | `/dekantor-nedir` yazısının metni, title'ı ve adresi korunur | .seokome/rakip-analizi.md |
-| Logo | Elde 188×91 PNG var, vektör istendi. Koyu zemin için geçici beyaz dişli varyantı `_mock/img/logo-beyaz.png` | MUSTERI-TALEP.md |
-| İmza | "Powered by Site Destek" pill'i footer'da, koyu zemin varyantı | premium-tasarim |
-
-## Ana sayfa bölümleri (sıra)
-
-Zemin sırası ve içerik ayrıntısı [YON.md §6](YON.md) içinde.
-
-1. Hero + kapasite seçici
-2. Tesisler
-3. Üretim hattı (koyu)
-4. Makineler
-5. Servis
-6. Mühendislik
-7. Referanslar
-8. SSS
-9. Blog
-10. Kapanış + footer (koyu)
-
-## Açık kararlar (müşteri cevabı bekleniyor)
-
-- Yön B onayı, kırmızı renk ve makine mavisi.
-- Vektör logo, saha fotoğrafları, kurulan tesisler listesi. Referanslar bölümü bu listeye bağlı.
-- Kanonik alan adı (.com ya da .com.tr). Canonical ve şema `@id` bu karara bağlı.
-- Diller (TR / EN / AR / GR) ve `/ar/`, `/gr/` sayfalarının akıbeti.
-- Resmî unvan, güncel rakamlar ve belgeler.
-- Kariyer sayfasının akıbeti. Separatör ve kırma yazılarının makine sayfalarıyla birleşmesi.
-
-## Kayıt
-
-### 10.12.2026 — Proje açıldı
-- Araştırma yapıldı ([ARASTIRMA.md](ARASTIRMA.md)), canlı siteden 58 görsel indirildi (`_kaynak/canli-site/`).
-- A/B/C hero mock'ları hazırlandı (`_mock/`). B seçildi ([YON.md](YON.md)).
-- Müşteri mesajı hazırlandı ([MUSTERI-TALEP.md](MUSTERI-TALEP.md)). Henüz gönderilmedi; gönderen Efe.
-- SEO stratejisi `.seokome/` içinde yazıldı. Site haritası kesinleşti, 301 tablosu çıkarıldı.
-- `AGENT_CONTRACT.md` ve bu dosya açıldı.
-
-### 10.12.2026 — Adım 6: altyapı ve ortak bileşenler
-- PHP iskeleti, `.htaccess`, token seti, Onest (latin + latin-ext), header + mega menü + çekmece, kapanış + footer + imza, sayfa hero'su, bölüm başlığı, buton, ikon, sayaç, reveal kuruldu.
-- Bütün rotalar `yapim.php` ile açılıyor (gerçek title/desc/H1). PHP uyarısı yok, her sayfada tek H1. `.php`, sondaki `/` ve eski WordPress adresleri tek adımda 301.
-- Önizleme: `/bilesenler` (noindex). **Ana sayfa onaylanınca silinecek** (`km_sayfalar` girdisi + `pages/bilesenler.php` + `.onz-*` stilleri).
-- Mega menüde gerçek görseli olmayanlar (butik, pirina, V14 renk ayırma) boş kutu ya da sahte görsel yerine yazı karosu gösteriyor. Fotoğraflar müşteriden istenecek.
-- Favicon yok: vektör logo bekleniyor. Footer'daki beyaz logo geçici, vektör gelince yeniden üretilecek.
-- Karar: mega menüde ikinci kırmızı buton olmaz (header'daki CTA zaten kırmızı); yan paneldeki "Teklif alın" koyu.
-- Yerel önizleme: `php -S 127.0.0.1:8770 index.php` (`.claude/launch.json` içinde `kirmaksan-site`).
-
-### 10.12.2026 — Ana sayfa hero'su (Efe'nin isteği)
-- Hero solda yazı, sağda görselli sahne seçici (`includes/sahne-secici.php`). İki sürüm: varsayılan kapasite seçici (40 / 120 / 400 ton hat görselleri), alternatif makine vitrini (`/?hero=makine`: dekantör, separatör, kırıcı). Seçim yapılınca diğeri silinecek.
-- **Kural (Efe):** başlıklarda her kelimenin baş harfi büyük ("Anahtar Teslim Zeytinyağı Tesisleri"). Bağlaçlar (ve, ile, ya da) küçük. Bütün H1'ler ve kapanış H2'si buna çevrildi; yeni H2'ler de böyle yazılır. Buton ve gövde metni cümle düzeninde kalır.
-- H1 boyutu küçüldü: `--h1: clamp(2.3rem, 4.2vw, 4rem)` (eski 2.7–5.4rem). Bütün hero'lar aynı token'ı kullanır.
+## Yerel önizleme
+`php -S 127.0.0.1:8640 index.php` → http://localhost:8640
+- Tesis alanı (2026-12-11): referansa göre tek satır dört kart (4:3), görsel üstü koyu geçiş; altta ad + kapasite, sağ altta beyaz 36px kare ok kutusu (↗). Kısa açıklama kartta yok (veri.php'de duruyor). Tablet 2, mobil 1 sütun. Kaydırmalı ray ve 2×2 yatay ızgara denendi, istenmedi.
+- Servis alanı (2026-12-11): koyu sade bant, görselsiz — solda başlık, sağda kısa metin + beyaz Servis Talebi + telefon. Dört hizmet listesi kaldırıldı (SERVIS sabiti veri.php'de duruyor, servis sayfasında kullanılabilir). Görselli denemeler istenmedi.
+- BOŞLUK KURALI (2026-12-11, Efe): "Genişlik çok fazla veriyorsun" — bölüm içi boşluklar ve yükseklikler abartılmayacak; referans sitelerdeki gibi toplu, basit, sade bloklar.
+- Seçim ve odak rengi (2026-12-11): metin seçimi ve klavye odak çerçevesi kırmızı değil — açık zeminde siyah, koyu bölümlerde (hero, rakamlar, servis, footer) beyaz.
+- Slider sıradaki slayt kartı (2026-12-11): sağ altta koyu kart — /01 /03 sayaç, sıradaki slaytın başlığı ve küçük görseli; tıklayınca sonraki slayta geçer. 640px altında gizli.
+- Blog alanı (2026-12-11): referans kart düzeni — üstte görsel + sağ üstte beyaz ok kutusu, altında başlık ve tarih; çerçeveli beyaz kart (referanstaki gri zemin renk kuralı gereği alınmadı). Görseller geçici site görselleri; yazılara kendi görselleri gelecek. Liste/öne çıkan alternatifleri silindi.
+- Blog kart alt kısmı (2026-12-11, Efe referansı): açık gri (#f4f4f5) çerçevesiz panel, iri normal ağırlıkta başlık + soluk tarih. Renk kuralına Efe isteğiyle bilinçli istisna — yalnız bu kartlarda.
+- Blog kartlarında tarih yok (2026-12-11, Efe): başlık altında kısa özet (BLOG[ozet]) — canlı sitedeki yazıların ilk cümlelerinden kısaltıldı.
+- SSS (2026-12-11): Kartlı seçildi — solda başlık, sağda her soru ince çerçeveli kart, açılan soru siyah zemin beyaz yazı; aynı anda tek soru açık (details name + JS yedeği). Ortalı / iki sütun alternatifleri silindi.
+- Bize Ulaşın (2026-12-11): harita kaldırıldı, yerine form (Ad Soyad, Telefon, E-posta, Konu, Mesaj, KVKK onayı, gizli tuzak alanı). Teklif Al butonu bilgilerden kalktı. Gönderim BAĞLI DEĞİL — iletisim sayfasında POST + e-posta/panel kaydı yapılacak; KVKK sayfası da yok.
+- Bize Ulaşın düzeni (2026-12-11): mevcut (bilgiler solda, beyaz form sağda) seçildi; koyu panel / form önde / yatay şerit alternatifleri silindi.
+- Tesis alanı (2026-12-11): ikinci tur alternatiflerden (alt panel / genişleyen / liste+görsel) sonra mevcut kart düzeninde kalındı.
+- RENK RİTMİ (2026-12-11, Efe): "Açık ritim" seçildi + yan yana aynı renkte iki bölüm olmayacak. Sıra: hero koyu · hakkımızda beyaz · rakamlar koyu · hizmetler beyaz · tesisler AÇIK GRİ · servis koyu · SSS açık gri · blog beyaz · iletişim açık gri · footer koyu. Açık gri = --acik #f4f4f5 (renk kuralına Efe onaylı ek ton). Gri zeminde kart/form alanları beyaz, çerçevesiz; beyaz zeminde kartlar açık gri. Bölüm arası ayırıcı çizgiler kaldırıldı.
+- Servis bandı kaldırıldı (2026-12-11, Efe). Yeni renk sırası: hero koyu · hakkımızda beyaz · rakamlar koyu · hizmetler beyaz · tesisler açık gri · SSS beyaz (kartlar açık gri) · blog açık gri (kartlar beyaz) · iletişim beyaz (form alanları açık gri) · footer koyu.
+- Hizmetler (2026-12-11, Efe referansı): görselli koyu bant (başlık sol, metin sağ) + banda binen beyaz kart, üç hizmet sütunu (ince ikon, başlık, metin, gri ok). Rakamlar'ın ÖNÜNE alındı (koyu üst üste binmesin).
+- Bize Ulaşın + form ana sayfadan kalktı (2026-12-11, Efe): yerine "Balıkesir'den Dünyaya" — solda metin + Bize Ulaşın, sağda noktalı dünya haritası (assets/img/dunya.svg, kaba kıta poligonlarından üretildi). Haritada yalnız Balıkesir işaretli; IHRACAT (veri.php) BOŞ — gerçek ülke listesi gelince yaylar otomatik çizilir. Form ve il-* stilleri iletişim sayfası için duruyor.
+- Slider (2026-12-11, Efe): 1. slayt GEÇİCİ deneme olarak video (assets/video/zeytin-hat.mp4, Magnific stok 'Olives Processing' 1280×720, 5 sn, sessiz döngü; poster zeytin-hat-poster.jpg). Hareket azaltma açıksa video durur. Slider karartma gradyanı (.hero-perde) kaldırıldı.
+- Slider karartması (2026-12-11, Efe onayı): düz rgba(8,8,9,.45) katman (.hero::before), gradyan yok.
+- Yazı tipi (2026-12-11, Efe): Arimo (Arial ölçülerinde, latin + latin-ext, 400–700, assets/fonts/arimo-*). Onest/Inter/Roboto ve seçici silindi. 300 ağırlık kullanılan 2 yer Arimo'da 400 görünür.
+- Hero (2026-12-11, Efe): slider KALDIRILDI — tek video (HERO sabiti, veri.php). Zaman çubukları, sonraki slayt kartı ve slider JS/CSS silindi. hero-2.jpg / hero-3.jpg artık kullanılmıyor (dosyalar duruyor).
+- Ana sayfa sadeleşti (2026-12-11, Efe): yalnız hero videosu + Balıkesir'den Dünyaya haritası + footer kapanışı kaldı. Hakkımızda, Hizmetler, Rakamlar, Tesisler, SSS, Blog bölümleri silindi (stilleri iç sayfalar için duruyor; yedek: scratchpad/anasayfa.yedek.php).
+- Hero mobilde de tam ekran (2026-12-11, Efe: "mobilde aynı şekil olsun") — 639px'teki min-height: 0 kaldırıldı.
+- KENAR YUVARLIĞI 0 (2026-12-11, Efe): sitede köşe yuvarlığı yok (eski 6px kuralı geçersiz). Yalnız daire öğeler (50%) yuvarlak kalır.
+- Hakkımızda (2026-12-11): 4 alternatif beğenilmedi (hepsi metin+görsel kalıbı) → LAIN tarzı (Dribbble, GravixPoint) çizgili ızgara: büyük başlık | koyu metin paneli / gri tonlu fabrika fotoğrafı (üzerine gelince renklenir) | 2×2 rakam hücresi. Mobil: fotoğraf → başlık → panel → rakamlar. Onay bekliyor.
+- Hakkımızda (2026-12-11): ızgara da beğenilmedi ("kalabalık, sıkıcı, görsel yetersiz, renk") → dev başlık + tek cümle, altında kenardan kenara dekantör görseli (hero-2.jpg) ve üstüne oturan beyaz rakam şeridi. Mobil: görsel → rakamlar → başlık; mobilde zemin açık gri (harita beyaz). Onay bekliyor.
+- Hakkımızda (2026-12-11, Efe referansı "sade ve temiz"): açık gri zemin; solda başlık + yaptığımız işler etiketleri (köşesiz), sağda tek paragraf + siyah Hakkımızda butonu. Önceki 6 deneme silindi. Referanstaki küçük "About us" etiketi eyebrow yasağı yüzünden konmadı.
+- Hizmetler geri eklendi (2026-12-11): onaylı koyu bant + binen beyaz kart tasarımı, Hakkımızda ile harita arasında. Alt kuyruğu açık gri (harita beyaz). Sıra: hero koyu → Hakkımızda gri → Hizmetler koyu bant/gri → harita beyaz → footer koyu.
+- Hizmetler → Makineler paneli (2026-12-11, Efe referansı: yan yana kırmızı paneller): 5 panel (Zeytin Yıkama, Kırıcılar, Malaksörler, Dekantörler, Separatörler; URUN_GRUPLARI'ndan). Kırmızı tonlu zemin + solgun gri tonlu fotoğraf + beyaz çizgi makine çizimi (SVG, temsili) + altta kapasite/ad. Efe'nin referansı gereği burada kırmızı bilinçli istisna. Eski koyu bant + kart Hizmetler ve plan/fabrika/anahtar ikonları silindi.
+- Makineler (2026-12-11, Efe): SİYAH, "1 · Paneller" seçildi (siyah tonlu 5 panel + solgun fotoğraf + çizim). Kırmızı istisnası kalktı. Genişleyen/Satırlar alternatifleri ve seçici silindi.
+- Tesisler (2026-12-11): Makineler altına sade alan — başlık "Her Ölçekte Zeytinyağı Tesisi." | metin + "Tesisleri İncele"; altta 4 kart (URUN_GRUPLARI tesisler: görsel + kapasite + ad + ok). Gri (--acik) zemin: siyah Makineler ile beyaz harita arasında. Tesis adları Title Case yapıldı. Eski .tesis-* CSS silindi.
+- Tesisler (2026-12-11, Efe): "1 · Kartlar" seçildi; Liste+Görsel / Büyük Kartlar ve seçici silindi. Başlık sağ sütunla (metin + buton) dikeyde ortalandı (align-items: center).
+- Rakamlar (2026-12-11): Tesisler ile harita arasına geri eklendi (yedekten, mevcut .rakamlar CSS + sayaç JS). Koyu bant, uretim.jpg zemin, 4 gerçek rakam (RAKAMLAR).
+- Rakamlar (2026-12-11, Efe): fotoğraflı koyu bant + ortalı rakam düzeni REDDEDİLDİ ("kesinlikle bu şekil olmayacak"). Düz siyah zeminde 3 alternatif (?rk=1 Dev Rakamlar, 2 Görsel + Liste, 3 Başlık + 2×2) + geçici seçici. Eski .rakam/.rakamlar-izgara CSS silindi.
+- Rakamlar (2026-12-11, Efe): "1 · Dev Rakamlar" kaldı (düz siyah, 4 sütun sola yaslı dev rakam). Görsel + Liste / Başlık + 2×2 ve seçici silindi.
+- Rakamlar (2026-12-11, Efe referansı): solgun gri fotoğraf zemin; solda başlık + metin + Teklif Al, sağda 2×2 halkalı rakam (halka bölüm görününce dolar, oran değil süs). RAKAMLAR'a 'baslik' alanı eklendi. Önceki Dev Rakamlar geçici ?rk=2 + seçici olarak duruyor.
+- Rakamlar (2026-12-11, Efe): HALKALAR seçildi; Dev Rakamlar silindi. Zemin hero.jpg yapıldı, başlık masaüstünde tek satır. Halka dizilimi için alternatifler: ?rk=1 Yanda Yazı, 2 Halka Üstte, 3 Tek Sıra (+ seçici).
+- Rakamlar (2026-12-11, Efe): "yuvarlak olmasın" — halkalar tamamen kaldırıldı (SVG, CSS, JS). Yuvarlaksız alternatifler: ?rk=1 Kutular (2×2 yarı saydam), 2 Liste (çizgili satırlar), 3 Beyaz Kare. Başlıklardan birim çıkarıldı (birim rakamın yanında).
+- Rakamlar (2026-12-11, Efe: "geri al"): yuvarlaksız alternatifler (Kutular/Liste/Beyaz Kare) geri alındı; halkalı hâl + halka dizilimi seçicisi (?rk=1 Yanda Yazı, 2 Halka Üstte, 3 Tek Sıra) geri geldi.
+- Rakamlar (2026-12-11, Efe): halkalı "Yanda Yazı" kesinleşti; Halka Üstte / Tek Sıra ve seçici silindi.
+- SSS (2026-12-11): Rakamlar ile harita arasına geri eklendi (Efe: SSS mi blog mu → SSS önerildi; blog 3 yazı, Aralık 2023 tarihli, eski görünür). Gri zemin, beyaz soru kartları, açık olan siyah; solda başlık + telefon (yapışkan).
+- SSS (2026-12-11, Efe: "SSS hep bu şekil mi"): alternatifler — ?ss=1 Kartlar (mevcut), 2 Çizgili Liste (kartsız, iri soru, ince çizgi), 3 Cevap Paneli (solda sorular, sağda açık cevap siyah panelde; mobilde akordeon) + geçici seçici.
+- SSS (2026-12-11, Efe referansı; Kartlar/Çizgili/Cevap Paneli beğenilmedi): üstte ortalı başlık + açıklama; solda siyah "Başka Sorunuz mu Var?" kartı (solgun servis.jpg, soru ikonu, beyaz telefon butonu), sağda sorular (kapalı yarı saydam beyaz, açık tam beyaz). Köşeler 0, yeşil yerine siyah. Alternatifler + seçici silindi; 'soru' ikonu eklendi.
+- SSS (2026-12-11, Efe): başlık sola (kart sütunu), açıklama sağa (soru listesi sütunu) alındı; dikeyde ortalı.
+- SSS (2026-12-11, Efe): açıklama yazısı sağ kenara yaslandı (sağa hizalı); mobilde sola döner.
+- SSS kartı (2026-12-11, Efe: "düzenler misin"): fotoğraf koyulaştırıldı (.3→.16), yazı açıldı; ikon + başlık + metin ortada grup, telefon butonu kartın altına sabit (referanstaki gibi).
+- SSS kartı ikonu (2026-12-11, Efe işaretledi): ince konuşma balonu yerine 64px beyaz kare içinde siyah, dengeli soru işareti ikonu.
+- SSS kartı ikonu (2026-12-11, Efe): kutu yok, arka plan yok — beyaz kalın çizgili konuşma balonu + soru işareti (52px, stroke 2).
+- SSS kartı ikonu (2026-12-11, Efe): bozuk orantılı balon çizimi düzgün standart "soru balonu" çizimiyle değiştirildi (44px, stroke 1.6).
+- SSS kartı alternatifleri (2026-12-11, Efe): ?sk=1 Fotoğraflı (mevcut), 2 İletişim Listesi (düz siyah, sola yaslı, telefon/WhatsApp/e-posta satırları), 3 Görsel Üstte (net fotoğraf üstte, yazı + buton altta) + geçici seçici. 'posta' ikonu eklendi.
+- SSS kartı (2026-12-11, Efe): "2 · İletişim Listesi" seçildi; Fotoğraflı / Görsel Üstte + seçici silindi (servis.jpg zemini ve tel butonu kalktı). Hizalama: iletişim satırları tek satır (etiketler kaldırıldı, WhatsApp etiketi ekran okuyucuya gizli), ikon + metin + ok aynı eksende; kart üst/alt kenarı soru listesiyle aynı.
+- SSS kartı ikonu (2026-12-11, Efe): soru balonu kaldırıldı, yerine kulaklıklı destek (headset) ikonu.
+- Blog (2026-12-11, Efe: "blog aç"): "Sizin İçin Yazdıklarımız" yedekten geri alındı, Rakamlar ile SSS arasına kondu. Zemin beyaz (siyah Rakamlar / gri SSS arasında), kartlar açık gri. Görseller geçici site görselleri; tarihler gösterilmiyor (yazılar Aralık 2023).
+- Blog alternatifleri (2026-12-11, Efe): ?bl=1 Kartlar (mevcut), 2 Öne Çıkan + Liste, 3 Görsel Üstüne Yazı + geçici seçici.
+- Site genişliği (2026-12-11, Efe): --kap 1400 → 1360px (içerik genişliği, yan boşluklar hariç; header + tüm bölümler).
+- Siyah (2026-12-11, Efe): --koyu ve --metin #212121; Makineler panel tonları #1c1c1c→#303030; theme-color #212121.
+- Gri (2026-12-11, Efe): daha açık gri alternatifleri ?gri=1 #f4f4f5 (mevcut) / 2 #f6f6f6 / 3 #f8f8f8 / 4 #fafafa — geçici <style> + seçici; seçilen ton --acik'e yazılacak.
+- Blog (2026-12-11, Efe: daha minimal, açıklamasız, 4-5 kart): kart = 4:3 görsel + başlık; ?bl=4 / ?bl=5 seçici. BLOG verisi canlı siteden 5 yazıya çıktı (post-sitemap; özet/tarih alanları kaldırıldı). Eski kart, ok rozeti ve 2-3 alternatifleri silindi. ≤1023 2 sütun (5'te 5. gizli), ≤639 küçük görselli liste.
+- Gri (2026-12-11, Efe): "3 · #f8f8f8" seçildi → --acik #f8f8f8; gri seçici ve geçici <style> silindi.
+- Blog (2026-12-11, Efe): "4" kart seçildi; 5 kart seçeneği, blog seçicisi ve .alt-secici CSS'i silindi. BLOG'da 5. yazı (Malaksör) veri olarak duruyor, ana sayfada ilk 4 gösteriliyor.

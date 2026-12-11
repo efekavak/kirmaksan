@@ -1,46 +1,21 @@
 Options -Indexes
 DirectoryIndex index.php
 
+# Proje notları dışarıya kapalı
+<FilesMatch "\.md$">
+    Require all denied
+</FilesMatch>
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Gizli dosya ve klasörler (.seokome, .claude, .git…) yok sayılır; .well-known (SSL yenilemesi) hariç
-    RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
+    # Uygulama ve parça dizinlerine doğrudan istek kapalı
+    RewriteRule ^(app|includes|pages|\.seokome)(/|$) - [F]
 
-    # Uygulama, şablon, kaynak arşivi ve mock klasörleri doğrudan istenemez
-    RewriteRule ^(app|includes|pages|_kaynak|_mock)(/|$) - [R=404,L]
-
-    # robots.txt yönlendiriciden (ortama göre); diğer belge ve veri dosyaları kapalı
-    RewriteRule ^robots\.txt$ index.php [L]
-    RewriteRule \.(md|json|sql|log|bak|txt)$ - [R=404,L]
-
-    # assets/ altında PHP asla çalışmaz
-    RewriteRule ^assets/.*\.(php\d?|phtml|phar)$ - [R=404,L]
-
-    # Var olan dosyalar (assets) doğrudan
-    RewriteCond %{REQUEST_FILENAME} -f
+    # Var olan dosya ve dizinlere dokunma (assets vb.)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
     RewriteRule ^ - [L]
 
-    # Geri kalan her şey yönlendiriciye (uzantısız adres, .php → 301, sondaki / → 301 index.php'de)
     RewriteRule ^ index.php [L,QSA]
-</IfModule>
-
-<IfModule mod_headers.c>
-    Header set X-Content-Type-Options "nosniff"
-    Header set X-Frame-Options "SAMEORIGIN"
-    Header set Referrer-Policy "strict-origin-when-cross-origin"
-</IfModule>
-
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript image/svg+xml
-</IfModule>
-
-# CSS/JS/görsel adresleri ?v= damgalı (asset()); HTML önbelleğe alınmaz
-<IfModule mod_expires.c>
-    ExpiresActive On
-    ExpiresByType text/css "access plus 1 year"
-    ExpiresByType application/javascript "access plus 1 year"
-    ExpiresByType image/webp "access plus 1 year"
-    ExpiresByType image/png "access plus 1 year"
-    ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>

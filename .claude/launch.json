@@ -2,26 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "kirmaksan-mock",
-      "runtimeExecutable": "python3",
-      "runtimeArgs": [
-        "-m",
-        "http.server",
-        "8765",
-        "--directory",
-        "_mock"
-      ],
-      "port": 8765
-    },
-    {
-      "name": "kirmaksan-site",
+      "name": "kirmaksan",
       "runtimeExecutable": "php",
-      "runtimeArgs": [
-        "-S",
-        "127.0.0.1:8770",
-        "index.php"
-      ],
-      "port": 8770
+      "runtimeArgs": ["-S", "127.0.0.1:8640", "index.php"],
+      "port": 8640
     }
   ]
 }
