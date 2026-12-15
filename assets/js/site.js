@@ -101,13 +101,6 @@
   /* ---------- Hero videosu: hareket azaltma açıksa durur (poster kalır) ---------- */
   if (azHareket) document.querySelectorAll('.hero video').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
 
-  /* ---------- Rakam halkaları: bölüm görününce dolar (hareket azaltmada hemen dolu) ---------- */
-  const rkBolum = document.querySelector('.rakamlar');
-  if (rkBolum) {
-    if (azHareket || !('IntersectionObserver' in window)) rkBolum.classList.add('acik');
-    else new IntersectionObserver((g, o) => { if (g[0].isIntersecting) { rkBolum.classList.add('acik'); o.disconnect(); } }, { threshold: 0.4 }).observe(rkBolum);
-  }
-
   /* ---------- Sayaç (tr-TR) ---------- */
   const sayilar = document.querySelectorAll('[data-sayac]');
   if (sayilar.length && 'IntersectionObserver' in window && !azHareket) {
@@ -135,3 +128,106 @@
 document.querySelectorAll('details[name="sss"]').forEach((d, _, hepsi) => {
   d.addEventListener('toggle', () => { if (d.open) hepsi.forEach((o) => { if (o !== d) o.open = false; }); });
 });
+
+
+/* Mega menü: üzerine gelinen ürünün önizlemesi */
+document.querySelectorAll('[data-mega-onizle]').forEach((kutu) => {
+  const ogeler = kutu.querySelectorAll('.mega-oge');
+  kutu.querySelectorAll('[data-mega-i]').forEach((a) => {
+    const goster = () => ogeler.forEach((o, n) => { o.hidden = n !== Number(a.dataset.megaI); });
+    a.addEventListener('mouseenter', goster);
+    a.addEventListener('focus', goster);
+  });
+});
+
+/* Blog akışı: oklar ve sürükleme, tam kart durakları */
+document.querySelectorAll('[data-bl-akis]').forEach((kutu) => {
+  const ray = kutu.querySelector('[data-bl-ray]');
+  const geri = kutu.querySelector('[data-bl-geri]');
+  const ileri = kutu.querySelector('[data-bl-ileri]');
+  const kartlar = [...ray.children];
+  let i = 0;
+  const adim = () => kartlar[0].getBoundingClientRect().width + parseFloat(getComputedStyle(ray).columnGap || 16);
+  const enCok = () => Math.max(0, kartlar.length - parseInt(getComputedStyle(ray).getPropertyValue('--gorunen'), 10));
+  const git = (n) => {
+    i = Math.min(enCok(), Math.max(0, n));
+    ray.style.transform = 'translateX(' + (-i * adim()) + 'px)';
+    geri.disabled = i === 0;
+    ileri.disabled = i === enCok();
+  };
+  geri.addEventListener('click', () => git(i - 1));
+  ileri.addEventListener('click', () => git(i + 1));
+  addEventListener('resize', () => git(i));
+  let bas = null, fark = 0, suruklendi = false;
+  ray.addEventListener('pointerdown', (o) => { bas = o.clientX; fark = 0; suruklendi = false; });
+  addEventListener('pointermove', (o) => {
+    if (bas === null) return;
+    fark = o.clientX - bas;
+    if (Math.abs(fark) > 6) { suruklendi = true; ray.classList.add('surukle'); ray.style.transform = 'translateX(' + (-i * adim() + fark) + 'px)'; }
+  });
+  addEventListener('pointerup', () => {
+    if (bas === null) return;
+    bas = null; ray.classList.remove('surukle');
+    git(Math.abs(fark) > 50 ? i + (fark < 0 ? 1 : -1) : i);
+  });
+  ray.addEventListener('click', (o) => { if (suruklendi) { o.preventDefault(); suruklendi = false; } });
+  git(0);
+});
+
+/* Kaydırma (sekizlounge.com referansı, Efe 2026-12-15): fare/izleme dörtgeninde yumuşak kaydırma + bölümlerin aşağıdan belirmesi.
+   Dokunmatikte ve hareket azaltmada tarayıcının kendi kaydırması; JS çalışmazsa içerik zaten görünür. */
+(() => {
+  const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const kok = document.documentElement;
+
+  /* ---------- İçerik belirmesi ---------- */
+  const belirenler = document.querySelectorAll('.hk-sol, .hk-sag, .mk-liste li, .hizmetler .bolum-bas, .hz-liste li, .rk-sol, .rk-liste li, .bl-3-sol, .bl-3-pencere, .sss-bas, .sss-kart, .sss-liste details, .dn-ic > *');
+  if (!azHareket && 'IntersectionObserver' in window && belirenler.length) {
+    kok.classList.add('belir');
+    belirenler.forEach((el) => {
+      const kardes = [...el.parentElement.children].filter((k) => k.matches(':is(li, details)'));
+      const sira = kardes.indexOf(el);
+      if (sira > 0) el.style.transitionDelay = Math.min(sira, 5) * 90 + 'ms';
+    });
+    const gozcu = new IntersectionObserver((girdiler) => {
+      girdiler.forEach((g) => {
+        if (!g.isIntersecting) return;
+        g.target.classList.add('gorundu');
+        gozcu.unobserve(g.target);
+        setTimeout(() => { g.target.style.transitionDelay = ''; }, 1600);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    belirenler.forEach((el) => gozcu.observe(el));
+  }
+
+  /* ---------- Yumuşak kaydırma: her karede kalan yolun %10'u; yeni teker hareketi hedefi değiştirir ---------- */
+  if (azHareket || !matchMedia('(pointer: fine)').matches) return;
+  let hedef = scrollY, konum = scrollY, akiyor = false;
+  const enAlt = () => kok.scrollHeight - innerHeight;
+  const akis = () => {
+    konum += (hedef - konum) * 0.1;
+    if (Math.abs(hedef - konum) < 0.5) { konum = hedef; akiyor = false; }
+    scrollTo(0, konum);
+    if (akiyor) requestAnimationFrame(akis);
+  };
+  const git = (y) => {
+    hedef = Math.max(0, Math.min(enAlt(), y));
+    if (!akiyor) { akiyor = true; konum = scrollY; requestAnimationFrame(akis); }
+  };
+  addEventListener('wheel', (o) => {
+    if (o.ctrlKey || document.body.classList.contains('menu-acik')) return;
+    o.preventDefault();
+    const d = o.deltaMode === 1 ? o.deltaY * 40 : o.deltaMode === 2 ? o.deltaY * innerHeight : o.deltaY;
+    git((akiyor ? hedef : scrollY) + d);
+  }, { passive: false });
+  addEventListener('scroll', () => { if (!akiyor) hedef = konum = scrollY; }, { passive: true });
+  document.addEventListener('click', (o) => {
+    const a = o.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    const yer = document.querySelector(a.getAttribute('href'));
+    if (!yer) return;
+    o.preventDefault();
+    git(yer.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(kok).scrollPaddingTop || 0));
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+})();

@@ -36,7 +36,7 @@
   </section>
 
   <?php
-  /* Makineler: yan yana siyah paneller — solgun fotoğraf zemin, beyaz çizgi makine çizimi, altta kapasite + ad (Efe referansı) */
+  /* Makineler: yan yana koyu paneller — beyaz çizgi makine çizimi, altta ad + özellik (Efe referansı) */
   $mkCizim = [
     // Zeytin yıkama: fanlı yıkama haznesi
     '<path d="M36 64h183v6H36z"/><path d="M40 70h175v58H40zM90 70v58M130 70v58M170 70v58"/><circle cx="65" cy="82" r="3"/><circle cx="110" cy="82" r="3"/><circle cx="150" cy="82" r="3"/><circle cx="192" cy="82" r="3"/><path d="M70 112h12M110 112h12M150 112h12M190 112h12"/><circle cx="52" cy="42" r="16"/><circle cx="52" cy="42" r="6"/><path d="M68 30h24v24H68zM46 57l-6 7M48 128v12M207 128v12M42 140h14M200 140h14"/>',
@@ -49,16 +49,14 @@
     // Separatör: dikey motor, konik kapaklı tambur, şase
     '<path d="M40 40h40v60H40zM50 44v52M60 44v52M70 44v52"/><path d="M150 14v16M120 60l20-30h20l20 30z"/><path d="M115 60h70v40h-70z"/><circle cx="150" cy="78" r="6"/><path d="M80 70h35"/><path d="M35 100h160v12H35zM45 112v26M185 112v26M39 138h14M179 138h14"/>',
   ];
-  $mkZemin = ['assets/img/zeytin-bant.jpg', 'assets/img/uretim.jpg', 'assets/img/projelendirme.jpg', 'assets/img/dekantor.jpg', 'assets/img/servis.jpg'];
   $mkSira = [4, 3, 2, 0, 1]; // URUN_GRUPLARI makineler: yıkama, kırıcı, malaksör, dekantör, separatör
+  /* Makineler (Efe, 2026-12-15 "daha minimal ve sade"): koyu tek ton, arka plan görseli ve ok kutusu yok; çizim + ad + özellik */
   ?>
   <section class="makineler" aria-label="Makinelerimiz">
     <ul class="mk-liste">
       <?php foreach ($mkSira as $i => $k): $u = URUN_GRUPLARI['makineler']['urunler'][$k]; ?>
         <li>
           <a class="mk-panel" href="<?= url($u['yol']) ?>">
-            <img class="mk-zemin" src="<?= asset($mkZemin[$i]) ?>" alt="" loading="lazy">
-            <span class="mk-ok" aria-hidden="true"><?= ikon('ok') ?></span>
             <svg class="mk-cizim" viewBox="0 0 240 150" aria-hidden="true"><?= $mkCizim[$i] ?></svg>
             <span class="mk-yazi"><span><?= e($u['ozellik']) ?></span><strong><?= e($u['ad']) ?></strong></span>
           </a>
@@ -67,27 +65,20 @@
     </ul>
   </section>
 
-  <?php
-  /* Tesisler: sade — üstte başlık | metin + buton, altta dört ölçek kartı (görsel + kapasite + ad) */
-  ?>
-  <section class="tesisler" aria-labelledby="tesis-baslik">
+  <?php /* Projeden Servise (Efe, 2026-12-15): Makineler ile Rakamlar arasında beyaz bölüm; görsel kart, altta içeri çekilmiş buzlu cam panelde başlık + metin (Efe referansı) */ ?>
+  <section class="hizmetler" aria-labelledby="hizmet-baslik">
     <div class="kap">
-      <div class="ts-bas">
-        <h2 id="tesis-baslik">Her Ölçekte Zeytinyağı Tesisi.</h2>
-        <div class="ts-yan">
-          <p>Butik tesisten 400 ton/gün fabrikaya; hattınızı kapasitenize göre projelendiriyor, üretiyor ve kuruyoruz.</p>
-          <a class="btn btn-koyu" href="<?= url('tesisler') ?>">Tesisleri İncele<?= ikon('sag') ?></a>
-        </div>
+      <div class="bolum-bas">
+        <h2 id="hizmet-baslik">Projeden Servise Yanınızdayız.</h2>
       </div>
-      <ul class="ts-izgara">
-        <?php foreach (URUN_GRUPLARI['tesisler']['urunler'] as $t): ?>
+      <ul class="hz-liste">
+        <?php foreach (HIZMETLER as $h): ?>
           <li>
-            <a class="ts-kart" href="<?= url($t['yol']) ?>">
-              <span class="ts-gorsel"><img src="<?= asset($t['gorsel']) ?>" alt="" loading="lazy"></span>
-              <span class="ts-yazi">
-                <span><?= e($t['ozellik']) ?></span>
-                <strong><?= e($t['ad']) ?></strong>
-                <span class="ts-ok" aria-hidden="true"><?= ikon('sag') ?></span>
+            <a class="hz-kart" href="<?= url($h['yol']) ?>">
+              <img src="<?= asset($h['gorsel']) ?>" alt="" loading="lazy">
+              <span class="hz-panel">
+                <strong><?= e($h['ad']) ?></strong>
+                <span><?= e($h['metin']) ?></span>
               </span>
             </a>
           </li>
@@ -96,50 +87,58 @@
     </div>
   </section>
 
+  <?php /* Rakamlarla Kırmaksan (Efe, 2026-12-15): beyaz zemin, kutusuz — üstte/altta ince çizgi; solda başlık + metin + butonlar, sağda dikey ince çizgili 4 rakam */ ?>
   <section class="rakamlar" aria-labelledby="rakam-baslik">
-    <img class="rk-zemin" src="<?= asset('assets/img/hero.jpg') ?>" alt="" loading="lazy">
-    <div class="kap rk-ic">
-      <div class="rk-sol">
-        <h2 id="rakam-baslik">2012'den Bugüne Kırmaksan.</h2>
-        <p>Edremit'te kurulan Kırmaksan, bugün Balıkesir 2. OSB'deki 7.000 m² fabrikasında üretiyor.</p>
-        <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
-      </div>
-      <ul class="rk-liste">
-        <?php foreach (RAKAMLAR as $r): $yil = $r['sayi'] === SITE['kurulus']; ?>
-          <li class="rk-oge">
-            <span class="rk-halka">
-              <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="rk-iz" cx="50" cy="50" r="46"/><circle class="rk-dolu" cx="50" cy="50" r="46"/></svg>
-              <span class="rk-sayi"><span<?= $yil ? '' : ' data-sayac="' . $r['sayi'] . '"' ?>><?= $yil ? $r['sayi'] : number_format($r['sayi'], 0, ',', '.') ?></span><small><?= e($r['ek']) ?></small></span>
-            </span>
-            <span class="rk-yazi">
-              <strong><?= e($r['baslik']) ?></strong>
+    <div class="kap">
+      <div class="rk-kutu">
+        <div class="rk-sol">
+          <h2 id="rakam-baslik">Rakamlarla Kırmaksan</h2>
+          <p>Edremit'te kurulan Kırmaksan, bugün Balıkesir 2. OSB'deki 7.000 m² fabrikasında üretiyor. Hattınızı kapasitenize göre birlikte planlayalım.</p>
+          <div class="rk-butonlar">
+            <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
+            <a class="btn btn-cizgili" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
+          </div>
+        </div>
+        <ul class="rk-liste">
+          <?php foreach (RAKAMLAR as $r): $yil = $r['sayi'] === SITE['kurulus']; ?>
+            <li>
+              <span class="rk-sayi"><span<?= $yil ? '' : ' data-sayac="' . $r['sayi'] . '"' ?>><?= $yil ? $r['sayi'] : number_format($r['sayi'], 0, ',', '.') ?></span><?php if ($r['ek'] !== ''): ?><small><?= e(trim($r['ek'])) ?></small><?php endif; ?></span>
               <span class="rk-metin"><?= e($r['metin']) ?></span>
-            </span>
-          </li>
-        <?php endforeach; ?>
-      </ul>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      </div>
     </div>
   </section>
 
   <?php
-  /* Sizin İçin Yazdıklarımız (Efe, 2026-12-11): sade — 4 kart, görsel + başlık, açıklama yok */
+  /* Sizin İçin Yazdıklarımız (Efe, 2026-12-15, sekizlounge.com akışı): solda başlık + metin + Tüm yazılar + oklar, sağda kayan kartlar */
   ?>
   <section class="blog-bolum" id="blog" aria-labelledby="blog-baslik">
     <div class="kap">
-      <div class="bolum-bas">
-        <h2 id="blog-baslik">Sizin İçin Yazdıklarımız</h2>
-        <a class="bag-ok" href="<?= url('blog') ?>">Tüm yazılar<?= ikon('sag') ?></a>
-      </div>
-      <ul class="blog-izgara">
-        <?php foreach (array_slice(BLOG, 0, 4) as $b): ?>
-          <li>
-            <a class="blog-kart" href="<?= url($b['yol']) ?>">
-              <span class="bl-gorsel"><img src="<?= asset($b['gorsel']) ?>" alt="" width="1200" height="900" loading="lazy"></span>
-              <strong><?= e($b['baslik']) ?></strong>
-            </a>
-          </li>
-        <?php endforeach; ?>
-      </ul>
+        <div class="bl-3" data-bl-akis>
+          <div class="bl-3-sol">
+            <h2 id="blog-baslik">Sizin İçin Yazdıklarımız</h2>
+            <p>Zeytinyağı fabrikası kurulumu, makineler ve üretim üzerine rehber yazılar.</p>
+            <div class="bl-3-alt">
+              <a class="btn btn-cizgili" href="<?= url('blog') ?>">Tüm yazılar<?= ikon('sag') ?></a>
+              <button class="bl-3-ok" type="button" data-bl-geri aria-label="Önceki yazılar"><?= ikon('sag') ?></button>
+              <button class="bl-3-ok" type="button" data-bl-ileri aria-label="Sonraki yazılar"><?= ikon('sag') ?></button>
+            </div>
+          </div>
+          <div class="bl-3-pencere">
+            <ul class="bl-3-ray" data-bl-ray>
+              <?php foreach (BLOG as $b): ?>
+                <li>
+                  <a class="bl-3-kart" href="<?= url($b['yol']) ?>" draggable="false">
+                    <span class="bl-3-gorsel"><img src="<?= asset($b['gorsel']) ?>" alt="" loading="lazy" draggable="false"></span>
+                    <span class="bl-3-yazi"><strong><?= e($b['baslik']) ?></strong><?= ikon('sag') ?></span>
+                  </a>
+                </li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
+        </div>
     </div>
   </section>
 
@@ -202,5 +201,6 @@
     </div>
   </section>
 </main>
+
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -1,5 +1,5 @@
 <?php
-/* Header: yüzen beyaz kart (2026-12-11): solda büyük harf menü, ortada logo, sağda dil seçici + telefon + sade kırmızı Teklif Al.
+/* Header (2026-12-14): beyaz zemin; solda logo, ortada menü, sağda dil seçici + telefon + kırmızı Teklif Al.
    Kurumsal → küçük açılır liste, Ürünler → sade mega menü. Mobilde menü düğmesi soldan çekmece açar. */
 $tesisler  = URUN_GRUPLARI['tesisler'];
 $makineler = URUN_GRUPLARI['makineler'];
@@ -52,28 +52,34 @@ $makineler = URUN_GRUPLARI['makineler'];
     </div>
   </div>
 
-  <?php /* ---------- Ürünler mega menüsü (masaüstü): sade iki liste + kısa iletişim kolonu ---------- */ ?>
+  <?php /* ---------- Ürünler mega menüsü (masaüstü): iki liste + üzerine gelinen ürünün önizlemesi (Efe, 2026-12-14) ---------- */ ?>
   <div class="mega" id="mega" data-mega>
-    <div class="kap mega-kutu">
-      <?php foreach ([$tesisler, $makineler] as $grup): ?>
+    <div class="kap mega-kutu" data-mega-onizle>
+      <?php $n = 0; foreach ([$tesisler, $makineler] as $g): ?>
         <div class="mega-kolon">
-          <p class="mega-etiket"><?= e($grup['ad']) ?></p>
+          <p class="mega-etiket"><?= e($g['ad']) ?></p>
           <ul>
-            <?php foreach ($grup['urunler'] as $u): ?>
-              <li><a href="<?= url($u['yol']) ?>"><span><?= e($u['ad']) ?></span><small><?= e($u['ozellik']) ?></small></a></li>
+            <?php foreach ($g['urunler'] as $u): ?>
+              <li><a href="<?= url($u['yol']) ?>" data-mega-i="<?= $n++ ?>"><span><?= e($u['ad']) ?></span><small><?= e($u['ozellik']) ?></small></a></li>
             <?php endforeach; ?>
           </ul>
         </div>
       <?php endforeach; ?>
-      <div class="mega-yan">
-        <p>Kapasitenizi söyleyin, hattı birlikte çizelim.</p>
-        <a class="mega-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
+      <div class="mega-onizleme">
+        <?php $n = 0; foreach ([$tesisler, $makineler] as $g): foreach ($g['urunler'] as $u): ?>
+          <div class="mega-oge"<?= $n++ === 0 ? '' : ' hidden' ?>>
+            <span class="mega-gorsel"><img src="<?= asset($u['gorsel']) ?>" alt="" loading="lazy"></span>
+            <strong><?= e($u['ad']) ?></strong>
+            <p><?= e($u['kisa']) ?></p>
+          </div>
+        <?php endforeach; endforeach; ?>
         <a class="mega-tumu" href="<?= url('urunler') ?>">Tüm ürünler<?= ikon('sag') ?></a>
       </div>
     </div>
   </div>
 </header>
 <div class="mega-perde" data-mega-perde></div>
+
 
 <?php /* ---------- Mobil çekmece ---------- */ ?>
 <div class="cekmece" id="cekmece" data-cekmece aria-label="Site menüsü">
@@ -121,4 +127,3 @@ $makineler = URUN_GRUPLARI['makineler'];
     </div>
   </div>
 </div>
-
