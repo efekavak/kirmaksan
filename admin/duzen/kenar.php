@@ -2,7 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Sol sidebar — gruplu menü; altta çerçeveli "Ayarlar" girişi ('altta' => true modüller) ve kullanıcı bloğu.
+ * Sol sidebar — açık zemin (Efe, 2026-12-17: referans görseldeki gibi). Gruplu menü; 'altta' => true modüller
+ * (Site Ayarları) menünün sonunda kendi "Ayarlar" grubunda; en altta çerçeveli kullanıcı kartı.
  * Arama ve "Siteyi Gör" üst çubukta (tepe.php).
  *
  * Menü app/panel.php'den çiziliyor; burada modül adı yazılı değil.
@@ -21,7 +22,7 @@ $kok      = panel_kok_kodu();
 
   <div class="pkenar__bas">
     <a class="pkenar__marka" href="<?= e(panel_url()) ?>">
-      <img src="<?= e(asset('assets/logo/kirmaksan-acik.png')) ?>" alt="Kırmaksan — Panel" width="188" height="91">
+      <img src="<?= e(asset('assets/logo/kirmaksan.png')) ?>" alt="Kırmaksan — Panel" width="188" height="91">
     </a>
 
     <?php /* Daralt logonun yanında: daraltılmış hâlde tek başına kalıp
@@ -60,16 +61,24 @@ $kok      = panel_kok_kodu();
         <?php endforeach; ?>
       </ul>
     <?php endforeach; ?>
+
+    <?php $altta = array_filter($moduller, static fn(array $m): bool => !empty($m['altta'])); ?>
+    <?php if ($altta !== []): ?>
+      <p class="pkenar__grup">Ayarlar</p>
+      <ul class="pkenar__liste">
+        <?php foreach ($altta as $kod => $m): $aktif = panel_aktif($kod); ?>
+          <li>
+            <a class="pkenar__link<?= $aktif ? ' pkenar__link--aktif' : '' ?>" href="<?= e(panel_url($kod)) ?>" title="<?= e($m['ad']) ?>"<?= $aktif ? ' aria-current="page"' : '' ?>>
+              <span class="pkenar__ikon"><?php partial('ikon', ['ad' => $m['ikon']]); ?></span>
+              <span class="pkenar__ad"><?= e($m['ad']) ?></span>
+            </a>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+    <?php endif; ?>
   </nav>
 
   <div class="pkenar__alt">
-    <?php foreach (array_filter($moduller, static fn(array $m): bool => !empty($m['altta'])) as $kod => $m): $aktif = panel_aktif($kod); ?>
-      <a class="pkenar__gecis<?= $aktif ? ' pkenar__gecis--aktif' : '' ?>" href="<?= e(panel_url($kod)) ?>" title="<?= e($m['ad']) ?>"<?= $aktif ? ' aria-current="page"' : '' ?>>
-        <span class="pkenar__ikon"><?php partial('ikon', ['ad' => $m['ikon']]); ?></span>
-        <span class="pkenar__ad"><?= e($m['ad']) ?></span>
-        <?php partial('ikon', ['ad' => 'fi-arrow-small-right']); ?>
-      </a>
-    <?php endforeach; ?>
 
     <div class="pkenar__kisi">
       <span class="pkenar__avatar" aria-hidden="true"><?= e(panel_bas_harf((string) ($kisi['ad'] ?? ''))) ?></span>

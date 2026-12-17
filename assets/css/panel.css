@@ -2354,3 +2354,47 @@ img.pgiris__logo-kucuk { width: 120px; }
 /* Sayfa başlığının altındaki tek dil seçimi: bütün çevrilebilir alanları o dile geçirir */
 .pdil--genel { margin-top: var(--p-sp-4); }
 .pdil--genel .pdil__dugme { height: 30px; padding: 0 var(--p-sp-4); font-size: var(--p-fs-sm); }
+
+/* --- Sol menü: açık zemin (Efe, 2026-12-17 — referans görsel) ----------------------------
+   Zemin kırık beyaz, sağda ince alfa çizgi; seçili madde beyaz kutu + ince alfa çerçeve + hafif gölge.
+   Başlığın altında kesik çizgi; en altta çerçeveli kullanıcı kartı, kare koyu avatar. Koyu çubuktaki
+   --k-* tonları burada koyunun alfasına çevrilir: daraltma ve mobil çekmece aynı değişkenleri kullanır. */
+.pkenar {
+  --k-metin: rgba(33, 33, 33, 0.78);
+  --k-sonuk: rgba(33, 33, 33, 0.5);
+  --k-cizgi: rgba(33, 33, 33, 0.08);
+  --k-hover: rgba(33, 33, 33, 0.045);
+  --p-accent: var(--p-ink);
+  background: #fafafa;
+  color: var(--p-ink);
+  box-shadow: inset -1px 0 0 rgba(33, 33, 33, 0.08);
+}
+.pkenar :focus-visible { outline-color: var(--p-ink); }
+.pkenar__bas { border-bottom: 0; background-image: linear-gradient(to right, rgba(33, 33, 33, 0.16) 50%, transparent 0); background-size: 8px 1px; background-repeat: repeat-x; background-position: left var(--p-sp-5) bottom; background-origin: content-box; }
+.pkenar__daralt { width: 30px; height: 30px; border-radius: var(--p-r); box-shadow: inset 0 0 0 1px rgba(33, 33, 33, 0.12); color: var(--k-metin); }
+.pkenar__daralt:hover, .pkenar__kapat:hover { background: var(--k-hover); color: var(--p-ink); }
+.pkenar__nav::-webkit-scrollbar-thumb { background: rgba(33, 33, 33, 0.14); }
+.pkenar__grup { letter-spacing: 0.04em; font-weight: 500; color: var(--k-sonuk); }
+.pkenar__liste { gap: 4px; }
+.pkenar__link { min-height: 40px; color: var(--k-metin); box-shadow: inset 0 0 0 1px transparent; transition: background-color var(--p-dur) var(--p-ease), color var(--p-dur) var(--p-ease), box-shadow var(--p-dur) var(--p-ease); }
+.pkenar__link:hover { background: var(--k-hover); color: var(--p-ink); }
+.pkenar__link--aktif,
+.pkenar__link--aktif:hover { background: #fff; color: var(--p-ink); font-weight: 500; box-shadow: inset 0 0 0 1px rgba(33, 33, 33, 0.1), 0 1px 2px rgba(33, 33, 33, 0.06); }
+.pkenar__link--aktif::before { display: none; }
+.pkenar__ikon svg { width: 18px; height: 18px; }
+.pkenar__sayi { background: var(--p-ink); color: #fff; }
+.pkenar__alt { border-top: 0; padding: var(--p-sp-3); }
+.pkenar__kisi { padding: var(--p-sp-3); background: #fff; box-shadow: inset 0 0 0 1px rgba(33, 33, 33, 0.1), 0 1px 2px rgba(33, 33, 33, 0.05); }
+.pkenar__avatar { border-radius: var(--p-r); background: var(--p-ink); color: #fff; }
+.pkenar__kisi-metin strong { color: var(--p-ink); }
+.pkenar__cikis:hover { background: var(--k-hover); color: var(--p-ink); }
+.ppanel[data-daralt] .pkenar__kisi { padding: var(--p-sp-2); }
+/* Daraltılmış hâl: adlar, grup başlıkları, logo ve kişi metni gizlenir (bu kural yitmişti; adlar ikonun yanında kırpık kalıyordu) */
+@media (min-width: 1025px) {
+  .ppanel[data-daralt] .pkenar__ad,
+  .ppanel[data-daralt] .pkenar__grup,
+  .ppanel[data-daralt] .pkenar__kisi-metin,
+  .ppanel[data-daralt] .pkenar__marka { display: none; }
+  .ppanel[data-daralt] .pkenar__liste + .pkenar__grup { display: block; height: 0; margin: var(--p-sp-3) var(--p-sp-2); font-size: 0; box-shadow: inset 0 -1px 0 var(--k-cizgi); }
+  .ppanel[data-daralt] .pkenar__kisi { background: transparent; box-shadow: none; }
+}
