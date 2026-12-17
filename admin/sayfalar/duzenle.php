@@ -13,6 +13,10 @@ $arg      = $modul['arg'] ?? [];
 
 if ($sekmeler !== []) {
     $secili = (string) ($_GET['section'] ?? '');
+    if (!isset($sekmeler[$secili]) && $rota === 'products') {   // Ürünler: sıralanabilir liste + yeni ürün + çöpe taşıma
+        require __DIR__ . '/urunler.php';
+        return;
+    }
     if (!isset($sekmeler[$secili])) {
         sekme_kutulari_ciz($sekmeler);
         return;

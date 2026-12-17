@@ -2344,3 +2344,9 @@ img.pgiris__logo-kucuk { width: 120px; }
 
 /* Gelen Kutusu okunmamış sayısı (kenar çubuğu) */
 .pkenar__sayi { margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: var(--p-fs-xs); font-weight: 700; text-align: center; }
+
+/* Ürünler listesi: tutamaçlı satırlar (sürükle-bırak, Kaydet ile) */
+.purun-liste .psatir { background: var(--p-yuzey); }
+.purun-liste .psatir.is-surukleniyor { position: relative; z-index: 2; box-shadow: var(--p-golge-pop); }
+.purun-bos { padding: var(--p-sp-4); }
+@media (max-width: 600px) { .purun-liste .psatir__gorsel { display: none; } .purun-liste .psatir { gap: var(--p-sp-3); } }
