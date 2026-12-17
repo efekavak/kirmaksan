@@ -18,5 +18,7 @@ function ikon(string $ad, string $sinif = 'ikon'): string
         'kapat'    => '<path d="M6 6l12 12M18 6 6 18"/>',
         'asagi'    => '<path d="m6 9 6 6 6-6"/>',
     ];
-    return '<svg class="' . $sinif . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($yollar[$ad] ?? '') . '</svg>';
+    /* Yön bildiren oklar sağdan sola dilde (AR) CSS ile aynalanır */
+    $yon = in_array($ad, ['sag', 'ok'], true) ? ' data-yon' : '';
+    return '<svg class="' . $sinif . '"' . $yon . ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . ($yollar[$ad] ?? '') . '</svg>';
 }

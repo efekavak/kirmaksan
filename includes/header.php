@@ -4,6 +4,7 @@
    Mobilde bilgi çubuğu gizlenir, menü düğmesi soldan çekmece açar. */
 $tesisler  = URUN_GRUPLARI['tesisler'];
 $makineler = URUN_GRUPLARI['makineler'];
+$dilSimdi  = array_values(array_filter(DILLER, fn($d) => $d['dil'] === DIL))[0];
 ?>
 <header class="ust" data-ust>
   <div class="ust-bilgi">
@@ -14,10 +15,10 @@ $makineler = URUN_GRUPLARI['makineler'];
         <a href="mailto:<?= e(SITE['eposta']) ?>"><?= ikon('posta') ?><?= e(SITE['eposta']) ?></a>
         <?php if (count(DILLER) > 1): ?>
         <div class="dil menu-acilir" data-acilir>
-          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Dil seçimi: Türkçe">TR<?= ikon('asagi', 'ikon menu-ok') ?></button>
+          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e($dilSimdi['ad']) ?>"><?= e($dilSimdi['kod']) ?><?= ikon('asagi', 'ikon menu-ok') ?></button>
           <ul class="acilir dil-liste">
             <?php foreach (DILLER as $d): ?>
-              <li><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
+              <li><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
             <?php endforeach; ?>
           </ul>
         </div>
@@ -130,7 +131,7 @@ $makineler = URUN_GRUPLARI['makineler'];
     <?php endforeach; ?>
   </nav>
   <div class="cekmece-alt">
-    <?php if (count(DILLER) > 1): ?><div class="cek-dil"><?php foreach (DILLER as $d): ?><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['kod']) ?></a><?php endforeach; ?></div><?php endif; ?>
+    <?php if (count(DILLER) > 1): ?><div class="cek-dil"><?php foreach (DILLER as $d): ?><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><?= e($d['kod']) ?></a><?php endforeach; ?></div><?php endif; ?>
     <a class="cek-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
     <div class="mega-alt-eylem">
       <a class="btn btn-cizgili mega-wa" href="https://wa.me/<?= SITE['wa_href'] ?>" target="_blank" rel="noopener"><?= ikon('whatsapp') ?>WhatsApp</a>

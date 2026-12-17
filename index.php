@@ -9,9 +9,10 @@ if (PHP_SAPI === 'cli-server' && is_file(__DIR__ . parse_url($_SERVER['REQUEST_U
 require __DIR__ . '/app/yardimci.php';
 require __DIR__ . '/app/veri.php';
 require __DIR__ . '/app/ikon.php';
+require __DIR__ . '/app/dil.php';
 
 $yol  = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
-$slug = trim(rawurldecode(substr($yol, strlen(BASE_PATH))), '/');
+$slug = dil_baslat(trim(rawurldecode(substr($yol, strlen(BASE_PATH))), '/'));
 
 $rotalar = [
     ''           => 'anasayfa',
@@ -40,4 +41,5 @@ if ($sayfa === null) {
     $sayfa = '404';
 }
 
+ob_start('dil_cevir');
 require __DIR__ . '/pages/' . $sayfa . '.php';

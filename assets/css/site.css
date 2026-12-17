@@ -836,3 +836,35 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .bl-buyuk { min-height: 320px; }
   .bl-yan a { grid-template-columns: 110px 1fr; gap: 14px; padding: 12px; }
 }
+
+/* ---------- Sağdan sola (Arapça, /ar): grid ve flex kendiliğinden aynalanır; burada yalnız sola/sağa sabit kurallar ---------- */
+[lang="ar"] body { font-family: 'Geeza Pro', 'Segoe UI', 'Noto Sans Arabic', Tahoma, Arial, sans-serif; }
+[lang="ar"] * { letter-spacing: 0 !important; }
+[dir="rtl"] svg[data-yon] { scale: -1 1; }
+[dir="rtl"] .atla { left: auto; right: 16px; }
+[dir="rtl"] .ust-teklif { margin-left: 0; margin-right: 6px; }
+[dir="rtl"] .dil-liste { right: auto; left: 0; }
+[dir="rtl"] .acilir { left: auto; right: 0; }
+[dir="rtl"] .acilir a .ikon { transform: translateX(4px); }
+[dir="rtl"] .mega-onizleme { padding-left: 0; border-left: 0; padding-right: 32px; border-right: 1px solid var(--cizgi); }
+[dir="rtl"] .cekmece:not(.acik) { transform: translateX(100%); }
+[dir="rtl"] :is(.cek-baslik, .mv-liste button) { text-align: right; }
+[dir="rtl"] .rk-liste li { padding: 4px clamp(20px, 2.4vw, 36px) 4px 0; box-shadow: inset -1px 0 0 rgba(255, 255, 255, .14); }
+[dir="rtl"] .rk-liste li + li { margin-left: 0; margin-right: clamp(20px, 2.4vw, 36px); }
+[dir="rtl"] .rk-liste li:first-child { padding-right: 0; box-shadow: none; }
+[dir="rtl"] .hkd-gorsel img:last-child { right: auto; left: 0; }
+[dir="rtl"] .bl-3-alt .btn { margin-right: 0; margin-left: 6px; }
+[dir="rtl"] .ic-liste li { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .ic-liste li::before { left: auto; right: 0; }
+[dir="rtl"] .yz-icindekiler ol { padding-left: 0; padding-right: 20px; }
+[dir="rtl"] .il-bal { left: auto; right: -9999px; }
+@media (max-width: 1023px) { [dir="rtl"] .ust-teklif { margin-right: 0; } }
+@media (max-width: 639px) {
+  [dir="rtl"] .rk-liste li { padding: 4px 16px; }
+  [dir="rtl"] .rk-liste li + li { margin-right: 0; }
+  [dir="rtl"] .rk-liste li:nth-child(odd) { padding-right: 0; box-shadow: none; }
+}
+/* Telefon, e-posta ve numaralar sağdan sola metinde ters dizilmesin */
+[dir="rtl"] :is(a[href^="tel:"], a[href^="mailto:"]):not(.sss-tel) { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .sss-tel strong { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] :is(a[href*="wa.me"], address) { unicode-bidi: plaintext; }

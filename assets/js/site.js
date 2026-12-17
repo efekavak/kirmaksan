@@ -146,12 +146,13 @@ document.querySelectorAll('[data-bl-akis]').forEach((kutu) => {
   const geri = kutu.querySelector('[data-bl-geri]');
   const ileri = kutu.querySelector('[data-bl-ileri]');
   const kartlar = [...ray.children];
+  const yon = getComputedStyle(ray).direction === 'rtl' ? 1 : -1; // sağdan sola dilde ray ters kayar
   let i = 0;
   const adim = () => kartlar[0].getBoundingClientRect().width + parseFloat(getComputedStyle(ray).columnGap || 16);
   const enCok = () => Math.max(0, kartlar.length - parseInt(getComputedStyle(ray).getPropertyValue('--gorunen'), 10));
   const git = (n) => {
     i = Math.min(enCok(), Math.max(0, n));
-    ray.style.transform = 'translateX(' + (-i * adim()) + 'px)';
+    ray.style.transform = 'translateX(' + (yon * i * adim()) + 'px)';
     geri.disabled = i === 0;
     ileri.disabled = i === enCok();
   };
@@ -163,12 +164,12 @@ document.querySelectorAll('[data-bl-akis]').forEach((kutu) => {
   addEventListener('pointermove', (o) => {
     if (bas === null) return;
     fark = o.clientX - bas;
-    if (Math.abs(fark) > 6) { suruklendi = true; ray.classList.add('surukle'); ray.style.transform = 'translateX(' + (-i * adim() + fark) + 'px)'; }
+    if (Math.abs(fark) > 6) { suruklendi = true; ray.classList.add('surukle'); ray.style.transform = 'translateX(' + (yon * i * adim() + fark) + 'px)'; }
   });
   addEventListener('pointerup', () => {
     if (bas === null) return;
     bas = null; ray.classList.remove('surukle');
-    git(Math.abs(fark) > 50 ? i + (fark < 0 ? 1 : -1) : i);
+    git(Math.abs(fark) > 50 ? i + (fark * yon > 0 ? 1 : -1) : i);
   });
   ray.addEventListener('click', (o) => { if (suruklendi) { o.preventDefault(); suruklendi = false; } });
   git(0);
