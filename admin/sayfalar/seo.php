@@ -9,7 +9,8 @@ declare(strict_types=1);
  */
 $bulunamayan = bulunamadilar();
 $sekmeler = ['pages' => ['ad' => 'Sayfalar'], 'redirects' => ['ad' => 'Yönlendirmeler'],
-             'not-found' => ['ad' => 'Bulunamayan adresler' . ($bulunamayan !== [] ? ' (' . count($bulunamayan) . ')' : '')]];
+             'not-found' => ['ad' => 'Bulunamayan adresler' . ($bulunamayan !== [] ? ' (' . count($bulunamayan) . ')' : '')],
+             'tracking' => ['ad' => 'Ölçüm ve doğrulama']];
 $sekme    = isset($sekmeler[$_GET['section'] ?? '']) ? (string) $_GET['section'] : 'pages';
 $durumAd  = ['iyi' => 'İyi', 'orta' => 'Geliştirilebilir', 'kotu' => 'Zayıf'];
 $durumUrl = ['iyi' => 'good', 'orta' => 'fair', 'kotu' => 'poor'];   // ?status= değeri İngilizce (URL sınırı)
@@ -50,6 +51,58 @@ if (isset($_GET['edit'])) {
     $pBaslik = $kayit['ad'] . ' — SEO';
     $pAlt    = 'Bu sayfanın Google’da görünen başlığı, açıklaması ve odak kelimesi.';
     $pGeri   = ['ad' => 'SEO', 'url' => panel_url('seo')];
+    duzenleyici_ciz($sema, $sonuc);
+    return;
+}
+
+/* ── Ölçüm ve doğrulama: servis servis kutular, her servis kendi ekranında (admin/semalar/olcum.php).
+   'bolum' şemadaki bölüm, 'yol' o bölümden alınacak alanlar (null: bölümdeki bilgi notu; yoksa bölümün tamamı). */
+if ($sekme === 'tracking') {
+    $olcumSite = icerik_oku('site');
+    $bagli = static function (string $yol) use ($olcumSite): string {
+        return trim((string) yol_al($olcumSite, $yol, '')) !== '' ? 'Bağlı' : 'Bağlı değil';
+    };
+    $servisler = [
+        'search-console' => ['ad' => 'Google Search Console', 'grup' => 'Arama motoru doğrulama', 'ikon' => 'fi-search', 'bolum' => 'dogrulama', 'yol' => ['olcum.search_console'],
+                             'alt' => $bagli('olcum.search_console') . ' · Google’a site sahipliğini doğrular.'],
+        'meta'           => ['ad' => 'Meta alan adı doğrulaması', 'grup' => 'Arama motoru doğrulama', 'ikon' => 'fi-globe', 'bolum' => 'dogrulama', 'yol' => ['olcum.facebook'],
+                             'alt' => $bagli('olcum.facebook') . ' · Facebook ve Instagram reklamları için.'],
+        'analytics'      => ['ad' => 'Google Analytics ve Tag Manager', 'grup' => 'Ölçüm', 'ikon' => 'fi-chart-line-up', 'bolum' => 'olcum', 'yol' => ['olcum.ga4', 'olcum.gtm', null],
+                             'alt' => 'Analytics: ' . mb_strtolower($bagli('olcum.ga4')) . ', Tag Manager: ' . mb_strtolower($bagli('olcum.gtm')) . ' · Ziyaretçi istatistikleri.'],
+        'pixel'          => ['ad' => 'Meta Pixel', 'grup' => 'Ölçüm', 'ikon' => 'fi-chart-line-up', 'bolum' => 'olcum', 'yol' => ['olcum.pixel', null],
+                             'alt' => $bagli('olcum.pixel') . ' · Facebook ve Instagram reklam ölçümü.'],
+        'clarity'        => ['ad' => 'Microsoft Clarity', 'grup' => 'Ölçüm', 'ikon' => 'fi-eye', 'bolum' => 'olcum', 'yol' => ['olcum.clarity'],
+                             'alt' => $bagli('olcum.clarity') . ' · Isı haritası ve oturum kaydı.'],
+        'cookies'        => ['ad' => 'Çerez onay bandı', 'grup' => 'Diğer', 'ikon' => 'fi-info', 'bolum' => 'cerez',
+                             'alt' => 'Ölçüm kodu bağlıysa sitenin altında çıkan onay bandının yazıları.'],
+        'custom-code'    => ['ad' => 'Sayfaya eklenen kod', 'grup' => 'Diğer', 'ikon' => 'fi-edit', 'bolum' => 'ozel-kod',
+                             'alt' => 'Chat, canlı destek, randevu widget’ı gibi kodlar.'],
+    ];
+    $servis = (string) ($_GET['service'] ?? '');
+    if (!isset($servisler[$servis])) {
+        $pAlt = 'Her servisi kendi ekranından bağlayın. Ölçüm kodları yalnız ziyaretçi çerez bandında “Kabul et” derse çalışır.';
+        $kutular = [];
+        foreach ($servisler as $k => $sv) {
+            $kutular[$k] = $sv + ['url' => panel_url('seo') . '?section=tracking&service=' . $k];
+        }
+        ust_sekmeleri_ciz($sekmeler, $sekme);
+        sekme_kutulari_ciz($kutular);
+        return;
+    }
+    $sv   = $servisler[$servis];
+    $sema = sema_yukle('olcum', ['bolum' => $sv['bolum']]);
+    $b    = $sema['bolumler'][$sv['bolum']];
+    if (isset($sv['yol'])) {   // yalnız bu servisin alanı (null: bölümdeki bilgi notu)
+        $b['alanlar'] = array_values(array_filter($b['alanlar'], static fn(array $a): bool =>
+            in_array($a['yol'] ?? null, $sv['yol'], true)));
+        $b['alanlar'] = array_map(static function (array $a): array { unset($a['yarim']); return $a; }, $b['alanlar']);
+        $b['baslik']  = $sv['ad'];
+    }
+    $sema['bolumler'] = [$sv['bolum'] => $b];
+    $pBaslik = $sv['ad'];
+    $pGeri   = ['ad' => 'Ölçüm ve doğrulama', 'url' => panel_url('seo') . '?section=tracking'];
+    $sonuc   = duzenleyici_isle($sema);
+    $pAlt    = isset($sv['yol']) ? explode(' · ', $sv['alt'], 2)[1] : (string) ($b['nerede'] ?? '');
     duzenleyici_ciz($sema, $sonuc);
     return;
 }

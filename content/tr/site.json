@@ -41,8 +41,23 @@
     "aciklama": "Butik tesisten 400 ton/gün zeytinyağı fabrikasına; dekantör, separatör, malaksör, kurulum ve servis. 2012'den beri Balıkesir Edremit.",
     "sablon": "%s | Kırmaksan"
   },
-  "analitik": {
-    "ga4": ""
-  },
-  "bildirim_eposta": "info@kirmaksan.com.tr"
+  "bildirim_eposta": "info@kirmaksan.com.tr",
+  "olcum": {
+    "search_console": "",
+    "facebook": "",
+    "ga4": "",
+    "gtm": "",
+    "pixel": "",
+    "clarity": "",
+    "cerez": {
+      "metin": "Sitemizi geliştirmek için ziyaret istatistiklerini çerezlerle ölçüyoruz.",
+      "kabul": "Kabul et",
+      "ret": "Reddet",
+      "tercih": "Çerez tercihleri"
+    },
+    "kod": {
+      "head": "",
+      "body": ""
+    }
+  }
 }

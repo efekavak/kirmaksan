@@ -44,6 +44,33 @@ function ic(string $ad, string $yol, mixed $yedek = ''): mixed
     return $d;
 }
 
+/**
+ * Ölçüm kodları (panel › SEO › Ölçüm ve doğrulama → site.json › olcum). Kimlik yoksa boş dizi: sitede ne kod ne çerez bandı basılır.
+ * Dönüş: ['ga4' => 'G-…'|'', 'gtm' => 'GTM-…'|'', 'pixel' => rakamlar|'', 'clarity' => kimlik|'', 'cerez' => [metin, kabul, ret, tercih]].
+ * Bant yazıları sayfanın dilinde (çevirisi yoksa Türkçesi).
+ */
+function olcum_kodlari(): array
+{
+    $v = static fn(string $k, string $desen): string => preg_match($desen, (string) ic('site', "olcum.$k")) ? (string) ic('site', "olcum.$k") : '';
+    $o = [
+        'ga4'     => $v('ga4', '/^G-[A-Z0-9]{4,20}$/'),
+        'gtm'     => $v('gtm', '/^GTM-[A-Z0-9]{4,12}$/'),
+        'pixel'   => $v('pixel', '/^\d{8,20}$/'),
+        'clarity' => $v('clarity', '/^[a-z0-9]{6,20}$/'),
+    ];
+    if (implode('', $o) === '') {
+        return [];
+    }
+    $c = (array) ic('site', 'olcum.cerez', []);
+    $yaz = static fn(string $k, string $v): string => trim((string) ($c[$k] ?? '')) !== '' ? trim((string) $c[$k]) : $v;
+    return $o + ['cerez' => [
+        'metin'  => $yaz('metin', 'Sitemizi geliştirmek için ziyaret istatistiklerini çerezlerle ölçüyoruz.'),
+        'kabul'  => $yaz('kabul', 'Kabul et'),
+        'ret'    => $yaz('ret', 'Reddet'),
+        'tercih' => $yaz('tercih', 'Çerez tercihleri'),
+    ]];
+}
+
 /* Sayfa başlığı: SEO başlığı şablona yerleşir ("%s | Kırmaksan"); boşsa sitenin varsayılan başlığı */
 function seo_baslik(string $baslik): string
 {

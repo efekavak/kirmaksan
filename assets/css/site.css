@@ -870,3 +870,15 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 [dir="rtl"] :is(a[href^="tel:"], a[href^="mailto:"]):not(.sss-tel) { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .sss-tel strong { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] :is(a[href*="wa.me"], address) { unicode-bidi: plaintext; }
+
+/* Çerez onay bandı (panel › SEO › Ölçüm ve doğrulama; yalnız ölçüm kimliği girildiyse) */
+.cerez { position: fixed; inset-inline-start: clamp(16px, 2vw, 28px); bottom: clamp(16px, 2vw, 28px); z-index: 70; display: grid; gap: 14px; width: min(420px, calc(100% - 32px)); padding: 18px 20px; border-radius: 3px; background: #fff; box-shadow: 0 18px 40px rgba(33, 33, 33, .16), 0 0 0 1px rgba(33, 33, 33, .06); }
+.cerez[hidden] { display: none; }
+.cerez-metin { margin: 0; color: var(--metin); font-size: .875rem; line-height: 1.55; }
+.cerez-dugmeler { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cerez-dugmeler .btn { width: 100%; justify-content: center; }
+.ft-cerez { margin-inline-start: 12px; padding: 0; border: 0; background: none; color: inherit; font: inherit; opacity: .8; cursor: pointer; transition: opacity 160ms var(--ease); }
+.ft-cerez:hover { opacity: 1; }
+@media (max-width: 760px) {
+  .cerez { inset-inline: 12px; bottom: 88px; width: auto; padding: 16px; }
+}

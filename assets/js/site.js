@@ -259,3 +259,29 @@ document.querySelectorAll('[data-mv]').forEach((kutu) => {
     });
   });
 });
+
+/* Çerez onay bandı (includes/footer.php): karar yoksa açılır; Kabul / Ret Consent Mode v2 iznini günceller ve
+   localStorage › mk_cerez'e yazılır. Footer'daki tercih bağlantısı bandı yeniden açar (onay geri alınabilir). */
+(function () {
+  var bant = document.querySelector('[data-cerez]');
+  if (!bant) return;
+  var oku = function () { try { return localStorage.getItem('mk_cerez'); } catch (e) { return null; } };
+  var izin = function (v) { return { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v }; };
+  if (!oku()) bant.hidden = false;
+  bant.querySelectorAll('[data-cerez-sec]').forEach(function (d) {
+    d.addEventListener('click', function () {
+      var karar = d.getAttribute('data-cerez-sec');
+      try { localStorage.setItem('mk_cerez', karar); } catch (e) { /* gizli sekme: yalnız bu sayfa için geçerli */ }
+      if (typeof window.gtag === 'function') window.gtag('consent', 'update', izin(karar === 'kabul' ? 'granted' : 'denied'));
+      if (typeof window.fbq === 'function') window.fbq('consent', karar === 'kabul' ? 'grant' : 'revoke');
+      if (karar === 'kabul' && typeof window.mkClarity === 'function') window.mkClarity();
+      bant.hidden = true;
+    });
+  });
+  document.querySelectorAll('[data-cerez-ac]').forEach(function (d) {
+    d.addEventListener('click', function () {
+      bant.hidden = false;
+      bant.querySelector('[data-cerez-sec="kabul"]').focus();
+    });
+  });
+})();

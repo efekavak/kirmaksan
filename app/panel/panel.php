@@ -102,8 +102,8 @@ return [
         'seo' => [
             'acik' => true, 'grup' => 'sistem', 'sira' => 10,
             'ad' => 'SEO', 'ikon' => 'fi-chart-line-up',
-            'alt' => 'Tüm sayfaların Google görünümü, SEO puanları ve yönlendirmeler',
-            'anahtarlar' => 'google arama puan yönlendirme 301 redirect meta 404',
+            'alt' => 'Tüm sayfaların Google görünümü, SEO puanları, yönlendirmeler, ölçüm kodları ve doğrulama',
+            'anahtarlar' => 'google arama puan yönlendirme 301 redirect meta 404 analytics ga4 tag manager gtm ölçüm çerez onay pixel clarity search console doğrulama',
         ],
         'settings' => [
             'acik' => true, 'grup' => 'sistem', 'sira' => 20, 'altta' => true,
@@ -112,8 +112,6 @@ return [
                                 'alt' => 'Unvan, telefon, WhatsApp, e-posta, adresler.'],
                 'identity'  => ['ad' => 'Site Kimliği', 'ikon' => 'fi-building', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'kimlik'],
                                 'alt' => 'Google başlığı, açıklama, footer metinleri.'],
-                'analytics' => ['ad' => 'Google Analytics', 'ikon' => 'fi-chart-line-up', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'olcum'],
-                                'alt' => 'GA4 ölçüm kimliği.', 'anahtarlar' => 'google analytics ga4 ölçüm istatistik'],
                 'email'     => ['ad' => 'E-posta', 'ikon' => 'fi-envelope', 'sayfa' => 'eposta',
                                 'alt' => 'Talep bildirimi ve şifre e-postası (SMTP).'],
                 'users'     => ['ad' => 'Kullanıcılar', 'ikon' => 'fi-users', 'sayfa' => 'kullanicilar',

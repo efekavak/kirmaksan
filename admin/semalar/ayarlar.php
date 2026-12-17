@@ -1,5 +1,5 @@
 <?php
-/** Site Ayarları — content/<dil>/site.json. $arg['bolum']: isletme | kimlik | olcum */
+/** Site Ayarları — content/<dil>/site.json. $arg['bolum']: isletme | kimlik (ölçüm kodları: SEO › Ölçüm ve doğrulama) */
 $bolum = (string) ($arg['bolum'] ?? 'isletme');
 $sema  = ['dosya' => 'site'];
 
@@ -68,19 +68,6 @@ if ($bolum === 'isletme') {
                 ['yol' => 'footer.kapanis_baslik', 'tip' => 'metin', 'etiket' => 'Kapanış başlığı', 'zorunlu' => true, 'max' => 80],
                 ['yol' => 'footer.kapanis_metin', 'tip' => 'uzun', 'etiket' => 'Kapanış metni', 'satir' => 2, 'max' => 300],
                 ['yol' => 'footer.marka_metin', 'tip' => 'uzun', 'etiket' => 'Logonun altındaki metin', 'satir' => 2, 'max' => 300],
-            ],
-        ],
-    ];
-} else {
-    $sema['aciklama'] = 'Google Analytics ölçüm kimliği. Kod siteye otomatik eklenir; panele kod yapıştırılmaz.';
-    $sema['bolumler'] = [
-        'analitik' => [
-            'baslik'  => 'Google Analytics',
-            'acik'    => true,
-            'alanlar' => [
-                ['yol' => 'analitik.ga4', 'tip' => 'metin', 'ortak' => true, 'etiket' => 'GA4 ölçüm kimliği', 'max' => 20, 'yer_tutucu' => 'G-XXXXXXXXXX',
-                 'desen' => '/^G-[A-Z0-9]{4,16}$/', 'desen_hata' => 'G- ile başlayan ölçüm kimliği olmalı (ör. G-AB12CD34EF).',
-                 'ipucu' => 'Google Analytics › Yönetici › Veri akışları’nda yazar. Boş bırakılırsa ölçüm yapılmaz.'],
             ],
         ],
     ];
