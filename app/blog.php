@@ -8,9 +8,9 @@ function blog_yazilar(): array
     static $yazilar = null;
     if ($yazilar !== null) return $yazilar;
     $tr = [];
-    foreach (icerik('blog', 'tr')['yazilar'] ?? [] as $y) $tr[$y['slug']] = $y;   // başlık kimlikleri (içindekiler) TR metinden
+    foreach (icerik('blog', 'tr') as $y) $tr[$y['slug']] = $y;   // başlık kimlikleri (içindekiler) TR metinden
     $yazilar = [];
-    foreach (icerik('blog')['yazilar'] ?? [] as $y) {
+    foreach (icerik('blog') as $y) {
         if (($y['durum'] ?? 'yayinda') !== 'yayinda' || (string) $y['date'] > date('Y-m-d')) continue;
         $yazilar[] = [
             'yol' => $y['slug'], 'baslik' => $y['title'], 'ozet' => $y['ozet'], 'tarih' => $y['date'],
@@ -18,6 +18,10 @@ function blog_yazilar(): array
             'meta_title' => $y['meta_title'] ?? '', 'meta_description' => $y['meta_description'] ?? '',
             'tr_icerik' => $tr[$y['slug']]['icerik'] ?? $y['icerik'],
         ];
+    }
+    if (isset($GLOBALS['ONIZLEME_YAZI'])) {   // panel önizlemesi: aynı adresli yazının yerine geçer
+        $yazilar = array_values(array_filter($yazilar, fn($y) => $y['yol'] !== $GLOBALS['ONIZLEME_YAZI']['yol']));
+        $yazilar[] = $GLOBALS['ONIZLEME_YAZI'];
     }
     usort($yazilar, fn($a, $b) => strcmp($b['tarih'], $a['tarih']));
     return $yazilar;

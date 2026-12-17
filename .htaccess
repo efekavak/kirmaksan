@@ -9,8 +9,8 @@ DirectoryIndex index.php
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Uygulama ve parça dizinlerine doğrudan istek kapalı
-    RewriteRule ^(app|includes|pages|\.seokome)(/|$) - [F]
+    # Uygulama, parça, içerik ve depolama dizinlerine doğrudan istek kapalı
+    RewriteRule ^(app|includes|pages|content|storage|\.seokome)(/|$) - [F]
 
     # Var olan dosya ve dizinlere dokunma (assets vb.)
     RewriteCond %{REQUEST_FILENAME} -f [OR]

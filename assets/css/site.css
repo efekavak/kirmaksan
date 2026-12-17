@@ -634,6 +634,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .il-form .btn { justify-self: start; }
 .il-hata { color: var(--marka); font-size: .8125rem; font-weight: 400; }
 .il-bal { position: absolute; left: -9999px; }
+.il-form .il-onay { display: flex; align-items: flex-start; gap: 12px; font-weight: 400; color: var(--soluk); line-height: 1.5; cursor: pointer; }
+.il-form .il-onay input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; padding: 0; accent-color: var(--koyu); }
 .il-tamam p { color: var(--soluk); }
 
 /* 404 */

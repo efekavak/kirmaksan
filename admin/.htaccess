@@ -1,0 +1,33 @@
+# Panel kendi giriş noktasını kullanıyor — kökteki rewrite buraya karışmıyor
+# (mod_rewrite kuralları alt dizine miras geçmez, buradaki RewriteEngine kökünkinin yerine geçer).
+
+# Modül kodu panelin iç dizin adıyla çakışabiliyor (/admin/sayfalar rotası ile admin/sayfalar/ dizini).
+# DirectorySlash açıkken Apache 301 atıp dizini servis etmeye çalışıyor ve rota hiç çalışmıyor.
+DirectorySlash Off
+
+RewriteEngine On
+RewriteOptions AllowNoSlash
+
+# Kanonik adres: yalın alan → www, HTTP → HTTPS (yalnız canlı alan adında; sitenin MK_ORIGIN'i www'lu).
+RewriteCond %{HTTP_HOST} ^kirmaksan\.com$ [NC]
+RewriteRule ^ https://www.kirmaksan.com%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} ^www\.kirmaksan\.com$ [NC]
+RewriteRule ^ https://www.kirmaksan.com%{REQUEST_URI} [R=301,L]
+
+# Sondaki / olmadan gelen /admin → /admin/ (DirectorySlash kapalı; kural olmasa klasörün kendisi istenir ve 403 döner).
+RewriteCond %{REQUEST_URI} ^(.*/admin)$ [NC]
+RewriteRule ^ %1/ [R=301,L]
+
+# Panelin iç dosyalarına doğrudan istek kapalı — tek giriş index.php.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^(cekirdek|duzen|parca|sayfalar|semalar)/ - [F]
+
+# Var olan dosya doğrudan servis edilir, kalan her şey rota tablosuna
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [QSA,L]
+
+<IfModule mod_headers.c>
+    Header set X-Robots-Tag "noindex, nofollow"
+    Header set X-Frame-Options "DENY"
+</IfModule>

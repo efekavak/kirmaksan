@@ -1,5 +1,6 @@
 <?php
-/* İletişim formu: aynı sayfaya POST; bal küpü alanı (web_sitesi) doluysa bot sayılır. Gönderim PHP mail() ile SITE['eposta']'ya. */
+/* İletişim formu: aynı sayfaya POST; bal küpü alanı (web_sitesi) doluysa bot sayılır. Kayıt + bildirim: app/form.php */
+require_once __DIR__ . '/../app/form.php';
 $form = ['ad' => '', 'telefon' => '', 'eposta' => '', 'mesaj' => ''];
 $hatalar = [];
 $gonderildi = false;
@@ -14,11 +15,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         if ($form['telefon'] === '' && $form['eposta'] === '') $hatalar['telefon'] = 'Telefon ya da e-posta yazın.';
         if ($form['eposta'] !== '' && !filter_var($form['eposta'], FILTER_VALIDATE_EMAIL)) $hatalar['eposta'] = 'E-posta adresini kontrol edin.';
         if ($form['mesaj'] === '') $hatalar['mesaj'] = 'Mesajınızı yazın.';
+        if (mb_strlen($form['ad']) > 120 || mb_strlen($form['telefon']) > 40 || mb_strlen($form['eposta']) > 160 || mb_strlen($form['mesaj']) > 5000) $hatalar['genel'] = 'Mesaj çok uzun, lütfen kısaltın.';
+        if (empty($_POST['kvkk'])) $hatalar['kvkk'] = 'Devam etmek için onay kutusunu işaretleyin.';
+        if (!$hatalar && form_sinirda()) $hatalar['genel'] = 'Kısa sürede çok fazla mesaj gönderildi. Lütfen biraz sonra tekrar deneyin.';
         if (!$hatalar) {
-            $govde = "Ad Soyad: {$form['ad']}\nTelefon: {$form['telefon']}\nE-posta: {$form['eposta']}\n\n{$form['mesaj']}\n";
-            $basliklar = 'Content-Type: text/plain; charset=UTF-8';
-            if ($form['eposta'] !== '') $basliklar .= "\r\nReply-To: " . str_replace(["\r", "\n"], '', $form['eposta']);
-            $gonderildi = @mail(SITE['eposta'], '=?UTF-8?B?' . base64_encode('Web sitesi mesajı: ' . $form['ad']) . '?=', $govde, $basliklar);
+            $gonderildi = form_kaydet($form, DIL);
             if (!$gonderildi) $hatalar['genel'] = 'Mesaj şu an gönderilemedi. Lütfen telefon ya da WhatsApp ile ulaşın.';
         }
     }
@@ -74,6 +75,7 @@ $hata = fn(string $k): string => isset($hatalar[$k]) ? '<span class="il-hata">' 
               <label>E-posta<input type="email" name="eposta" autocomplete="email" value="<?= e($form['eposta']) ?>"><?= $hata('eposta') ?></label>
             </div>
             <label>Mesajınız<textarea name="mesaj" rows="6" required><?= e($form['mesaj']) ?></textarea><?= $hata('mesaj') ?></label>
+            <label class="il-onay"><input type="checkbox" name="kvkk" value="1"<?= !empty($_POST['kvkk']) ? ' checked' : '' ?> required><span>Kişisel verilerimin bu talebe yanıt verilmesi amacıyla işlenmesini kabul ediyorum.</span></label><?= $hata('kvkk') ?>
             <label class="il-bal" aria-hidden="true">Web sitesi<input type="text" name="web_sitesi" tabindex="-1" autocomplete="off"></label>
             <button class="btn btn-kirmizi" type="submit">Gönder<?= ikon('sag') ?></button>
           </form>
