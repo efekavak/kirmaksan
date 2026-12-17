@@ -38,7 +38,7 @@ $kok      = panel_kok_kodu();
 
   <nav class="pkenar__nav">
     <?php foreach ($gruplar as $grupKod => $grupAd): ?>
-      <?php $satirlar = array_filter($moduller, static fn(array $m): bool => $m['grup'] === $grupKod && ($m['menude'] ?? true) && empty($m['altta']) && (empty($m['yonetici']) || yonetici_mi())); ?>
+      <?php $satirlar = array_filter($moduller, static fn(array $m): bool => $m['grup'] === $grupKod && ($m['menude'] ?? true) && empty($m['altta'])); ?>
       <?php if ($satirlar === []) { continue; } ?>
 
       <p class="pkenar__grup"><?= e($grupAd) ?></p>

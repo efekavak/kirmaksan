@@ -6,7 +6,6 @@ declare(strict_types=1);
  *
  * Sidebar bu dosyadan çiziliyor: `acik => false` olan modül ne menüde görünür ne de adrese
  * elle yazılınca açılır. Modül kodu = adres (İNGİLİZCE): /admin/pages?section=home … Arayüz metinleri Türkçe.
- * `yonetici => true` olan modül ve sekme Editör rolüne kapalıdır (admin/index.php).
  */
 
 return [
@@ -18,7 +17,7 @@ return [
      * oturum_giris() reddeder. Hesaplar: Site Ayarları › Kullanıcılar (storage/panel-kullanicilar.json).
      */
     'giris' => array_merge(
-        ['kullanici' => 'kirmaksan', 'hash' => '', 'ad' => 'Kırmaksan', 'rol' => 'yonetici'],
+        ['kullanici' => 'kirmaksan', 'hash' => '', 'ad' => 'Kırmaksan'],
         is_file(__DIR__ . '/panel-hesap.php') ? (array) require __DIR__ . '/panel-hesap.php' : []
     ),
 
@@ -101,7 +100,7 @@ return [
         ],
 
         'seo' => [
-            'acik' => true, 'grup' => 'sistem', 'sira' => 10, 'yonetici' => true,
+            'acik' => true, 'grup' => 'sistem', 'sira' => 10,
             'ad' => 'SEO', 'ikon' => 'fi-chart-line-up',
             'alt' => 'Tüm sayfaların Google görünümü, SEO puanları ve yönlendirmeler',
             'anahtarlar' => 'google arama puan yönlendirme 301 redirect meta 404',
@@ -109,19 +108,19 @@ return [
         'settings' => [
             'acik' => true, 'grup' => 'sistem', 'sira' => 20, 'altta' => true,
             'sekmeler' => [
-                'business'  => ['yonetici' => true, 'ad' => 'İşletme Bilgileri', 'ikon' => 'fi-marker', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'isletme'],
+                'business'  => ['ad' => 'İşletme Bilgileri', 'ikon' => 'fi-marker', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'isletme'],
                                 'alt' => 'Unvan, telefon, WhatsApp, e-posta, adresler.'],
-                'identity'  => ['yonetici' => true, 'ad' => 'Site Kimliği', 'ikon' => 'fi-building', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'kimlik'],
+                'identity'  => ['ad' => 'Site Kimliği', 'ikon' => 'fi-building', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'kimlik'],
                                 'alt' => 'Google başlığı, açıklama, footer metinleri.'],
-                'analytics' => ['yonetici' => true, 'ad' => 'Google Analytics', 'ikon' => 'fi-chart-line-up', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'olcum'],
+                'analytics' => ['ad' => 'Google Analytics', 'ikon' => 'fi-chart-line-up', 'sema' => 'ayarlar', 'arg' => ['bolum' => 'olcum'],
                                 'alt' => 'GA4 ölçüm kimliği.', 'anahtarlar' => 'google analytics ga4 ölçüm istatistik'],
-                'email'     => ['yonetici' => true, 'ad' => 'E-posta', 'ikon' => 'fi-envelope', 'sayfa' => 'eposta',
+                'email'     => ['ad' => 'E-posta', 'ikon' => 'fi-envelope', 'sayfa' => 'eposta',
                                 'alt' => 'Talep bildirimi ve şifre e-postası (SMTP).'],
                 'users'     => ['ad' => 'Kullanıcılar', 'ikon' => 'fi-users', 'sayfa' => 'kullanicilar',
                                 'alt' => 'Panel hesapları, roller, şifreler.'],
-                'trash'     => ['yonetici' => true, 'ad' => 'Çöp Kutusu', 'ikon' => 'fi-trash', 'sayfa' => 'cop',
+                'trash'     => ['ad' => 'Çöp Kutusu', 'ikon' => 'fi-trash', 'sayfa' => 'cop',
                                 'alt' => 'Silinenler 30 gün burada; geri yüklenebilir.'],
-                'activity'  => ['yonetici' => true, 'ad' => 'İşlem Kaydı', 'ikon' => 'fi-clock', 'sayfa' => 'islemler',
+                'activity'  => ['ad' => 'İşlem Kaydı', 'ikon' => 'fi-clock', 'sayfa' => 'islemler',
                                 'alt' => 'Panelde kim, ne zaman, neyi değiştirdi.'],
             ],
             'ad' => 'Site Ayarları', 'ikon' => 'fi-settings',

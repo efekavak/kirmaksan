@@ -107,23 +107,6 @@ if ($modul === null) {
     exit;
 }
 
-/* Yetki kapısı (Kırmaksan, 2026-12-17): Editör rolü yönetici modüllerini açamaz ve hiçbir yerde
-   silme yapamaz (yazı, görsel, talep, çöp kutusu). İçerik düzenleme ve görsel yükleme açıktır. */
-if (!yonetici_mi()) {
-    $silme = in_array((string) ($_POST['islem'] ?? ''), ['sil', 'temizle'], true) || isset($_POST['kalici']);
-    if (!empty($modul['yonetici']) || (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && $silme)) {
-        http_response_code(403);
-        if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
-            bildirim('olumsuz', 'Bu işlem yalnız yönetici hesabıyla yapılabilir.');
-            panel_yonlendir();
-        }
-        $modul = ['ad' => 'Yetkiniz Yok', 'alt' => 'Bu bölüm yalnız yönetici hesabıyla açılır.', 'ikon' => 'fi-lock'];
-        $sayfa = __DIR__ . '/sayfalar/bulunamadi.php';
-        require __DIR__ . '/duzen/kabuk.php';
-        exit;
-    }
-}
-
 /* Şemalı modüller (sayfalar, dersler, site ayarları) ortak düzenleme ekranını
    kullanır. Diğerlerinde sayfa dosyası yoksa ortak yer tutucu basılır. */
 $sayfa = !empty($modul['sema']) || !empty($modul['sekmeler'])

@@ -13,5 +13,4 @@ return [
     'kullanici' => 'kirmaksan',
     'hash'      => '',           // password_hash() çıktısı — BOŞ bırakılırsa giriş kapalı
     'ad'        => 'Kırmaksan',
-    'rol'       => 'yonetici',
 ];

@@ -21,7 +21,7 @@ $temeller = [
     ['fi-globe', 'Üç dil', 'Metin alanlarının üstünde TR · AR · GR düğmeleri vardır. Türkçe yazıp kaydedin, sonra AR ya da GR’ye geçip çeviriyi yazın. Çevirisi boş olan alan o dilde Türkçesiyle görünür. Türkçe metni değiştirirseniz çeviri yerinde kalır ama düğmenin yanında uyarı noktası çıkar ve Özet’te “Türkçesi değişen çeviri” olarak listelenir.'],
     ['fi-clock', 'Otomatik saklama', 'Yazarken birkaç saniyede bir kaydedilmemiş hâliniz sunucuda saklanır (siteye gitmez). Tarayıcı kapanırsa ekrana döndüğünüzde “Geri yükle” sorulur.'],
     ['fi-time-past', 'Geçmiş', 'Her düzenleme ekranının Yayınla kutusunda “Geçmiş” bağlantısı vardır: eski hâlleri alan alan görür, istediğinize tek tıkla dönersiniz. Dönüş de geçmişe eklenir.'],
-    ['fi-trash', 'Silme', 'Silinen blog yazısı, mesaj ve görsel 30 gün Site Ayarları › Çöp Kutusu’nda durur; oradan geri gelir. Silme düğmeleri iki kez tıklama ister. Editör hesapları silme yapamaz.'],
+    ['fi-trash', 'Silme', 'Silinen blog yazısı, mesaj ve görsel 30 gün Site Ayarları › Çöp Kutusu’nda durur; oradan geri gelir. Silme düğmeleri iki kez tıklama ister.'],
     ['fi-grip-dots-vertical', 'Sıralama', 'Listelerde satırın solundaki tutamaçtan tutup sürükleyin. Klavyeyle tutamağa gelip yukarı / aşağı ok tuşlarıyla da taşıyabilirsiniz.'],
     ['fi-search', 'Arama', 'Üstteki “Ayar veya içerik ara” kutusu (klavyede / tuşu) aradığınız alanı bulur ve doğrudan oraya götürür.'],
     ['fi-bell', 'Bekleyen işler', 'Zil simgesi okunmamış mesajları, güncellenecek çevirileri, yönlendirilmesi gereken adresleri ve eksik alanları listeler; tıklayınca ilgili ekran açılır.'],
@@ -36,7 +36,7 @@ $sorular = [
     ['Sitedeki formdan gelen mesajlar nerede?', 'Gelen Kutusu’nda. Yeni mesaj gelince menüde okunmamış sayısı görünür ve Site Ayarları › E-posta’daki adreslere bildirim gider. E-posta gitmese de mesaj Gelen Kutusu’nda kayıtlıdır.'],
     ['Telefon numarası ya da adres değişti.', 'Site Ayarları › İşletme Bilgileri’nden değiştirin; header, footer ve İletişim sayfası birlikte güncellenir.'],
     ['Eski bir adrese gelenler hata sayfası görüyor.', 'SEO › Bulunamayan adresler, açılmayan adresleri sayar. “Yönlendir” ile doğru sayfaya bağlayın.'],
-    ['Yeni bir kullanıcı açmak istiyorum.', 'Site Ayarları › Kullanıcılar’dan (yalnız yönetici) kullanıcı ekleyin. Editör rolü içerikleri düzenler; silme, site ayarları ve hesaplar ona kapalıdır.'],
+    ['Yeni bir kullanıcı açmak istiyorum.', 'Site Ayarları › Kullanıcılar’dan kullanıcı ekleyin. Her hesap panelin tamamını kullanır; şifre paylaşmak yerine herkese ayrı hesap açın.'],
     ['Kimin neyi değiştirdiğini görmek istiyorum.', 'Site Ayarları › İşlem Kaydı her kaydı kişisi, ekranı ve değişen alanlarıyla listeler.'],
 ];
 $pAlt = 'Panelin nasıl çalıştığı, her bölümün ne işe yaradığı ve sık karşılaşılan durumlar.';

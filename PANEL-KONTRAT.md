@@ -1,6 +1,6 @@
 # Panel Kontratı — Kırmaksan
 
-> Efe'nin kararları (2026-12-17): tam panel · çeviri alanın üstünde TR/AR/GR · hazır PHP panel çekirdeği + JSON (SQLite yerine) · Yönetici + Editör.
+> Efe'nin kararları (2026-12-17): tam panel · çeviri alanın üstünde TR/AR/GR · hazır PHP panel çekirdeği + JSON (SQLite yerine) · ~~Yönetici + Editör~~ → tek yetki düzeyi (Efe, 2026-12-17: 'tek panelde olacak bütün ayarlar').
 > Onay alınmadan şema yazılmaz. Burada yazan her modül teslim denetiminden geçmeden iş kapanmaz.
 
 ## 1. Kimlik
@@ -13,12 +13,8 @@
 
 ## 2. Roller
 
-| Rol | Kim | Yetki |
-|---|---|---|
-| Yönetici | Site Destek + Kırmaksan sahibi | her şey: ayarlar, kullanıcılar, silme, yönlendirmeler |
-| Editör | Kırmaksan personeli | içerik ekle/düzenle; silme, ayarlar, kullanıcılar yok |
+Tek yetki düzeyi: her hesap panelin tamamını kullanır (ayarlar, kullanıcılar, silme, yönlendirmeler). Birden fazla kişi için ayrı hesap açılır; işlem kaydı kimin neyi değiştirdiğini tutar.
 
-- Roller her POST işleyicisinin ilk satırında denetlenir (`yetki('sil')` gibi).
 - Şifre sıfırlama e-postayla yapılır. Posta gitmezse yönetici, panelde tek kullanımlık sıfırlama bağlantısı üretir.
 - Girişte hız sınırı var: aynı IP ve hesaptan 8 hatalı denemede 15 dakika kilit.
 

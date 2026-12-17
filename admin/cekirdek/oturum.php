@@ -256,9 +256,6 @@ function oturum_giris(string $kullanici, string $sifre, bool $hatirla): ?string
     $_SESSION['panel_kullanici'] = [
         'kullanici' => (string) $hesap['kullanici'],
         'ad'        => (string) $hesap['ad'],
-        /* Rol (Kırmaksan, 2026-12-17): yonetici | editor. Editör içerik düzenler; silme, site ayarları ve
-           başka hesaplar kapalıdır (admin/index.php › yetki kapısı). Rolü olmayan eski kayıt yöneticidir. */
-        'rol'       => kullanici_rolu($hesap),
         'kimlik'    => (string) ($hesap['eposta'] ?? '') !== ''
             ? (string) $hesap['eposta']
             : '@' . (string) $hesap['kullanici'],
@@ -281,12 +278,6 @@ function oturum_giris(string $kullanici, string $sifre, bool $hatirla): ?string
     hatirlanan_yaz($kullanici, $hatirla);
 
     return null;
-}
-
-/** Açık oturum yönetici mi? Rol oturumda tutulur; hesabın rolü değişince 'surum' artar ve oturum yenilenir. */
-function yonetici_mi(): bool
-{
-    return (oturum_kullanici()['rol'] ?? 'yonetici') === 'yonetici';
 }
 
 function oturum_cikis(): void

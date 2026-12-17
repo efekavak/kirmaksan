@@ -83,9 +83,6 @@ if ($slug !== null || isset($_GET['new'])) {
         . '<input type="hidden" name="jeton" value="' . e(oturum_jeton()) . '" form="sil-form">'
         . '<input type="hidden" name="islem" value="sil" form="sil-form">'
         . '<button type="submit" form="sil-form" class="pbtn pbtn--tehlike pbtn--kucuk" data-iki-asamali="Emin misiniz? Tekrar tıklayın">' . ikon_html('fi-trash') . '<span>Çöpe taşı</span></button>';
-    if (!yonetici_mi()) {   // Editör silemez
-        $silKutusu = '';
-    }
 
     $ek = trim(str_replace('%s', '', (string) (Content::load('site')['seo']['sablon'] ?? '%s')));   // başlık şablonunun eki
     // WordPress düzeni: solda başlık ve metin, sağda Yayınla, kapak ve tarih kutuları.

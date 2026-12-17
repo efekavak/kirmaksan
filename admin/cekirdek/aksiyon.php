@@ -32,8 +32,7 @@ function panel_aksiyonlar(): array
         ['kod' => 'taslak', 'ad' => 'Taslakta bekleyen ürün',             'sayi' => count(array_filter($urunler, static fn(array $u): bool => ($u['durum'] ?? 'yayinda') === 'taslak')),
          'url' => panel_url('products'), 'ikon' => 'fi-layers'],
     ];
-    $yetkili = static fn(array $a): bool => yonetici_mi() || !preg_match('~/admin/(seo|settings)~', $a['url']);   // Editör açamadığı ekrana yönlendirilmez
-    return $liste = array_values(array_filter($adaylar, static fn(array $a): bool => $a['sayi'] > 0 && $yetkili($a)));
+    return $liste = array_values(array_filter($adaylar, static fn(array $a): bool => $a['sayi'] > 0));
 }
 
 /** Zilin rozetindeki toplam. */

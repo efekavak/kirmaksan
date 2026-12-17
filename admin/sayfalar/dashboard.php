@@ -115,7 +115,7 @@ $pAksiyon = '<a class="pbtn pbtn--birincil" href="' . e(panel_url('pages')) . '"
       </span>
       <span class="psaglik__metin">
         <?= $eksik ? $eksik . ' eksik alan var.' : 'Eksik alan yok.' ?>
-        <?php if (yonetici_mi()): ?><a href="<?= e(panel_url('seo')) ?>">SEO denetimini aç<?= ikon_html('fi-arrow-small-right') ?></a><?php endif; ?>
+        <a href="<?= e(panel_url('seo')) ?>">SEO denetimini aç<?= ikon_html('fi-arrow-small-right') ?></a>
       </span>
     </div>
   </section>

@@ -8,9 +8,6 @@ declare(strict_types=1);
  * Motor: admin/cekirdek/duzenleyici.php
  */
 $sekmeler = panel_sekmeleri($modul);
-if (!yonetici_mi()) {   // Editör: yönetici sekmeleri ne ızgarada görünür ne adresle açılır
-    $sekmeler = array_filter($sekmeler, static fn(array $t): bool => empty($t['yonetici']));
-}
 $semaAdi  = (string) ($modul['sema'] ?? '');
 $arg      = $modul['arg'] ?? [];
 

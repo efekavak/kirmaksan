@@ -31,17 +31,8 @@ function kullanicilar(): array
     }
     return [[
         'id' => 'k1', 'ad' => (string) ($hesap['ad'] ?? $hesap['kullanici']), 'kullanici' => (string) $hesap['kullanici'], 'eposta' => '',
-        'hash' => (string) $hesap['hash'], 'aktif' => true, 'son_giris' => 0, 'surum' => 1, 'rol' => 'yonetici',
+        'hash' => (string) $hesap['hash'], 'aktif' => true, 'son_giris' => 0, 'surum' => 1,
     ]];
-}
-
-/** Rol adları (panelde görünen). */
-const KULLANICI_ROLLERI = ['yonetici' => 'Yönetici', 'editor' => 'Editör'];
-
-/** Hesabın rolü; kaydında rol yoksa yönetici (ilk hesap ve rol öncesi kayıtlar). */
-function kullanici_rolu(array $hesap): string
-{
-    return isset(KULLANICI_ROLLERI[$hesap['rol'] ?? '']) ? (string) $hesap['rol'] : 'yonetici';
 }
 
 function kullanicilari_yaz(array $liste): void
