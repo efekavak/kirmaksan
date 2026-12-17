@@ -1,10 +1,30 @@
 <?php
-/* Header (2026-12-14): beyaz zemin; solda logo, ortada menü, sağda dil seçici + telefon + kırmızı Teklif Al.
-   Kurumsal → küçük açılır liste, Ürünler → sade mega menü. Mobilde menü düğmesi soldan çekmece açar. */
+/* Header (Efe, 2026-12-17): üstte gri bilgi çubuğu (solda fabrika, sağda telefon + e-posta + dil);
+   altta beyaz şerit — solda logo, ortada menü, sağda kırmızı Teklif Al. Ürünler → sade mega menü.
+   Mobilde bilgi çubuğu gizlenir, menü düğmesi soldan çekmece açar. */
 $tesisler  = URUN_GRUPLARI['tesisler'];
 $makineler = URUN_GRUPLARI['makineler'];
 ?>
 <header class="ust" data-ust>
+  <div class="ust-bilgi">
+    <div class="ust-bilgi-ic">
+      <p>Fabrika: <?= e(SITE['fabrika']) ?></p>
+      <div class="ust-bilgi-sag">
+        <a href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
+        <a href="mailto:<?= e(SITE['eposta']) ?>"><?= ikon('posta') ?><?= e(SITE['eposta']) ?></a>
+        <?php if (count(DILLER) > 1): ?>
+        <div class="dil menu-acilir" data-acilir>
+          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Dil seçimi: Türkçe">TR<?= ikon('asagi', 'ikon menu-ok') ?></button>
+          <ul class="acilir dil-liste">
+            <?php foreach (DILLER as $d): ?>
+              <li><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+        <?php endif; ?>
+      </div>
+    </div>
+  </div>
   <div class="ust-serit">
     <div class="ust-serit-ic">
       <button class="ust-menu-btn" type="button" aria-expanded="false" aria-controls="cekmece" data-cekmece-ac>
@@ -38,15 +58,6 @@ $makineler = URUN_GRUPLARI['makineler'];
       </a>
 
       <div class="ust-sag">
-        <div class="dil menu-acilir" data-acilir>
-          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="Dil seçimi: Türkçe">TR<?= ikon('asagi', 'ikon menu-ok') ?></button>
-          <ul class="acilir dil-liste">
-            <?php foreach (DILLER as $d): ?>
-              <li><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-        <a class="ust-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><span><?= e(SITE['tel']) ?></span></a>
         <a class="btn btn-kirmizi ust-teklif" href="<?= url('iletisim') ?>">Teklif Al</a>
       </div>
     </div>
@@ -119,7 +130,7 @@ $makineler = URUN_GRUPLARI['makineler'];
     <?php endforeach; ?>
   </nav>
   <div class="cekmece-alt">
-    <div class="cek-dil"><?php foreach (DILLER as $d): ?><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['kod']) ?></a><?php endforeach; ?></div>
+    <?php if (count(DILLER) > 1): ?><div class="cek-dil"><?php foreach (DILLER as $d): ?><a href="<?= url($d['yol']) ?>" lang="<?= $d['lang'] ?>"<?= $d['kod'] === 'TR' ? ' aria-current="true"' : '' ?>><?= e($d['kod']) ?></a><?php endforeach; ?></div><?php endif; ?>
     <a class="cek-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
     <div class="mega-alt-eylem">
       <a class="btn btn-cizgili mega-wa" href="https://wa.me/<?= SITE['wa_href'] ?>" target="_blank" rel="noopener"><?= ikon('whatsapp') ?>WhatsApp</a>

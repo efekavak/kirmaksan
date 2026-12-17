@@ -31,7 +31,7 @@
     }
     ust.addEventListener('mouseenter', () => clearTimeout(megaZaman));
     ust.addEventListener('mouseleave', () => { megaZaman = setTimeout(megaKapat, 140); });
-    ust.querySelectorAll('[data-mega-kapat-uzerine], .ust-logo, .ust-tel, .ust-teklif').forEach((a) => {
+    ust.querySelectorAll('[data-mega-kapat-uzerine], .ust-logo, .ust-teklif').forEach((a) => {
       a.addEventListener('mouseenter', megaKapat);
       a.addEventListener('focus', megaKapat);
     });
@@ -181,7 +181,7 @@ document.querySelectorAll('[data-bl-akis]').forEach((kutu) => {
   const kok = document.documentElement;
 
   /* ---------- İçerik belirmesi ---------- */
-  const belirenler = document.querySelectorAll('.hk-sol, .hk-sag, .mk-liste li, .hizmetler .bolum-bas, .hz-liste li, .rk-sol, .rk-liste li, .bl-3-sol, .bl-3-pencere, .sss-bas, .sss-kart, .sss-liste details, .dn-ic > *');
+  const belirenler = document.querySelectorAll('.hk-oz li, .hkd-gorsel, .hk4-metin, .mk-liste li, .hizmetler .bolum-bas, .hz-liste li, .rk-sol, .rk-liste li, .bl-3-sol, .bl-3-pencere, .sss-bas, .sss-liste details, .dn-ic > *, .hh-gorsel, .hh-metin, .hi-kart, .hk-fuar h2, .hf-liste li, .uk-izgara > li, .up-ozellik li, .up-secenek li, .mv, .up-detay-satir');
   if (!azHareket && 'IntersectionObserver' in window && belirenler.length) {
     kok.classList.add('belir');
     belirenler.forEach((el) => {
@@ -231,3 +231,30 @@ document.querySelectorAll('[data-bl-akis]').forEach((kutu) => {
     history.replaceState(null, '', a.getAttribute('href'));
   });
 })();
+
+
+
+
+/* Ürün sayfası modeller: sekmeler (tık + ok tuşları) */
+document.querySelectorAll('[data-mv]').forEach((kutu) => {
+  const sekmeler = [...kutu.querySelectorAll('[role="tab"]')];
+  const sec = (b) => {
+    sekmeler.forEach((d) => {
+      const secili = d === b;
+      d.setAttribute('aria-selected', secili);
+      d.tabIndex = secili ? 0 : -1;
+      const panel = document.getElementById(d.getAttribute('aria-controls'));
+      panel.hidden = !secili;
+    });
+  };
+  sekmeler.forEach((b, i) => {
+    b.addEventListener('click', () => sec(b));
+    b.addEventListener('keydown', (o) => {
+      const yon = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[o.key];
+      if (!yon) return;
+      o.preventDefault();
+      const yeni = sekmeler[(i + yon + sekmeler.length) % sekmeler.length];
+      sec(yeni); yeni.focus();
+    });
+  });
+});

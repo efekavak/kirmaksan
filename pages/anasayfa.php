@@ -16,20 +16,21 @@
     </div>
   </section>
 
-  <?php
-  /* Hakkımızda: sade — solda başlık + yaptığımız işler (etiket), sağda kısa metin + buton */
-  $hkEtiket = ['Projelendirme', 'Üretim', 'Kurulum', 'Servis', 'Yedek Parça', 'Kontinü Hat', 'Malaksör', 'Dekantör', 'Separatör'];
-  ?>
+  <?php /* Hakkımızda (Efe, 2026-12-17 "bindirme"): solda büyük görsel + sağ altına binen kare görsel, sağda başlık + metin + çizgili 2×2 özellik + buton */ ?>
   <section class="hakkimizda" aria-labelledby="hakkimizda-baslik">
-    <div class="kap hk-ic">
-      <div class="hk-sol">
-        <h2 id="hakkimizda-baslik">Zeytinin Başkentinde, 2012'den Beri.</h2>
-        <ul class="hk-etiket">
-          <?php foreach ($hkEtiket as $et): ?><li><?= e($et) ?></li><?php endforeach; ?>
-        </ul>
+    <div class="kap hkd">
+      <div class="hkd-gorsel">
+        <img src="<?= asset('assets/img/uretim.jpg') ?>" alt="Kırmaksan fabrikasında zeytinyağı makinesi üretimi" width="1199" height="1500" loading="lazy">
+        <img src="<?= asset('assets/img/zeytin-bant.jpg') ?>" alt="Bant üzerinde ilerleyen zeytinler" width="1200" height="900" loading="lazy">
       </div>
-      <div class="hk-sag">
+      <div class="hk4-metin">
+        <h2 id="hakkimizda-baslik">Zeytinin Başkentinde, 2012'den Beri.</h2>
         <p>Kırmaksan, 2012 yılında Makine Mühendisi İlkan Kırdan tarafından Edremit'te kuruldu. Bugün zeytinyağı fabrikalarının ihtiyaç duyduğu kontinü hatları, yıkama ve kırma makinelerini, dekantör ve separatörleri üretiyor, kuruyor ve teknik desteğini veriyoruz.</p>
+        <ul class="hk-oz">
+          <?php foreach (HK_OZELLIK as $o): ?>
+            <li><span class="hk-oz-ikon"><?= ikon($o['ikon']) ?></span><span><?= e($o['ad']) ?></span></li>
+          <?php endforeach; ?>
+        </ul>
         <a class="btn btn-koyu" href="<?= url('hakkimizda') ?>">Hakkımızda<?= ikon('sag') ?></a>
       </div>
     </div>
@@ -53,6 +54,7 @@
   /* Makineler (Efe, 2026-12-15 "daha minimal ve sade"): koyu tek ton, arka plan görseli ve ok kutusu yok; çizim + ad + özellik */
   ?>
   <section class="makineler" aria-label="Makinelerimiz">
+    <div class="kap">
     <ul class="mk-liste">
       <?php foreach ($mkSira as $i => $k): $u = URUN_GRUPLARI['makineler']['urunler'][$k]; ?>
         <li>
@@ -63,6 +65,7 @@
         </li>
       <?php endforeach; ?>
     </ul>
+    </div>
   </section>
 
   <?php /* Projeden Servise (Efe, 2026-12-15): Makineler ile Rakamlar arasında beyaz bölüm; görsel kart, altta içeri çekilmiş buzlu cam panelde başlık + metin (Efe referansı) */ ?>
@@ -87,7 +90,7 @@
     </div>
   </section>
 
-  <?php /* Rakamlarla Kırmaksan (Efe, 2026-12-15): beyaz zemin, kutusuz — üstte/altta ince çizgi; solda başlık + metin + butonlar, sağda dikey ince çizgili 4 rakam */ ?>
+  <?php /* Rakamlarla Kırmaksan (Efe, 2026-12-17 koyu): site genişliğinde koyu kutu; solda başlık + metin + butonlar, sağda dikey ince çizgili 4 rakam */ ?>
   <section class="rakamlar" aria-labelledby="rakam-baslik">
     <div class="kap">
       <div class="rk-kutu">
@@ -142,34 +145,25 @@
     </div>
   </section>
 
-  <?php /* SSS (Efe referansı): üstte ortalı başlık; solda "başka sorunuz mu var" kartı, sağda sorular */ ?>
+  <?php /* SSS: solda başlık + metin, sağda sorular (sol kart 2026-12-17 kaldırıldı) */ ?>
   <section class="sss" id="sss" aria-labelledby="sss-baslik">
-    <div class="kap">
+    <div class="kap sss-ic">
       <div class="sss-bas">
         <h2 id="sss-baslik">Sıkça Sorulan Sorular</h2>
         <p>Kırmaksan, makinelerimiz, tesis kapasiteleri ve servis hakkında en çok sorulanlar.</p>
+        <a class="sss-tel" href="tel:<?= SITE['tel_href'] ?>">
+          <span class="sss-tel-ikon"><?= ikon('telefon') ?></span>
+          <span class="sss-tel-metin"><small>Cevabını bulamadınız mı? Bizi arayın.</small><strong><?= e(SITE['tel']) ?></strong></span>
+          <?= ikon('sag', 'ikon sss-tel-ok') ?>
+        </a>
       </div>
-      <div class="sss-ic">
-        <aside class="sss-kart">
-          <div class="sss-kart-ic">
-            <?= ikon('destek') ?>
-            <h3>Başka Sorunuz mu Var?</h3>
-            <p>Aradığınız cevabı bulamazsanız bizi arayın; hattınızı birlikte konuşalım.</p>
-          </div>
-          <ul class="sss-kart-iletisim">
-            <li><a href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><span><?= e(SITE['tel']) ?></span><?= ikon('sag') ?></a></li>
-            <li><a href="https://wa.me/<?= SITE['wa_href'] ?>" target="_blank" rel="noopener"><?= ikon('whatsapp') ?><span><span class="gizli">WhatsApp: </span><?= e(SITE['wa']) ?></span><?= ikon('sag') ?></a></li>
-            <li><a href="mailto:<?= SITE['eposta'] ?>"><?= ikon('posta') ?><span><?= e(SITE['eposta']) ?></span><?= ikon('sag') ?></a></li>
-          </ul>
-        </aside>
-        <div class="sss-liste">
-          <?php foreach (SSS as $i => $q): ?>
-            <details name="sss"<?= $i === 0 ? ' open' : '' ?>>
-              <summary><?= e($q['soru']) ?><span class="sss-isaret" aria-hidden="true"></span></summary>
-              <p><?= e($q['cevap']) ?></p>
-            </details>
-          <?php endforeach; ?>
-        </div>
+      <div class="sss-liste">
+        <?php foreach (SSS as $i => $q): ?>
+          <details name="sss"<?= $i === 0 ? ' open' : '' ?>>
+            <summary><?= e($q['soru']) ?><span class="sss-isaret" aria-hidden="true"></span></summary>
+            <p><?= e($q['cevap']) ?></p>
+          </details>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>

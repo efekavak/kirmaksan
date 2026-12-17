@@ -12,6 +12,7 @@ const SITE = [
     'wa'        => '0535 625 52 58',
     'wa_href'   => '905356255258',
     'eposta'    => 'info@kirmaksan.com.tr',
+    'fabrika'   => 'Balıkesir 2. OSB, Altıeylül',   // header üst bilgi çubuğu (tam adres İLETİŞİM'de)
     'kurulus'   => 2012,
 ];
 
@@ -43,14 +44,13 @@ const URUN_GRUPLARI = [
 
 /* Üst menü. 'tur' => mega (Ürünler), acilir (küçük açılır liste) ya da düz bağlantı. */
 const MENU = [
-    ['ad' => 'Kurumsal', 'yol' => 'hakkimizda', 'tur' => 'acilir', 'alt' => [
-        ['ad' => 'Hakkımızda',  'yol' => 'hakkimizda'],
-        ['ad' => 'Referanslar', 'yol' => 'referanslar'],
-        ['ad' => 'Blog',        'yol' => 'blog'],
-    ]],
-    ['ad' => 'Ürünler',  'yol' => 'urunler',  'tur' => 'mega'],
-    ['ad' => 'Servis',   'yol' => 'servis',   'tur' => 'link'],
-    ['ad' => 'İletişim', 'yol' => 'iletisim', 'tur' => 'link'],
+    /* Efe 2026-12-17: Kurumsal açılır liste değil düz bağlantı; Referanslar ve Blog ana menüde */
+    ['ad' => 'Kurumsal',    'yol' => 'hakkimizda',  'tur' => 'link'],
+    ['ad' => 'Ürünler',     'yol' => 'urunler',     'tur' => 'mega'],
+    ['ad' => 'Servis',      'yol' => 'servis',      'tur' => 'link'],
+    ['ad' => 'Referanslar', 'yol' => 'referanslar', 'tur' => 'link'],
+    ['ad' => 'Blog',        'yol' => 'blog',        'tur' => 'link'],
+    ['ad' => 'İletişim',    'yol' => 'iletisim',    'tur' => 'link'],
 ];
 
 /* Ana sayfa hizmet kartları — eski sitedeki "projelendirme, üretim, kurulum, servis" kapsamından. */
@@ -58,6 +58,14 @@ const HIZMETLER = [
     ['ad' => 'Projelendirme',    'metin' => 'Kapasitenize ve alanınıza göre hattı birlikte planlıyoruz.',         'gorsel' => 'assets/img/projelendirme.jpg', 'yol' => 'tesisler'],
     ['ad' => 'Üretim ve Kurulum', 'metin' => 'Makineleri Balıkesir\'deki fabrikamızda üretip sahada kuruyoruz.', 'gorsel' => 'assets/img/uretim.jpg',        'yol' => 'urunler'],
     ['ad' => 'Servis',           'metin' => 'Sezon öncesi bakım ve yedek parçayla hattınız çalışır kalsın.',    'gorsel' => 'assets/img/servis.jpg',        'yol' => 'servis'],
+];
+
+/* Hakkımızda — bizi öne çıkaran özellikler (mevcut site ve SSS cevaplarındaki bilgilerden, 2026-12-17). */
+const HK_OZELLIK = [
+    ['ikon' => 'fabrika', 'ad' => 'Kendi fabrikamızda üretim'],
+    ['ikon' => 'katman',  'ad' => 'Projeden ruhsata tek elden'],
+    ['ikon' => 'olcek',   'ad' => '50 kg/saat – 400 ton/gün'],
+    ['ikon' => 'anahtar', 'ad' => 'Orijinal yedek parça'],
 ];
 
 /* Hero altı rakam şeridi — hepsi mevcut sitedeki bilgilerden. */
@@ -120,11 +128,12 @@ const HERO = [
     'ikinci' => ['ad' => 'Tesisleri İncele', 'yol' => 'tesisler'],
 ];
 
-/* Dil seçici — mevcut sitedeki diller: TR, AR, GR. AR/GR sayfaları iç sayfalarla birlikte gelecek. */
+/* Dil seçici — mevcut sitedeki diller: TR, AR, GR. AR/GR çevirileri gelene kadar kapalı (2026-12-17);
+   tek dil kalınca header dil seçiciyi hiç göstermez. Çeviri gelince satırları geri açın. */
 const DILLER = [
     ['kod' => 'TR', 'ad' => 'Türkçe',   'lang' => 'tr', 'yol' => ''],
-    ['kod' => 'AR', 'ad' => 'العربية',  'lang' => 'ar', 'yol' => 'ar'],
-    ['kod' => 'GR', 'ad' => 'Ελληνικά', 'lang' => 'el', 'yol' => 'gr'],
+    // ['kod' => 'AR', 'ad' => 'العربية',  'lang' => 'ar', 'yol' => 'ar'],
+    // ['kod' => 'GR', 'ad' => 'Ελληνικά', 'lang' => 'el', 'yol' => 'gr'],
 ];
 
 /* Ana sayfa dünya haritası: Balıkesir'den yay çizilecek ihracat ülkeleri.
