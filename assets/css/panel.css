@@ -2286,12 +2286,8 @@ img.pgiris__logo-kucuk { width: 120px; }
 
 /* Gelen Kutusu okunmamış sayısı (kenar çubuğu) */
 .pkenar__sayi { margin-left: auto; min-width: 20px; padding: 1px 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); color: #fff; font-size: var(--p-fs-xs); font-weight: 700; text-align: center; }
-
-/* Ürünler listesi: tutamaçlı satırlar (sürükle-bırak, Kaydet ile) */
-.purun-liste .psatir { background: var(--p-yuzey); }
-.purun-liste .psatir.is-surukleniyor { position: relative; z-index: 2; box-shadow: var(--p-golge-pop); }
+/* Ürünler listesi: boş grup iletisi */
 .purun-bos { padding: var(--p-sp-4); }
-@media (max-width: 600px) { .purun-liste .psatir__gorsel { display: none; } .purun-liste .psatir { gap: var(--p-sp-3); } }
 
 /* Sayfa başlığının altındaki tek dil seçimi: bütün çevrilebilir alanları o dile geçirir */
 .pdil--genel { margin-top: var(--p-sp-4); }
@@ -2343,14 +2339,22 @@ img.pgiris__logo-kucuk { width: 120px; }
 
 /* ---- Özet: tek şerit + iki sütun (2026-12-17, A seçildi) ---- */
 .palt-serit { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: var(--p-sp-4); border-radius: var(--p-r-kart); background: var(--p-yuzey); box-shadow: var(--p-golge-kart); overflow: hidden; }
-.palt-serit a { display: grid; gap: 6px; padding: 18px var(--p-sp-5); color: inherit; text-decoration: none; }
+.palt-serit a { display: grid; gap: 8px; padding: 18px var(--p-sp-5); color: inherit; text-decoration: none; }
+.palt-serit__etiket { display: flex; align-items: center; gap: 8px; }
+.palt-serit__etiket svg { width: 15px; height: 15px; flex: none; }
+.palt-serit small { color: var(--p-sonuk-2); font-size: var(--p-fs-sm); }
 .palt-serit a + a { box-shadow: inset 1px 0 0 var(--p-cizgi); }
 .palt-serit a:hover { background: var(--p-yuzey-2); }
 .palt-serit span { color: var(--p-sonuk); font-size: var(--p-fs-md); }
 .palt-serit b { font-size: 30px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
 .palt-iki { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--p-sp-4); align-items: start; }
 .palt-yigin { display: grid; gap: var(--p-sp-4); }
-.palt-bos { margin: 0; color: var(--p-sonuk); font-size: var(--p-fs-md); }
+.palt-bos { display: flex; align-items: center; gap: var(--p-sp-4); padding: var(--p-sp-5) 0; color: var(--p-sonuk); font-size: var(--p-fs-md); line-height: 1.5; }
+.palt-bos b { display: block; margin-bottom: 2px; color: var(--p-ink); font-size: var(--p-fs-base); font-weight: 600; }
+.palt-bas-link { margin-left: auto; align-self: center; color: var(--p-sonuk); font-size: var(--p-fs-md); text-decoration: none; }
+.palt-bas-link:hover { color: var(--p-ink); }
+.palt-not { display: flex; align-items: center; gap: 6px; margin: 0; padding: 0 4px; color: var(--p-sonuk-2); font-size: var(--p-fs-sm); }
+.palt-not svg { width: 13px; height: 13px; }
 .palt-satir { display: grid; grid-template-columns: minmax(0, 10em) minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 10px 0; color: inherit; font-size: var(--p-fs-md); text-decoration: none; }
 .palt-satir + .palt-satir { box-shadow: inset 0 1px 0 var(--p-cizgi); }
 .palt-satir__ad { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
@@ -2398,4 +2402,41 @@ img.pgiris__logo-kucuk { width: 120px; }
   .palt-a__son, .palt-a__eylem { display: none; }
   .palt-a__puan { grid-row: 1; grid-column: 2; }
   .palt-a__alt { white-space: normal; }
+}
+
+/* ---- Ürünler listesi (2026-12-17, A seçildi): üstte yeni ürün satırı, tablo satırları ---- */
+.pdurum-rozet { display: inline-flex; align-items: center; height: 22px; padding: 0 8px; border-radius: var(--p-r); background: var(--p-yuzey-2); color: var(--p-sonuk); font-size: var(--p-fs-sm); font-weight: 600; white-space: nowrap; }
+.pdurum-rozet--yayinda { background: var(--p-ok-bg); color: var(--p-ok); }
+.purn-yeni { display: grid; grid-template-columns: auto minmax(0, 1fr) 220px auto; gap: var(--p-sp-3); align-items: center; margin-bottom: var(--p-sp-5); padding: 12px var(--p-sp-5); border-radius: var(--p-r-kart); background: var(--p-yuzey); box-shadow: var(--p-golge-kart); }
+.purn-yeni__etiket { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; white-space: nowrap; }
+.purn-yeni__etiket svg { width: 16px; height: 16px; }
+.purn-grup { margin-bottom: var(--p-sp-5); }
+.purn-grup .psecim-grup span { margin-left: 6px; color: var(--p-sonuk-2); font-weight: 400; }
+.purn-eylem { display: flex; justify-content: flex-end; align-items: center; gap: 4px; }
+.purn-a { border-radius: var(--p-r-kart); background: var(--p-yuzey); box-shadow: var(--p-golge-kart); overflow: hidden; }
+.purn-a__satir { display: grid; align-items: center; gap: var(--p-sp-4); padding: 10px var(--p-sp-5) 10px var(--p-sp-3); background: var(--p-yuzey); }
+.purn-a__satir + .purn-a__satir { border-top: 1px solid var(--p-cizgi); }
+.purn-a__satir:hover { background: var(--p-yuzey-2); }
+.purn-a__satir.is-surukleniyor { position: relative; z-index: 2; box-shadow: var(--p-golge-pop); }
+.purn-a__satir { grid-template-columns: 24px minmax(0, 1fr) 220px 80px auto; }
+.purn-a__ana { display: flex; align-items: center; gap: var(--p-sp-3); min-width: 0; color: inherit; text-decoration: none; }
+.purn-a__gorsel { flex: none; width: 56px; height: 42px; overflow: hidden; border-radius: var(--p-r); background: var(--p-yuzey-2); }
+.purn-a__gorsel img { width: 100%; height: 100%; object-fit: cover; }
+.purn-a__metin { display: grid; gap: 2px; min-width: 0; }
+.purn-a__ad { font-weight: 600; }
+.purn-a__alt, .purn-a__adres { overflow: hidden; color: var(--p-sonuk); font-size: var(--p-fs-md); text-overflow: ellipsis; white-space: nowrap; }
+.purn-a__adres { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+@media (max-width: 1180px) {
+  .purn-a__satir { grid-template-columns: 24px minmax(0, 1fr) 80px auto; }
+  .purn-a__adres { display: none; }
+}
+@media (max-width: 760px) {
+  .purn-yeni { grid-template-columns: minmax(0, 1fr); }
+  .purn-a__satir { grid-template-columns: 24px minmax(0, 1fr) auto; }
+  .purn-a__satir > span:nth-last-child(2) { display: none; }
+  .purn-a__satir .purn-eylem .pbtn--ikincil span { display: none; }
+}
+@media (max-width: 560px) {
+  .purn-a__gorsel { display: none; }
+  .purn-a__satir { padding-right: var(--p-sp-3); gap: var(--p-sp-3); }
 }
