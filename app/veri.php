@@ -128,12 +128,11 @@ const HERO = [
     'ikinci' => ['ad' => 'Tesisleri İncele', 'yol' => 'tesisler'],
 ];
 
-/* Dil seçici — mevcut sitedeki diller: TR, AR, GR. AR/GR çevirileri gelene kadar kapalı (2026-12-17);
-   tek dil kalınca header dil seçiciyi hiç göstermez. Çeviri gelince satırları geri açın. */
+/* Dil seçici — mevcut sitedeki diller: TR, AR, GR (Efe 2026-12-17: seçicide kalsın). AR/GR sayfaları henüz yok. */
 const DILLER = [
     ['kod' => 'TR', 'ad' => 'Türkçe',   'lang' => 'tr', 'yol' => ''],
-    // ['kod' => 'AR', 'ad' => 'العربية',  'lang' => 'ar', 'yol' => 'ar'],
-    // ['kod' => 'GR', 'ad' => 'Ελληνικά', 'lang' => 'el', 'yol' => 'gr'],
+    ['kod' => 'AR', 'ad' => 'العربية',  'lang' => 'ar', 'yol' => 'ar'],
+    ['kod' => 'GR', 'ad' => 'Ελληνικά', 'lang' => 'el', 'yol' => 'gr'],
 ];
 
 /* Ana sayfa dünya haritası: Balıkesir'den yay çizilecek ihracat ülkeleri.
