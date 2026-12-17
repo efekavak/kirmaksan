@@ -3,7 +3,6 @@
    ortak sayfa başı · ürün açıklaması (metin + zeminsiz makine) ve özellik kartları
    · Modeller (görselli kartlar) · Nasıl Çalışır / Ayrıntılar (koyu) · Hat Bileşenleri · Görseller · Diğer ürünler.
    $urunAd index.php'den; içerik URUN_GRUPLARI + URUN_ICERIK. */
-require_once __DIR__ . '/../app/urunler.php';
 $urun = null;
 foreach (URUN_GRUPLARI as $g) {
     foreach ($g['urunler'] as $aday) {
@@ -11,10 +10,9 @@ foreach (URUN_GRUPLARI as $g) {
     }
 }
 $urunIc = URUN_ICERIK[$urunAd];
-$grupAd = mb_convert_case($urunGrup['ad'], MB_CASE_TITLE, 'UTF-8');
 
-$sayfa_baslik   = $urun['ad'] . ' | Kırmaksan';
-$sayfa_aciklama = $urunIc['ozet'];
+$sayfa_baslik   = seo_baslik($urunIc['seo']['baslik'] ?: $urun['ad']);
+$sayfa_aciklama = $urunIc['seo']['aciklama'] ?: $urunIc['ozet'];
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
 
@@ -42,7 +40,7 @@ $giris = $urunIc['giris'];
       <div class="up-genel">
         <div class="up-genel-gorsel<?= $anaKesik ? ' kesik' : '' ?>"><img src="<?= asset($anaGorsel) ?>" alt="<?= e($urun['ad']) ?>" fetchpriority="high"></div>
         <div class="up-genel-metin">
-          <h2 class="ic-h2" id="genel-baslik"><?= e($urun['ad']) ?> Hakkında</h2>
+          <h2 class="ic-h2" id="genel-baslik"><?= e($urunIc['hakkinda']) ?></h2>
           <p class="up-oz"><?= e($giris[0]) ?></p>
           <?php foreach (array_slice($giris, 1) as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
           <a class="bag-ok" href="<?= url('iletisim') ?>">Bu ürün için teklif alın<?= ikon('sag') ?></a>
@@ -142,7 +140,7 @@ $giris = $urunIc['giris'];
   <section class="<?= $zemin() ?>" aria-labelledby="diger-baslik">
     <div class="kap">
       <div class="ic-bas">
-        <h2 class="ic-h2" id="diger-baslik">Diğer <?= e($grupAd) ?></h2>
+        <h2 class="ic-h2" id="diger-baslik"><?= e($urunGrup['diger']) ?></h2>
         <a class="bag-ok" href="<?= url('urunler') ?>">Tüm Ürünler<?= ikon('sag') ?></a>
       </div>
       <ul class="uk-izgara">

@@ -1,0 +1,48 @@
+{
+  "ad": "Kırmaksan",
+  "unvan": "İKMS Makine İmalat İthalat İhracat San. Tic. Ltd. Şti.",
+  "slogan": "Zeytinyağı tesis teknolojileri",
+  "tel": "0266 373 11 64",
+  "wa": "0535 625 52 58",
+  "eposta": "info@kirmaksan.com.tr",
+  "fabrika": "Balıkesir 2. OSB, Altıeylül",
+  "kurulus": 2012,
+  "adresler": [
+    {
+      "ad": "Fabrika",
+      "metin": "Gaziosmanpaşa OSB Mah. Haddeciler OSB/1. Sk. No: 12 İç Kapı B, Altıeylül / Balıkesir"
+    },
+    {
+      "ad": "Ofis",
+      "metin": "Gazicelal Mah. Akçay Cad. Körfez İşhanı No: 54/39, Edremit / Balıkesir"
+    }
+  ],
+  "sosyal": [
+    {
+      "ad": "Instagram",
+      "href": "https://www.instagram.com/kirmaksan/"
+    },
+    {
+      "ad": "Facebook",
+      "href": "https://www.facebook.com/kirmaksan"
+    },
+    {
+      "ad": "YouTube",
+      "href": "https://www.youtube.com/@kirmaksanmuhendislik3843"
+    }
+  ],
+  "footer": {
+    "kapanis_baslik": "Hattınızı Birlikte Planlayalım",
+    "kapanis_metin": "Kapasitenizi ve alanınızı anlatın; size uygun hattı birlikte çizelim.",
+    "marka_metin": "Zeytinyağı fabrikası makineleri, tesis kurulumu ve servis. 2012'den beri Edremit, Balıkesir."
+  },
+  "seo": {
+    "baslik": "Kırmaksan | Zeytinyağı Fabrikası Makineleri ve Tesis Kurulumu",
+    "aciklama": "Butik tesisten 400 ton/gün zeytinyağı fabrikasına; dekantör, separatör, malaksör, kurulum ve servis. 2012'den beri Balıkesir Edremit.",
+    "sablon": "%s | Kırmaksan"
+  },
+  "analitik": {
+    "ga4": ""
+  },
+  "bildirim_eposta": "info@kirmaksan.com.tr"
+}

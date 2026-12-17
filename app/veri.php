@@ -1,50 +1,99 @@
 <?php
 declare(strict_types=1);
 
-/* Sitenin tüm içeriği burada; panel geldiğinde bu dosyanın karşılığı veritabanı olur. Kaynak: kirmaksan.com (2026-12-10). */
+/* Sitenin içeriği content/<dil>/*.json dosyalarında; panel (admin/) bu dosyalara yazar.
+   TR asıl dosyadır. AR/GR dosyaları yalnız çevrilmiş metinleri taşır: boş ya da eksik alan TR'den gelir.
+   Şablonlar eski sabit adlarını (SITE, HERO, URUN_GRUPLARI …) kullanmaya devam eder; değerleri burada dosyalardan kurulur.
+   Önce app/dil.php yüklenip dil_baslat() çağrılmış olmalı (DIL). */
 
-const SITE = [
-    'ad'        => 'Kırmaksan',
-    'unvan'     => 'İKMS Makine İmalat İthalat İhracat San. Tic. Ltd. Şti.',
-    'slogan'    => 'Zeytinyağı tesis teknolojileri',
-    'tel'       => '0266 373 11 64',
-    'tel_href'  => '+902663731164',
-    'wa'        => '0535 625 52 58',
-    'wa_href'   => '905356255258',
-    'eposta'    => 'info@kirmaksan.com.tr',
-    'fabrika'   => 'Balıkesir 2. OSB, Altıeylül',   // header üst bilgi çubuğu (tam adres İLETİŞİM'de)
-    'kurulus'   => 2012,
-];
+/* Çeviriyi TR'nin üstüne bindirir: yalnız TR'de var olan anahtarlar, yalnız dolu metinler; '_' ile başlayan anahtar (çeviri kaynak izi) atlanır. */
+function ceviri_bindir(array $tr, array $ceviri): array
+{
+    foreach ($ceviri as $k => $v) {
+        if ((is_string($k) && str_starts_with($k, '_')) || !array_key_exists($k, $tr)) continue;
+        if (is_array($v) && is_array($tr[$k])) $tr[$k] = ceviri_bindir($tr[$k], $v);
+        elseif (is_string($v) && trim($v) !== '' && is_string($tr[$k])) $tr[$k] = $v;
+    }
+    return $tr;
+}
 
-/* Ürünler mega menüsü — kapasite ve özellikler mevcut siteden (kirmaksan.com, 2026-12-10). */
-const URUN_GRUPLARI = [
-    'tesisler' => [
-        'ad'     => 'Zeytinyağı tesisleri',
-        'gorsel' => 'assets/img/hero.jpg',
-        'urunler' => [
-            ['ad' => 'Butik Tesisler',         'ozellik' => '50 – 850 kg/saat',  'kisa' => 'Küçük üreticiye kompakt, düşük bakım maliyetli hatlar.',          'yol' => 'urunler/butik-tesisler',        'gorsel' => 'assets/img/zeytin-bant.jpg'],
-            ['ad' => 'Orta Ölçekli Tesisler',  'ozellik' => '40 – 120 ton/gün',  'kisa' => 'Senkronize çalışan dekantör, separatör ve malaksör hattı.',      'yol' => 'urunler/orta-olcekli-tesisler', 'gorsel' => 'assets/img/dekantor.jpg'],
-            ['ad' => 'Büyük Ölçekli Tesisler', 'ozellik' => '200 – 400 ton/gün', 'kisa' => 'Yüksek kapasiteli endüstriyel zeytinyağı fabrikaları.',          'yol' => 'urunler/buyuk-olcekli-tesisler','gorsel' => 'assets/img/hero.jpg'],
-            ['ad' => 'Pirina Fabrikaları',     'ozellik' => 'İkinci ekstraksiyon','kisa' => 'Pirinayı susuzlaştırırken yağını geri kazanan dekantörler.',    'yol' => 'urunler/pirina-fabrikalari',    'gorsel' => 'assets/img/pirina.jpg'],
-        ],
-    ],
-    'makineler' => [
-        'ad'     => 'Makineler',
-        'gorsel' => 'assets/img/dekantor.jpg',
-        'urunler' => [
-            ['ad' => 'Dekantörler',        'ozellik' => '2 faz',              'kisa' => 'Yüksek randımanlı 2 faz zeytinyağı üretimi için santrifüj.',   'yol' => 'urunler/dekantor',      'gorsel' => 'assets/img/dekantor.jpg'],
-            ['ad' => 'Separatörler',       'ozellik' => 'Berraklaştırma',     'kisa' => 'Yağı berraklaştırır, zeytin suyundaki yağı geri kazanır.',     'yol' => 'urunler/separator',     'gorsel' => 'assets/img/dekantor.jpg'],
-            ['ad' => 'Malaksörler',        'ozellik' => '2×350 – 8×800 kg',   'kisa' => 'Su ceketli, paslanmaz çelik yoğurma hazneleri.',              'yol' => 'urunler/malaksor',      'gorsel' => 'assets/img/hero.jpg'],
-            ['ad' => 'Kırıcılar',          'ozellik' => '22 – 45 kW',         'kisa' => 'Dört çekiçli, değiştirilebilir elekli paslanmaz kırıcılar.',  'yol' => 'urunler/kirici',        'gorsel' => 'assets/img/hero.jpg'],
-            ['ad' => 'Zeytin Yıkama',      'ozellik' => '40 – 150 ton/gün',   'kisa' => 'Yaprak ayırıcılı, komple paslanmaz yıkama makineleri.',      'yol' => 'urunler/zeytin-yikama', 'gorsel' => 'assets/img/zeytin-bant.jpg'],
-            ['ad' => 'Zeytin Renk Ayırma', 'ozellik' => '2 ton/saat · 12 çıkış', 'kisa' => 'Zeytini renk, boy ve kusura göre ayıran yerli makine.',   'yol' => 'urunler/renk-ayirma',   'gorsel' => 'assets/img/renk-ayirma.jpg'],
-        ],
-    ],
-];
+/* Bir içerik dosyası, sayfanın dilinde */
+function icerik(string $ad, ?string $dil = null): array
+{
+    static $onbellek = [];
+    $dil ??= defined('DIL') ? DIL : 'tr';
+    if (isset($onbellek[$dil][$ad])) return $onbellek[$dil][$ad];
+    $oku = function (string $d) use ($ad): array {
+        $yol = dirname(__DIR__) . '/content/' . $d . '/' . basename($ad) . '.json';
+        $v = is_file($yol) ? json_decode((string) file_get_contents($yol), true) : null;
+        return is_array($v) ? $v : [];
+    };
+    $veri = $oku('tr');
+    if ($dil !== 'tr') $veri = ceviri_bindir($veri, $oku($dil));
+    return $onbellek[$dil][$ad] = $veri;
+}
 
-/* Üst menü. 'tur' => mega (Ürünler), acilir (küçük açılır liste) ya da düz bağlantı. */
+/* Noktalı yolla tek değer: ic('home', 'hero.baslik') */
+function ic(string $ad, string $yol, mixed $yedek = ''): mixed
+{
+    $d = icerik($ad);
+    foreach (explode('.', $yol) as $p) {
+        if (!is_array($d) || !array_key_exists($p, $d)) return $yedek;
+        $d = $d[$p];
+    }
+    return $d;
+}
+
+/* Sayfa başlığı: SEO başlığı şablona yerleşir ("%s | Kırmaksan"); boşsa sitenin varsayılan başlığı */
+function seo_baslik(string $baslik): string
+{
+    $baslik = trim($baslik);
+    if ($baslik === '') return (string) ic('site', 'seo.baslik');
+    $sablon = (string) ic('site', 'seo.sablon', '%s');
+    return str_contains($sablon, '%s') ? str_replace('%s', $baslik, $sablon) : $baslik;
+}
+
+$site = icerik('site');
+$rakam = fn(string $t): string => preg_replace('/\D+/', '', $t);
+define('SITE', [
+    'ad' => $site['ad'], 'unvan' => $site['unvan'], 'slogan' => $site['slogan'],
+    'tel' => $site['tel'], 'tel_href' => '+90' . ltrim($rakam($site['tel']), '0'),
+    'wa' => $site['wa'], 'wa_href' => '90' . ltrim($rakam($site['wa']), '0'),
+    'eposta' => $site['eposta'], 'fabrika' => $site['fabrika'], 'kurulus' => (int) $site['kurulus'],
+]);
+define('ADRESLER', $site['adresler']);
+define('SOSYAL', $site['sosyal']);
+
+/* Ürünler: gruplar ve yayındaki ürünler (taslak ürün sitede hiçbir yerde görünmez, sayfası açılmaz) */
+$urunVeri = icerik('urunler');
+$gruplar = [];
+$urunIcerik = [];
+foreach ($urunVeri['gruplar'] as $g) $gruplar[$g['key']] = ['ad' => $g['ad'], 'baslik' => $g['baslik'], 'diger' => $g['diger'], 'urunler' => []];
+foreach ($urunVeri['urunler'] as $u) {
+    if (($u['durum'] ?? 'yayinda') !== 'yayinda' || !isset($gruplar[$u['grup']])) continue;
+    $gruplar[$u['grup']]['urunler'][] = ['ad' => $u['ad'], 'ozellik' => $u['ozellik'], 'kisa' => $u['kisa'], 'yol' => 'urunler/' . $u['key'], 'gorsel' => $u['menu_gorsel']];
+    $u['detay'] = array_column($u['detay'], 'paragraflar', 'baslik');
+    $u['galeri'] = array_column($u['galeri'], 'gorsel');
+    if (empty($u['secenek']['liste'])) unset($u['secenek']);
+    $urunIcerik[$u['key']] = $u;
+}
+define('URUN_GRUPLARI', $gruplar);
+define('URUN_ICERIK', $urunIcerik);
+unset($site, $rakam, $urunVeri, $gruplar, $urunIcerik, $g, $u);
+
+$ana = icerik('home');
+define('HERO', $ana['hero']);
+define('HK_OZELLIK', $ana['hakkimizda']['ozellikler']);
+define('HIZMETLER', $ana['hizmetler']['liste']);
+define('RAKAMLAR', $ana['rakamlar']['liste']);
+define('SSS', $ana['sss']['sorular']);
+/* Ana sayfa dünya haritası: Balıkesir'den yay çizilecek ihracat ülkeleri (gerçek liste gelince panelden doldurulur). */
+define('IHRACAT', $ana['dunya']['ulkeler']);
+define('SERVIS', ic('servis', 'hizmetler.liste', []));
+unset($ana);
+
+/* Üst menü (sabit; PANEL-KONTRAT: menü editörü yok). 'tur' => mega (Ürünler) ya da düz bağlantı. */
 const MENU = [
-    /* Efe 2026-12-17: Kurumsal açılır liste değil düz bağlantı; Referanslar ve Blog ana menüde */
     ['ad' => 'Kurumsal',    'yol' => 'hakkimizda',  'tur' => 'link'],
     ['ad' => 'Ürünler',     'yol' => 'urunler',     'tur' => 'mega'],
     ['ad' => 'Servis',      'yol' => 'servis',      'tur' => 'link'],
@@ -53,89 +102,9 @@ const MENU = [
     ['ad' => 'İletişim',    'yol' => 'iletisim',    'tur' => 'link'],
 ];
 
-/* Ana sayfa hizmet kartları — eski sitedeki "projelendirme, üretim, kurulum, servis" kapsamından. */
-const HIZMETLER = [
-    ['ad' => 'Projelendirme',    'metin' => 'Kapasitenize ve alanınıza göre hattı birlikte planlıyoruz.',         'gorsel' => 'assets/img/projelendirme.jpg', 'yol' => 'tesisler'],
-    ['ad' => 'Üretim ve Kurulum', 'metin' => 'Makineleri Balıkesir\'deki fabrikamızda üretip sahada kuruyoruz.', 'gorsel' => 'assets/img/uretim.jpg',        'yol' => 'urunler'],
-    ['ad' => 'Servis',           'metin' => 'Sezon öncesi bakım ve yedek parçayla hattınız çalışır kalsın.',    'gorsel' => 'assets/img/servis.jpg',        'yol' => 'servis'],
-];
-
-/* Hakkımızda — bizi öne çıkaran özellikler (mevcut site ve SSS cevaplarındaki bilgilerden, 2026-12-17). */
-const HK_OZELLIK = [
-    ['ikon' => 'fabrika', 'ad' => 'Kendi fabrikamızda üretim'],
-    ['ikon' => 'katman',  'ad' => 'Projeden ruhsata tek elden'],
-    ['ikon' => 'olcek',   'ad' => '50 kg/saat – 400 ton/gün'],
-    ['ikon' => 'anahtar', 'ad' => 'Orijinal yedek parça'],
-];
-
-/* Hero altı rakam şeridi — hepsi mevcut sitedeki bilgilerden. */
-const RAKAMLAR = [
-    ['sayi' => 2012, 'ek' => '',          'baslik' => 'Kuruluş', 'metin' => 'Edremit\'te kuruldu'],
-    ['sayi' => 7000, 'ek' => ' m²',       'baslik' => 'Fabrika Alanı (m²)', 'metin' => 'Balıkesir 2. OSB\'de fabrika alanı'],
-    ['sayi' => 400,  'ek' => ' ton/gün',  'baslik' => 'Tesis Kapasitesi (ton/gün)', 'metin' => 'Sunduğumuz en büyük tesis ölçeği'],
-    ['sayi' => 12,   'ek' => ' çıkış',    'baslik' => 'Renk Ayırma Çıkışı', 'metin' => 'Yerli renk ayırma makinesinde'],
-];
-
-/* Servis kalemleri — mevcut sitedeki "Kırmaksan Servis & Yedek Parça" bölümünden (2026-12-10). */
-const SERVIS = [
-    ['ad' => 'Tamir',       'metin' => 'Çalışma aksamında oluşan arızaları yerinde onarıyoruz.'],
-    ['ad' => 'Bakım',       'metin' => 'Zamanında bakımla sürekli tamir gerektiren sorunların önüne geçiyoruz.'],
-    ['ad' => 'Revizyon',    'metin' => 'Arıza vermeye yüz tutmuş parçaları ilk hâline getiriyoruz.'],
-    ['ad' => 'Yedek Parça', 'metin' => 'Kurduğumuz tüm ürünlerde orijinal yedek parça kullanıyoruz.'],
-];
-
-/* Blog — başlık ve adresler canlı siteden (kirmaksan.com/post-sitemap.xml, 2026-12-11); görseller geçici site görselleri. */
-const BLOG = [
-    ['baslik' => 'Zeytinyağı Fabrikası Kurma Maliyeti 2024',          'yol' => 'blog/zeytinyagi-fabrikasi-kurma-maliyeti',              'gorsel' => 'assets/img/hero.jpg'],
-    ['baslik' => 'Zeytinyağı Fabrikası Kurmak İçin Gerekli Belgeler', 'yol' => 'blog/zeytin-yag-fabrikasi-kurmak-icin-gerekli-belgeler', 'gorsel' => 'assets/img/projelendirme.jpg'],
-    ['baslik' => 'Zeytin Kırma Makinası Nedir?',                      'yol' => 'blog/zeytin-kirma-makinasi',                            'gorsel' => 'assets/img/zeytin-bant.jpg'],
-    ['baslik' => 'Dekantör Nedir? Ne İşe Yarar?',                     'yol' => 'blog/dekantor-nedir',                                   'gorsel' => 'assets/img/dekantor.jpg'],
-    ['baslik' => 'Malaksör Nedir? Ne İşe Yarar?',                     'yol' => 'blog/malaksor-nedir',                                   'gorsel' => 'assets/img/uretim.jpg'],
-];
-
-/* Adresler ve sosyal hesaplar — mevcut sitenin iletişim sayfası ve footer'ı. */
-const ADRESLER = [
-    ['ad' => 'Fabrika', 'metin' => 'Gaziosmanpaşa OSB Mah. Haddeciler OSB/1. Sk. No: 12 İç Kapı B, Altıeylül / Balıkesir'],
-    ['ad' => 'Ofis',    'metin' => 'Gazicelal Mah. Akçay Cad. Körfez İşhanı No: 54/39, Edremit / Balıkesir'],
-];
-const SOSYAL = [
-    ['ad' => 'Instagram', 'href' => 'https://www.instagram.com/kirmaksan/'],
-    ['ad' => 'Facebook',  'href' => 'https://www.facebook.com/kirmaksan'],
-    ['ad' => 'YouTube',   'href' => 'https://www.youtube.com/@kirmaksanmuhendislik3843'],
-];
-
-/* Sıkça sorulan sorular — cevaplar mevcut sitedeki bilgilerden (ana sayfa, iletişim, ürün sayfaları). */
-const SSS = [
-    ['soru' => 'Kırmaksan ne zaman ve nerede kuruldu?',
-     'cevap' => 'Kırmaksan, 2012 yılında Makine Mühendisi İlkan Kırdan tarafından zeytinin başkenti Balıkesir\'in Edremit ilçesinde kuruldu.'],
-    ['soru' => 'Hangi makineleri üretiyorsunuz?',
-     'cevap' => 'Zeytin ve zeytinyağı fabrikaları için kontinü hatlar, yıkama makineleri, kırıcılar, malaksörler, dekantörler, separatörler, helezonlar ve zeytin renk ayırma makinesi üretiyoruz.'],
-    ['soru' => 'Hangi kapasitelerde tesis kuruyorsunuz?',
-     'cevap' => 'Butik tesislerde 50 – 850 kg/saat, orta ölçekli tesislerde 40 – 120 ton/gün, büyük ölçekli tesislerde 200 – 400 ton/gün kapasiteyle çalışıyoruz. Pirina fabrikaları için de çözüm sunuyoruz.'],
-    ['soru' => 'Fabrika binasının projesini de hazırlıyor musunuz?',
-     'cevap' => 'Evet. Gıda işleme fabrika binalarının mimari çizimleri bünyemizdeki mimar ve mühendisler tarafından yapılıyor; ruhsat alım hizmeti de veriyoruz.'],
-    ['soru' => 'Kurulumdan sonra servis veriyor musunuz?',
-     'cevap' => 'Satış ve kurulumunu yaptığımız tüm ürünler için kurulum, eğitim, görevlendirme, önleyici ve düzeltici bakım ile yedek parça desteği veriyoruz. Yedek parçalarda orijinal parça kullanıyoruz.'],
-];
-
-/* Ana sayfa hero'su — tek video (slider yok, 2026-12-11); metinler mevcut sitedeki bilgilerden. */
-const HERO = [
-    'baslik' => 'Zeytinden yağa, kesintisiz hat.',
-    'metin'  => 'Butik tesisten 400 ton/gün fabrikaya; projelendirme, kurulum ve servis tek elden.',
-    'video'  => 'assets/video/zeytin-hat.mp4', // Magnific stok videosu (Olives Processing, 1280×720, 5 sn)
-    'poster' => 'assets/img/zeytin-hat-poster.jpg',
-    'alt'    => 'Yıkama hattında bant üzerinde ilerleyen yeşil zeytinler',
-    'ikinci' => ['ad' => 'Tesisleri İncele', 'yol' => 'tesisler'],
-];
-
-/* Dil seçici — mevcut sitedeki diller: TR, AR, GR (çeviri altyapısı app/dil.php). */
+/* Dil seçici: TR, AR, GR (çeviri altyapısı app/dil.php). */
 const DILLER = [
     ['kod' => 'TR', 'ad' => 'Türkçe',   'lang' => 'tr', 'dil' => 'tr'],
     ['kod' => 'AR', 'ad' => 'العربية',  'lang' => 'ar', 'dil' => 'ar'],
     ['kod' => 'GR', 'ad' => 'Ελληνικά', 'lang' => 'el', 'dil' => 'gr'],
 ];
-
-/* Ana sayfa dünya haritası: Balıkesir'den yay çizilecek ihracat ülkeleri.
-   BOŞ — Kırmaksan'ın gerçek ihracat listesi gelince doldurulacak (uydurma ülke eklenmez).
-   Biçim: ['ad' => 'Yunanistan', 'boylam' => 22.0, 'enlem' => 39.0] */
-const IHRACAT = [];

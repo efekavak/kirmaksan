@@ -1,0 +1,15 @@
+{
+  "sayfa": {
+    "baslik": "İletişim",
+    "metin": "Ürünlerimiz ve hizmetlerimiz hakkında bilgi almak için formu doldurun, arayın ya da yazın."
+  },
+  "form": {
+    "baslik": "Bize Yazın",
+    "tamam_baslik": "Mesajınız Bize Ulaştı",
+    "tamam_metin": "En kısa sürede size dönüş yapacağız."
+  },
+  "seo": {
+    "baslik": "İletişim",
+    "aciklama": "Kırmaksan iletişim: telefon, WhatsApp, e-posta, Balıkesir fabrika ve Edremit ofis adresleri."
+  }
+}

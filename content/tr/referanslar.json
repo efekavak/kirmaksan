@@ -1,0 +1,77 @@
+{
+  "sayfa": {
+    "baslik": "Referanslar",
+    "metin": "Hat kurduğumuz ve makine sağladığımız zeytinyağı fabrikalarından kareler."
+  },
+  "referanslar": [
+    {
+      "ad": "Alemizade Zeytinyağı Fabrikası",
+      "gorseller": [
+        {
+          "gorsel": "assets/img/ref-alemizade-1.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-alemizade-2.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-alemizade-3.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-alemizade-4.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-alemizade-5.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-alemizade-6.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-alemizade-7.jpg"
+        }
+      ]
+    },
+    {
+      "ad": "Anbarlıoğlu Zeytinyağı Fabrikası",
+      "gorseller": [
+        {
+          "gorsel": "assets/img/ref-anbarlioglu-2.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-anbarlioglu-3.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-anbarlioglu-4.jpg"
+        }
+      ]
+    },
+    {
+      "ad": "Havran Tariş Zeytinyağı Fabrikası",
+      "gorseller": [
+        {
+          "gorsel": "assets/img/ref-havran-2.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-havran-3.jpg"
+        }
+      ]
+    },
+    {
+      "ad": "Alemizade Pirina Bunkeri",
+      "gorseller": [
+        {
+          "gorsel": "assets/img/ref-prina-3.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-prina-4.jpg"
+        },
+        {
+          "gorsel": "assets/img/ref-prina-5.jpg"
+        }
+      ]
+    }
+  ],
+  "seo": {
+    "baslik": "Referanslar",
+    "aciklama": "Kırmaksan'ın kurulum yaptığı ve makine sağladığı zeytinyağı fabrikaları: Alemizade, Anbarlıoğlu, Havran Tariş."
+  }
+}

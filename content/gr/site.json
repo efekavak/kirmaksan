@@ -1,0 +1,43 @@
+{
+  "ad": "Kırmaksan",
+  "unvan": "İKMS Makine İmalat İthalat İhracat San. Tic. Ltd. Şti.",
+  "adresler": [
+    {
+      "ad": "Εργοστάσιο",
+      "metin": "Gaziosmanpaşa OSB Mah. Haddeciler OSB/1. Sk. No: 12 İç Kapı B, Altıeylül / Balıkesir",
+      "_tr": {
+        "ad": "89e4198168f2",
+        "metin": "3cf5c4780a5b"
+      }
+    },
+    {
+      "ad": "Γραφείο",
+      "metin": "Gazicelal Mah. Akçay Cad. Körfez İşhanı No: 54/39, Edremit / Balıkesir",
+      "_tr": {
+        "ad": "c39faef5dd0a",
+        "metin": "0b28bf147840"
+      }
+    }
+  ],
+  "footer": {
+    "kapanis_baslik": "Ας σχεδιάσουμε μαζί τη γραμμή σας",
+    "kapanis_metin": "Πείτε μας τη δυναμικότητα και τον χώρο σας· ας σχεδιάσουμε μαζί τη γραμμή που σας ταιριάζει.",
+    "marka_metin": "Μηχανήματα για ελαιουργεία, εγκατάσταση μονάδων και σέρβις. Από το 2012 στο Εδρεμίτ, Μπαλικεσίρ.",
+    "_tr": {
+      "kapanis_baslik": "bffa1cfc268d",
+      "kapanis_metin": "d039e603b727",
+      "marka_metin": "34749c1b0171"
+    }
+  },
+  "seo": {
+    "baslik": "Kırmaksan | Μηχανήματα ελαιοτριβείων και εγκατάσταση μονάδων",
+    "aciklama": "Από μικρές μονάδες έως ελαιουργεία δυναμικότητας 400 τόνοι/ημέρα· ντεκάντερ, διαχωριστήρες, μαλακτήρες, εγκατάσταση και σέρβις. Από το 2012 στο Εδρεμίτ, Μπαλικεσίρ.",
+    "_tr": {
+      "baslik": "6edb9c842793",
+      "aciklama": "93108043b233"
+    }
+  },
+  "_tr": {
+    "unvan": "09f83985bf5c"
+  }
+}

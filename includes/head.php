@@ -1,6 +1,7 @@
 <?php
-$sayfa_baslik   = $sayfa_baslik ?? 'Kırmaksan | Zeytinyağı Fabrikası Makineleri ve Tesis Kurulumu';
-$sayfa_aciklama = $sayfa_aciklama ?? 'Butik tesisten 400 ton/gün zeytinyağı fabrikasına; dekantör, separatör, malaksör, kurulum ve servis. 2012\'den beri Balıkesir Edremit.';
+/* Başlık ve açıklama: sayfa vermezse Site Ayarları › SEO'daki varsayılanlar */
+$sayfa_baslik   = $sayfa_baslik ?? seo_baslik('');
+$sayfa_aciklama = ($sayfa_aciklama ?? '') ?: (string) ic('site', 'seo.aciklama');
 ?>
 <!doctype html>
 <html lang="<?= DIL_AYAR[DIL]['lang'] ?>" dir="<?= DIL_AYAR[DIL]['dir'] ?>">

@@ -1,4 +1,7 @@
-<?php require __DIR__ . '/../includes/head.php'; ?>
+<?php
+$sayfa_baslik   = ic('home', 'seo.baslik') ?: null;
+$sayfa_aciklama = ic('home', 'seo.aciklama');
+require __DIR__ . '/../includes/head.php'; ?>
 <?php require __DIR__ . '/../includes/header.php'; ?>
 
 <main id="icerik">
@@ -20,18 +23,18 @@
   <section class="hakkimizda" aria-labelledby="hakkimizda-baslik">
     <div class="kap hkd">
       <div class="hkd-gorsel">
-        <img src="<?= asset('assets/img/uretim.jpg') ?>" alt="Kırmaksan fabrikasında zeytinyağı makinesi üretimi" width="1199" height="1500" loading="lazy">
-        <img src="<?= asset('assets/img/zeytin-bant.jpg') ?>" alt="Bant üzerinde ilerleyen zeytinler" width="1200" height="900" loading="lazy">
+        <img src="<?= asset(ic('home', 'hakkimizda.gorsel')) ?>" alt="<?= e(ic('home', 'hakkimizda.gorsel_alt')) ?>" width="1199" height="1500" loading="lazy">
+        <img src="<?= asset(ic('home', 'hakkimizda.gorsel2')) ?>" alt="<?= e(ic('home', 'hakkimizda.gorsel2_alt')) ?>" width="1200" height="900" loading="lazy">
       </div>
       <div class="hk4-metin">
-        <h2 id="hakkimizda-baslik">Zeytinin Başkentinde, 2012'den Beri.</h2>
-        <p>Kırmaksan, 2012 yılında Makine Mühendisi İlkan Kırdan tarafından Edremit'te kuruldu. Bugün zeytinyağı fabrikalarının ihtiyaç duyduğu kontinü hatları, yıkama ve kırma makinelerini, dekantör ve separatörleri üretiyor, kuruyor ve teknik desteğini veriyoruz.</p>
+        <h2 id="hakkimizda-baslik"><?= e(ic('home', 'hakkimizda.baslik')) ?></h2>
+        <p><?= e(ic('home', 'hakkimizda.metin')) ?></p>
         <ul class="hk-oz">
           <?php foreach (HK_OZELLIK as $o): ?>
             <li><span class="hk-oz-ikon"><?= ikon($o['ikon']) ?></span><span><?= e($o['ad']) ?></span></li>
           <?php endforeach; ?>
         </ul>
-        <a class="btn btn-koyu" href="<?= url('hakkimizda') ?>">Hakkımızda<?= ikon('sag') ?></a>
+        <a class="btn btn-koyu" href="<?= url('hakkimizda') ?>"><?= e(ic('home', 'hakkimizda.buton')) ?><?= ikon('sag') ?></a>
       </div>
     </div>
   </section>
@@ -50,13 +53,15 @@
     // Separatör: dikey motor, konik kapaklı tambur, şase
     '<path d="M40 40h40v60H40zM50 44v52M60 44v52M70 44v52"/><path d="M150 14v16M120 60l20-30h20l20 30z"/><path d="M115 60h70v40h-70z"/><circle cx="150" cy="78" r="6"/><path d="M80 70h35"/><path d="M35 100h160v12H35zM45 112v26M185 112v26M39 138h14M179 138h14"/>',
   ];
-  $mkSira = [4, 3, 2, 0, 1]; // URUN_GRUPLARI makineler: yıkama, kırıcı, malaksör, dekantör, separatör
+  /* Çizimler ürün kimliğine bağlı (yıkama, kırıcı, malaksör, dekantör, separatör); taslaktaki ürünün paneli görünmez */
+  $mkSira = ['zeytin-yikama', 'kirici', 'malaksor', 'dekantor', 'separator'];
+  $mkUrun = array_column(URUN_GRUPLARI['makineler']['urunler'], null, 'yol');
   /* Makineler (Efe, 2026-12-15 "daha minimal ve sade"): koyu tek ton, arka plan görseli ve ok kutusu yok; çizim + ad + özellik */
   ?>
   <section class="makineler" aria-label="Makinelerimiz">
     <div class="kap">
     <ul class="mk-liste">
-      <?php foreach ($mkSira as $i => $k): $u = URUN_GRUPLARI['makineler']['urunler'][$k]; ?>
+      <?php foreach ($mkSira as $i => $k): if (!isset($mkUrun['urunler/' . $k])) continue; $u = $mkUrun['urunler/' . $k]; ?>
         <li>
           <a class="mk-panel" href="<?= url($u['yol']) ?>">
             <svg class="mk-cizim" viewBox="0 0 240 150" aria-hidden="true"><?= $mkCizim[$i] ?></svg>
@@ -72,7 +77,7 @@
   <section class="hizmetler" aria-labelledby="hizmet-baslik">
     <div class="kap">
       <div class="bolum-bas">
-        <h2 id="hizmet-baslik">Projeden Servise Yanınızdayız.</h2>
+        <h2 id="hizmet-baslik"><?= e(ic('home', 'hizmetler.baslik')) ?></h2>
       </div>
       <ul class="hz-liste">
         <?php foreach (HIZMETLER as $h): ?>
@@ -95,8 +100,8 @@
     <div class="kap">
       <div class="rk-kutu">
         <div class="rk-sol">
-          <h2 id="rakam-baslik">Rakamlarla Kırmaksan</h2>
-          <p>Edremit'te kurulan Kırmaksan, bugün Balıkesir 2. OSB'deki 7.000 m² fabrikasında üretiyor. Hattınızı kapasitenize göre birlikte planlayalım.</p>
+          <h2 id="rakam-baslik"><?= e(ic('home', 'rakamlar.baslik')) ?></h2>
+          <p><?= e(ic('home', 'rakamlar.metin')) ?></p>
           <div class="rk-butonlar">
             <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
             <a class="btn btn-cizgili" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
@@ -115,14 +120,18 @@
   </section>
 
   <?php
-  /* Sizin İçin Yazdıklarımız (Efe, 2026-12-15, sekizlounge.com akışı): solda başlık + metin + Tüm yazılar + oklar, sağda kayan kartlar */
+  /* Sizin İçin Yazdıklarımız (Efe, 2026-12-15, sekizlounge.com akışı): solda başlık + metin + Tüm yazılar + oklar, sağda kayan kartlar.
+     Kartlar panelde seçilen yazılar (home.json › blog.yazilar, sırasıyla); yayında olmayan yazı atlanır. */
+  require_once __DIR__ . '/../app/blog.php';
+  $anaYazilar = array_column(blog_yazilar(), null, 'yol');
+  $anaYazilar = array_values(array_filter(array_map(fn($s) => $anaYazilar[$s] ?? null, ic('home', 'blog.yazilar', []))));
   ?>
   <section class="blog-bolum" id="blog" aria-labelledby="blog-baslik">
     <div class="kap">
         <div class="bl-3" data-bl-akis>
           <div class="bl-3-sol">
-            <h2 id="blog-baslik">Sizin İçin Yazdıklarımız</h2>
-            <p>Zeytinyağı fabrikası kurulumu, makineler ve üretim üzerine rehber yazılar.</p>
+            <h2 id="blog-baslik"><?= e(ic('home', 'blog.baslik')) ?></h2>
+            <p><?= e(ic('home', 'blog.metin')) ?></p>
             <div class="bl-3-alt">
               <a class="btn btn-cizgili" href="<?= url('blog') ?>">Tüm yazılar<?= ikon('sag') ?></a>
               <button class="bl-3-ok" type="button" data-bl-geri aria-label="Önceki yazılar"><?= ikon('sag') ?></button>
@@ -131,9 +140,9 @@
           </div>
           <div class="bl-3-pencere">
             <ul class="bl-3-ray" data-bl-ray>
-              <?php foreach (BLOG as $b): ?>
+              <?php foreach ($anaYazilar as $b): ?>
                 <li>
-                  <a class="bl-3-kart" href="<?= url($b['yol']) ?>" draggable="false">
+                  <a class="bl-3-kart" href="<?= url('blog/' . $b['yol']) ?>" draggable="false">
                     <span class="bl-3-gorsel"><img src="<?= asset($b['gorsel']) ?>" alt="" loading="lazy" draggable="false"></span>
                     <span class="bl-3-yazi"><strong><?= e($b['baslik']) ?></strong><?= ikon('sag') ?></span>
                   </a>
@@ -149,11 +158,11 @@
   <section class="sss" id="sss" aria-labelledby="sss-baslik">
     <div class="kap sss-ic">
       <div class="sss-bas">
-        <h2 id="sss-baslik">Sıkça Sorulan Sorular</h2>
-        <p>Kırmaksan, makinelerimiz, tesis kapasiteleri ve servis hakkında en çok sorulanlar.</p>
+        <h2 id="sss-baslik"><?= e(ic('home', 'sss.baslik')) ?></h2>
+        <p><?= e(ic('home', 'sss.metin')) ?></p>
         <a class="sss-tel" href="tel:<?= SITE['tel_href'] ?>">
           <span class="sss-tel-ikon"><?= ikon('telefon') ?></span>
-          <span class="sss-tel-metin"><small>Cevabını bulamadınız mı? Bizi arayın.</small><strong><?= e(SITE['tel']) ?></strong></span>
+          <span class="sss-tel-metin"><small><?= e(ic('home', 'sss.tel_metin')) ?></small><strong><?= e(SITE['tel']) ?></strong></span>
           <?= ikon('sag', 'ikon sss-tel-ok') ?>
         </a>
       </div>
@@ -178,9 +187,9 @@
   <section class="dunya" aria-labelledby="dunya-baslik">
     <div class="kap dn-ic">
       <div class="dn-metin">
-        <h2 id="dunya-baslik">Balıkesir'den Dünyaya</h2>
-        <p>Hattınızı nerede kurmak isterseniz; projelendirme, kurulum ve servis için bize ulaşın.</p>
-        <a class="btn btn-koyu" href="<?= url('iletisim') ?>">Bize Ulaşın<?= ikon('sag') ?></a>
+        <h2 id="dunya-baslik"><?= e(ic('home', 'dunya.baslik')) ?></h2>
+        <p><?= e(ic('home', 'dunya.metin')) ?></p>
+        <a class="btn btn-koyu" href="<?= url('iletisim') ?>"><?= e(ic('home', 'dunya.buton')) ?><?= ikon('sag') ?></a>
       </div>
       <div class="dn-harita">
         <img src="<?= asset('assets/img/dunya.svg') ?>" alt="" width="360" height="140" loading="lazy">

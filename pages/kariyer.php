@@ -1,32 +1,15 @@
 <?php
-$sayfa_baslik   = 'Kariyer | Kırmaksan';
-$sayfa_aciklama = 'Kırmaksan\'da çalışmak ister misiniz? Açık pozisyonlar ve başvuru bilgileri.';
+$sayfa_baslik   = seo_baslik(ic('kariyer', 'seo.baslik'));
+$sayfa_aciklama = ic('kariyer', 'seo.aciklama');
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
 $sb = [
     'ad'     => 'Kariyer',
-    'baslik' => 'Kariyer',
-    'metin'  => 'Mühendis ve danışmanlarla çalışan, araştırmacı ve genç bir ekibiz. Özgeçmişinizi bekliyoruz.',
+    'baslik' => ic('kariyer', 'sayfa.baslik'),
+    'metin'  => ic('kariyer', 'sayfa.metin'),
 ];
-/* Mevcut sitenin Kariyer sayfasındaki ilan bilgileri */
-$ilan = [
-    'Sektör'          => 'Zeytin ve Zeytinyağı Seperasyon Teknolojileri',
-    'Departman'       => 'Mühendislik',
-    'Çalışma Şekli'   => 'Sürekli / Tam zamanlı',
-    'Pozisyon Seviyesi' => 'Uzman',
-    'Personel Sayısı' => '1',
-];
-$aranan = [
-    'Makine Mühendisliği bölümü mezunu',
-    'Takım çalışmasına yatkın, analitik düşünebilen ve sorumluluk sahibi',
-    'İkna ve müzakere becerisi gelişmiş',
-    'İletişim ve raporlama becerisi güçlü',
-    'Problem çözme, sonuç odaklılık ve zaman yönetimi becerisi olan',
-    'MS Office ve AutoCAD programlarını iyi derecede kullanabilen',
-    'Tercihen İngilizce ve İtalyanca bilen',
-    'Erkek adaylar için askerlik hizmetini tamamlamış',
-    'Edremit ve çevresinde ikamet eden ya da edebilecek',
-];
+$ilan = ic('kariyer', 'ilan', []);
+$basvuru = ic('kariyer', 'basvuru', []);
 ?>
 
 <main id="icerik">
@@ -35,19 +18,19 @@ $aranan = [
   <section class="ic-bolum" aria-labelledby="ilan-baslik">
     <div class="kap kr-ic">
       <div class="kr-ilan">
-        <h2 id="ilan-baslik">Mühendislik Ekibine Katılın</h2>
+        <h2 id="ilan-baslik"><?= e($ilan['baslik']) ?></h2>
         <dl class="kr-bilgi">
-          <?php foreach ($ilan as $k => $v): ?><div><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div><?php endforeach; ?>
+          <?php foreach ($ilan['bilgiler'] as $b): ?><div><dt><?= e($b['ad']) ?></dt><dd><?= e($b['deger']) ?></dd></div><?php endforeach; ?>
         </dl>
-        <h3>Aradığımız Nitelikler</h3>
+        <h3><?= e($ilan['nitelik_baslik']) ?></h3>
         <ul class="ic-liste">
-          <?php foreach ($aranan as $a): ?><li><?= e($a) ?></li><?php endforeach; ?>
+          <?php foreach ($ilan['nitelikler'] as $a): ?><li><?= e($a) ?></li><?php endforeach; ?>
         </ul>
       </div>
       <aside class="kr-basvuru">
-        <h2>Başvuru</h2>
-        <p>Özgeçmişinizi e-posta ile gönderebilir ya da ofisimize elden teslim edebilirsiniz.</p>
-        <a class="btn btn-kirmizi" href="mailto:<?= e(SITE['eposta']) ?>?subject=<?= rawurlencode('İş Başvurusu') ?>"><?= ikon('posta') ?><?= e(SITE['eposta']) ?></a>
+        <h2><?= e($basvuru['baslik']) ?></h2>
+        <p><?= e($basvuru['metin']) ?></p>
+        <a class="btn btn-kirmizi" href="mailto:<?= e(SITE['eposta']) ?>?subject=<?= rawurlencode($basvuru['konu']) ?>"><?= ikon('posta') ?><?= e(SITE['eposta']) ?></a>
         <address><strong>Ofis</strong><?= e(ADRESLER[1]['metin']) ?></address>
       </aside>
     </div>

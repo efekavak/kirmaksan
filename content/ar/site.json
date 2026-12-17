@@ -1,0 +1,43 @@
+{
+  "ad": "Kırmaksan",
+  "unvan": "İKMS Makine İmalat İthalat İhracat San. Tic. Ltd. Şti.",
+  "adresler": [
+    {
+      "ad": "المصنع",
+      "metin": "Gaziosmanpaşa OSB Mah. Haddeciler OSB/1. Sk. No: 12 İç Kapı B, Altıeylül / Balıkesir",
+      "_tr": {
+        "ad": "89e4198168f2",
+        "metin": "3cf5c4780a5b"
+      }
+    },
+    {
+      "ad": "المكتب",
+      "metin": "Gazicelal Mah. Akçay Cad. Körfez İşhanı No: 54/39, Edremit / Balıkesir",
+      "_tr": {
+        "ad": "c39faef5dd0a",
+        "metin": "0b28bf147840"
+      }
+    }
+  ],
+  "footer": {
+    "kapanis_baslik": "لنخطط خطكم الإنتاجي معًا",
+    "kapanis_metin": "أخبرونا عن طاقتكم الإنتاجية ومساحتكم، ولنرسم معًا الخط المناسب لكم.",
+    "marka_metin": "آلات مصانع زيت الزيتون، وتركيب المنشآت، والخدمة. منذ 2012 في أدرميت، باليكسير.",
+    "_tr": {
+      "kapanis_baslik": "bffa1cfc268d",
+      "kapanis_metin": "d039e603b727",
+      "marka_metin": "34749c1b0171"
+    }
+  },
+  "seo": {
+    "baslik": "Kırmaksan | آلات مصانع زيت الزيتون وتركيب المنشآت",
+    "aciklama": "من المنشأة الصغيرة إلى مصنع زيت زيتون بطاقة 400 طن/يوم؛ ديكانتر وفاصل وخلّاط عجينة وتركيب وخدمة. في باليكسير أدرميت منذ 2012.",
+    "_tr": {
+      "baslik": "6edb9c842793",
+      "aciklama": "93108043b233"
+    }
+  },
+  "_tr": {
+    "unvan": "09f83985bf5c"
+  }
+}

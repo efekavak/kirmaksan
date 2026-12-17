@@ -1,11 +1,11 @@
 <?php
-$sayfa_baslik = 'Sayfa Bulunamadı | Kırmaksan';
+$sayfa_baslik = seo_baslik(ic('bulunamadi', 'sayfa.baslik'));
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
 $sb = [
     'ad'     => 'Sayfa Bulunamadı',
-    'baslik' => 'Sayfa Bulunamadı',
-    'metin'  => 'Aradığınız sayfa taşınmış ya da kaldırılmış olabilir. Aşağıdaki sayfalardan devam edebilirsiniz.',
+    'baslik' => ic('bulunamadi', 'sayfa.baslik'),
+    'metin'  => ic('bulunamadi', 'sayfa.metin'),
 ];
 ?>
 

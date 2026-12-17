@@ -1,0 +1,52 @@
+{
+  "sayfa": {
+    "baslik": "Kariyer",
+    "metin": "Mühendis ve danışmanlarla çalışan, araştırmacı ve genç bir ekibiz. Özgeçmişinizi bekliyoruz."
+  },
+  "ilan": {
+    "baslik": "Mühendislik Ekibine Katılın",
+    "bilgiler": [
+      {
+        "ad": "Sektör",
+        "deger": "Zeytin ve Zeytinyağı Seperasyon Teknolojileri"
+      },
+      {
+        "ad": "Departman",
+        "deger": "Mühendislik"
+      },
+      {
+        "ad": "Çalışma Şekli",
+        "deger": "Sürekli / Tam zamanlı"
+      },
+      {
+        "ad": "Pozisyon Seviyesi",
+        "deger": "Uzman"
+      },
+      {
+        "ad": "Personel Sayısı",
+        "deger": "1"
+      }
+    ],
+    "nitelik_baslik": "Aradığımız Nitelikler",
+    "nitelikler": [
+      "Makine Mühendisliği bölümü mezunu",
+      "Takım çalışmasına yatkın, analitik düşünebilen ve sorumluluk sahibi",
+      "İkna ve müzakere becerisi gelişmiş",
+      "İletişim ve raporlama becerisi güçlü",
+      "Problem çözme, sonuç odaklılık ve zaman yönetimi becerisi olan",
+      "MS Office ve AutoCAD programlarını iyi derecede kullanabilen",
+      "Tercihen İngilizce ve İtalyanca bilen",
+      "Erkek adaylar için askerlik hizmetini tamamlamış",
+      "Edremit ve çevresinde ikamet eden ya da edebilecek"
+    ]
+  },
+  "basvuru": {
+    "baslik": "Başvuru",
+    "metin": "Özgeçmişinizi e-posta ile gönderebilir ya da ofisimize elden teslim edebilirsiniz.",
+    "konu": "İş Başvurusu"
+  },
+  "seo": {
+    "baslik": "Kariyer",
+    "aciklama": "Kırmaksan'da çalışmak ister misiniz? Açık pozisyonlar ve başvuru bilgileri."
+  }
+}

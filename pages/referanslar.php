@@ -1,20 +1,14 @@
 <?php
-$sayfa_baslik   = 'Referanslar | Kırmaksan';
-$sayfa_aciklama = 'Kırmaksan\'ın kurulum yaptığı ve makine sağladığı zeytinyağı fabrikaları: Alemizade, Anbarlıoğlu, Havran Tariş.';
+$sayfa_baslik   = seo_baslik(ic('referanslar', 'seo.baslik'));
+$sayfa_aciklama = ic('referanslar', 'seo.aciklama');
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
 $sb = [
     'ad'     => 'Referanslar',
-    'baslik' => 'Referanslar',
-    'metin'  => 'Hat kurduğumuz ve makine sağladığımız zeytinyağı fabrikalarından kareler.',
+    'baslik' => ic('referanslar', 'sayfa.baslik'),
+    'metin'  => ic('referanslar', 'sayfa.metin'),
 ];
-/* Mevcut sitenin Referanslar galerisi (fabrika adı + fotoğraflar) */
-$referanslar = [
-    ['ad' => 'Alemizade Zeytinyağı Fabrikası',   'gorsel' => 'ref-alemizade', 'sira' => [1, 2, 3, 4, 5, 6, 7]],
-    ['ad' => 'Anbarlıoğlu Zeytinyağı Fabrikası', 'gorsel' => 'ref-anbarlioglu', 'sira' => [2, 3, 4]],
-    ['ad' => 'Havran Tariş Zeytinyağı Fabrikası', 'gorsel' => 'ref-havran', 'sira' => [2, 3]],
-    ['ad' => 'Alemizade Pirina Bunkeri',          'gorsel' => 'ref-prina', 'sira' => [3, 4, 5]],
-];
+$referanslar = ic('referanslar', 'referanslar', []);
 ?>
 
 <main id="icerik">
@@ -26,7 +20,7 @@ $referanslar = [
         <div class="ref-blok">
           <h2><?= e($r['ad']) ?></h2>
           <ul class="ref-gorseller">
-            <?php foreach ($r['sira'] as $i): ?><li><img src="<?= asset('assets/img/' . $r['gorsel'] . '-' . $i . '.jpg') ?>" alt="<?= e($r['ad']) ?>" loading="lazy"></li><?php endforeach; ?>
+            <?php foreach ($r['gorseller'] as $g): ?><li><img src="<?= asset($g['gorsel']) ?>" alt="<?= e($r['ad']) ?>" loading="lazy"></li><?php endforeach; ?>
           </ul>
         </div>
       <?php endforeach; ?>

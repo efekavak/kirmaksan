@@ -3,8 +3,8 @@
     <?php /* Footer üstü kapanış: başlık + kısa metin solda, WhatsApp ve telefon sağda; altında ince çizgi */ ?>
     <div class="alt-kapanis">
       <div>
-        <h2>Hattınızı Birlikte Planlayalım</h2>
-        <p>Kapasitenizi ve alanınızı anlatın; size uygun hattı birlikte çizelim.</p>
+        <h2><?= e(ic('site', 'footer.kapanis_baslik')) ?></h2>
+        <p><?= e(ic('site', 'footer.kapanis_metin')) ?></p>
       </div>
       <div class="alt-kapanis-eylem">
         <a class="kp-wa" href="https://wa.me/<?= SITE['wa_href'] ?>" target="_blank" rel="noopener">WhatsApp'tan Yazın<span><?= ikon('whatsapp') ?></span></a>
@@ -17,7 +17,7 @@
         <a class="alt-logo" href="<?= url() ?>" aria-label="Kırmaksan ana sayfa">
           <img src="<?= asset('assets/logo/kirmaksan-acik.png') ?>" alt="Kırmaksan" width="188" height="91" loading="lazy">
         </a>
-        <p>Zeytinyağı fabrikası makineleri, tesis kurulumu ve servis. 2012'den beri Edremit, Balıkesir.</p>
+        <p><?= e(ic('site', 'footer.marka_metin')) ?></p>
         <ul class="alt-sosyal">
           <?php foreach (SOSYAL as $s): ?>
             <li><a href="<?= e($s['href']) ?>" target="_blank" rel="noopener"><?= e($s['ad']) ?></a></li>

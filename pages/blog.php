@@ -1,11 +1,11 @@
 <?php
 /* Blog (sekizlounge yeni blog düzeni + VU Fit kartları): solda öne çıkan büyük yazı, sağda üç yazı; altta Diğer Yazılar ızgarası */
 require_once __DIR__ . '/../app/blog.php';
-$sayfa_baslik   = 'Blog | Kırmaksan';
-$sayfa_aciklama = 'Zeytinyağı fabrikası kurulumu, makineler ve zeytinyağı üretimi üzerine rehber yazılar.';
+$sayfa_baslik   = seo_baslik(ic('blog-sayfa', 'seo.baslik'));
+$sayfa_aciklama = ic('blog-sayfa', 'seo.aciklama');
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
-$sb = ['ad' => 'Blog', 'baslik' => 'Blog', 'metin' => 'Zeytinyağı fabrikası kurulumu, makineler ve üretim üzerine rehber yazılar.', 'eylem' => false];
+$sb = ['ad' => 'Blog', 'baslik' => ic('blog-sayfa', 'sayfa.baslik'), 'metin' => ic('blog-sayfa', 'sayfa.metin'), 'eylem' => false];
 $yazilar = blog_yazilar();
 $one = $yazilar[0];
 $yan = array_slice($yazilar, 1, 3);

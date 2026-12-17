@@ -4,12 +4,12 @@ require_once __DIR__ . '/../app/blog.php';
 $yazilar = blog_yazilar();
 $yazi = null;
 foreach ($yazilar as $y) { if ($y['yol'] === $yaziAd) $yazi = $y; }
-$sayfa_baslik   = $yazi['baslik'] . ' | Kırmaksan';
-$sayfa_aciklama = $yazi['ozet'];
+$sayfa_baslik   = seo_baslik($yazi['meta_title'] ?: $yazi['baslik']);
+$sayfa_aciklama = $yazi['meta_description'] ?: $yazi['ozet'];
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
 $sb = ['ad' => $yazi['baslik'], 'baslik' => $yazi['baslik'], 'metin' => $yazi['ozet'], 'ust' => ['Blog', 'blog'], 'eylem' => false];
-$basliklar = array_values(array_filter($yazi['bloklar'], fn($b) => $b['t'] === 'h2'));
+$basliklar = yazi_basliklari($yazi);
 $digerler = array_slice(array_values(array_filter($yazilar, fn($y) => $y['yol'] !== $yazi['yol'])), 0, 3);
 ?>
 
@@ -20,27 +20,20 @@ $digerler = array_slice(array_values(array_filter($yazilar, fn($y) => $y['yol'] 
     <div class="kap yz-ic">
       <article class="yz">
         <p class="yz-bilgi"><time datetime="<?= e($yazi['tarih']) ?>"><?= e(tr_tarih($yazi['tarih'])) ?></time><span><?= okuma_suresi($yazi) ?> dk okuma</span></p>
-        <figure class="yz-kapak"><img src="<?= asset($yazi['gorsel']) ?>" alt="<?= e($yazi['baslik']) ?>" fetchpriority="high"></figure>
+        <figure class="yz-kapak"><img src="<?= asset($yazi['gorsel']) ?>" alt="<?= e($yazi['gorsel_alt'] ?: $yazi['baslik']) ?>" fetchpriority="high"></figure>
         <?php if (count($basliklar) > 1): ?>
           <nav class="yz-icindekiler" aria-labelledby="icindekiler"><p id="icindekiler">İçindekiler</p>
-            <ol><?php foreach ($basliklar as $b): ?><li><a href="#<?= baslik_id($b['v']) ?>"><?= e($b['v']) ?></a></li><?php endforeach; ?></ol>
+            <ol><?php foreach ($basliklar as [$bid, $bmetin]): ?><li><a href="#<?= $bid ?>"><?= e($bmetin) ?></a></li><?php endforeach; ?></ol>
           </nav>
         <?php endif; ?>
         <div class="yz-metin">
-          <?php foreach ($yazi['bloklar'] as $b): ?>
-            <?php if ($b['t'] === 'p'): ?><p><?= nl2br(e($b['v'])) ?></p>
-            <?php elseif ($b['t'] === 'h2'): ?><h2 id="<?= baslik_id($b['v']) ?>"><?= e($b['v']) ?></h2>
-            <?php elseif ($b['t'] === 'h3'): ?><h3><?= e($b['v']) ?></h3>
-            <?php elseif ($b['t'] === 'ul'): ?><ul class="ic-liste"><?php foreach ($b['v'] as $l): ?><li><?= e($l) ?></li><?php endforeach; ?></ul>
-            <?php elseif ($b['t'] === 'img'): ?><figure><img src="<?= asset($b['v']) ?>" alt="" loading="lazy"></figure>
-            <?php endif; ?>
-          <?php endforeach; ?>
+          <?= yazi_html($yazi) /* panelde izinli etiketlere indirgenmiş HTML (admin › zengin_temizle) */ ?>
         </div>
       </article>
       <aside class="yz-yan">
         <div class="yz-kart">
-          <h2>Hattınızı Birlikte Planlayalım</h2>
-          <p>Kapasitenizi ve alanınızı anlatın; size uygun hattı birlikte çizelim.</p>
+          <h2><?= e(ic('site', 'footer.kapanis_baslik')) ?></h2>
+          <p><?= e(ic('site', 'footer.kapanis_metin')) ?></p>
           <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
           <a class="btn sb-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
         </div>

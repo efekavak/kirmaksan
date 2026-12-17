@@ -1,0 +1,48 @@
+{
+  "sayfa": {
+    "baslik": "Servis",
+    "metin": "Kurduğumuz hatların bakımını, onarımını ve yedek parçasını sezon boyunca biz üstleniyoruz."
+  },
+  "hizmetler": {
+    "baslik": "Servis Hizmetlerimiz",
+    "gorsel": "assets/img/servis.jpg",
+    "gorsel_alt": "Zeytinyağı hattında servis çalışması",
+    "liste": [
+      {
+        "ad": "Tamir",
+        "metin": "Çalışma aksamında oluşan arızaları yerinde onarıyoruz."
+      },
+      {
+        "ad": "Bakım",
+        "metin": "Zamanında bakımla sürekli tamir gerektiren sorunların önüne geçiyoruz."
+      },
+      {
+        "ad": "Revizyon",
+        "metin": "Arıza vermeye yüz tutmuş parçaları ilk hâline getiriyoruz."
+      },
+      {
+        "ad": "Yedek Parça",
+        "metin": "Kurduğumuz tüm ürünlerde orijinal yedek parça kullanıyoruz."
+      }
+    ]
+  },
+  "muhendislik": {
+    "baslik": "Mühendislik Hizmetleri",
+    "paragraflar": [
+      "Gıda sektöründe faaliyet gösterecek fabrika binalarının mimari çizimleri, deneyimli mimar ve mühendislerimiz tarafından firmamız bünyesinde yapılır. Ruhsat işlemleri de tarafımızdan yürütülür.",
+      "Başta zeytin üretim ve işleme fabrikaları olmak üzere, gıda işleme ve makine ihtiyaçlarınızda yanınızdayız."
+    ],
+    "kapsam": [
+      "Kurulum",
+      "Görevlendirme",
+      "Eğitim",
+      "Düzeltici Bakım",
+      "Önleyici Bakım",
+      "Yedek Parça"
+    ]
+  },
+  "seo": {
+    "baslik": "Servis",
+    "aciklama": "Zeytinyağı fabrikası makinelerinde tamir, bakım, revizyon ve orijinal yedek parça. Kurulum, eğitim ve mühendislik hizmetleri."
+  }
+}

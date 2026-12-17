@@ -24,14 +24,14 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 }
 
-$sayfa_baslik   = 'İletişim | Kırmaksan';
-$sayfa_aciklama = 'Kırmaksan iletişim: telefon, WhatsApp, e-posta, Balıkesir fabrika ve Edremit ofis adresleri.';
+$sayfa_baslik   = seo_baslik(ic('iletisim', 'seo.baslik'));
+$sayfa_aciklama = ic('iletisim', 'seo.aciklama');
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
 $sb = [
     'ad'     => 'İletişim',
-    'baslik' => 'İletişim',
-    'metin'  => 'Ürünlerimiz ve hizmetlerimiz hakkında bilgi almak için formu doldurun, arayın ya da yazın.',
+    'baslik' => ic('iletisim', 'sayfa.baslik'),
+    'metin'  => ic('iletisim', 'sayfa.metin'),
 ];
 $kanallar = [
     ['ikon' => 'telefon',  'ad' => 'Telefon',            'metin' => SITE['tel'],    'href' => 'tel:' . SITE['tel_href']],
@@ -61,12 +61,12 @@ $hata = fn(string $k): string => isset($hatalar[$k]) ? '<span class="il-hata">' 
       <div class="il-form-kap">
         <?php if ($gonderildi): ?>
           <div class="il-tamam" role="status">
-            <h2>Mesajınız Bize Ulaştı</h2>
-            <p>En kısa sürede size dönüş yapacağız.</p>
+            <h2><?= e(ic('iletisim', 'form.tamam_baslik')) ?></h2>
+            <p><?= e(ic('iletisim', 'form.tamam_metin')) ?></p>
           </div>
         <?php else: ?>
           <form class="il-form" method="post" action="<?= url('iletisim') ?>" novalidate>
-            <h2>Bize Yazın</h2>
+            <h2><?= e(ic('iletisim', 'form.baslik')) ?></h2>
             <?php if (isset($hatalar['genel'])): ?><p class="il-hata" role="alert"><?= e($hatalar['genel']) ?></p><?php endif; ?>
             <label>Ad Soyad<input type="text" name="ad" autocomplete="name" value="<?= e($form['ad']) ?>" required><?= $hata('ad') ?></label>
             <div class="il-ikili">
