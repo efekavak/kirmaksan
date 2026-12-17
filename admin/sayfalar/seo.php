@@ -8,10 +8,15 @@ declare(strict_types=1);
  * Puan kuralları: admin/cekirdek/seo.php → seo_puani().
  */
 $bulunamayan = bulunamadilar();
-$sekmeler = ['pages' => ['ad' => 'Sayfalar'], 'redirects' => ['ad' => 'Yönlendirmeler'],
-             'not-found' => ['ad' => 'Bulunamayan adresler' . ($bulunamayan !== [] ? ' (' . count($bulunamayan) . ')' : '')],
-             'tracking' => ['ad' => 'Ölçüm ve doğrulama']];
-$sekme    = isset($sekmeler[$_GET['section'] ?? '']) ? (string) $_GET['section'] : 'pages';
+/* Giriş ekranı Sayfa İçerikleri gibi kutu ızgarası; her kutu kendi ekranında açılır (sekme şeridi yok). */
+$sekmeler = [
+    'pages'     => ['ad' => 'Sayfalar', 'ikon' => 'fi-browser', 'alt' => 'Her sayfanın Google görünümü ve SEO puanı.'],
+    'redirects' => ['ad' => 'Yönlendirmeler', 'ikon' => 'fi-arrow-small-right', 'alt' => 'Eski adresleri yenisine taşıyan 301 yönlendirmeleri.'],
+    'not-found' => ['ad' => 'Bulunamayan Adresler', 'ikon' => 'fi-triangle-warning',
+                    'alt' => ($bulunamayan !== [] ? count($bulunamayan) . ' adres kayıtlı' : 'Kayıt yok') . ' · Ziyaretçinin açamadığı adresler.'],
+    'tracking'  => ['ad' => 'Ölçüm ve Doğrulama', 'ikon' => 'fi-chart-line-up', 'alt' => 'Search Console, Analytics, Tag Manager, Pixel, Clarity, çerez bandı.'],
+];
+$sekme    = isset($sekmeler[$_GET['section'] ?? '']) ? (string) $_GET['section'] : (isset($_GET['status']) ? 'pages' : '');
 $durumAd  = ['iyi' => 'İyi', 'orta' => 'Geliştirilebilir', 'kotu' => 'Zayıf'];
 $durumUrl = ['iyi' => 'good', 'orta' => 'fair', 'kotu' => 'poor'];   // ?status= değeri İngilizce (URL sınırı)
 
@@ -55,6 +60,15 @@ if (isset($_GET['edit'])) {
     return;
 }
 
+/* ── Giriş: kutu ızgarası ─────────────────────────────────────────────── */
+if ($sekme === '') {
+    sekme_kutulari_ciz($sekmeler);
+    return;
+}
+$pBaslik = $sekmeler[$sekme]['ad'];
+$pAlt    = $sekme === 'not-found' ? 'Ziyaretçinin açamadığı adresler. Yönlendirme ekleyerek doğru sayfaya taşıyın.' : $sekmeler[$sekme]['alt'];
+$pGeri   = ['ad' => 'SEO', 'url' => panel_url('seo')];
+
 /* ── Ölçüm ve doğrulama: servis servis kutular, her servis kendi ekranında (admin/semalar/olcum.php).
    'bolum' şemadaki bölüm, 'yol' o bölümden alınacak alanlar (null: bölümdeki bilgi notu; yoksa bölümün tamamı). */
 if ($sekme === 'tracking') {
@@ -85,7 +99,6 @@ if ($sekme === 'tracking') {
         foreach ($servisler as $k => $sv) {
             $kutular[$k] = $sv + ['url' => panel_url('seo') . '?section=tracking&service=' . $k];
         }
-        ust_sekmeleri_ciz($sekmeler, $sekme);
         sekme_kutulari_ciz($kutular);
         return;
     }
@@ -100,7 +113,7 @@ if ($sekme === 'tracking') {
     }
     $sema['bolumler'] = [$sv['bolum'] => $b];
     $pBaslik = $sv['ad'];
-    $pGeri   = ['ad' => 'Ölçüm ve doğrulama', 'url' => panel_url('seo') . '?section=tracking'];
+    $pGeri   = ['ad' => 'Ölçüm ve Doğrulama', 'url' => panel_url('seo') . '?section=tracking'];
     $sonuc   = duzenleyici_isle($sema);
     $pAlt    = isset($sv['yol']) ? explode(' · ', $sv['alt'], 2)[1] : (string) ($b['nerede'] ?? '');
     duzenleyici_ciz($sema, $sonuc);
@@ -161,8 +174,6 @@ if ($sekme === 'not-found' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     panel_yonlendir($geri);
 }
 
-ust_sekmeleri_ciz($sekmeler, $sekme);
-
 /* ── Sayfalar ──────────────────────────────────────────────────────────── */
 if ($sekme === 'pages'):
     $liste  = seo_sayfalari();
@@ -170,7 +181,7 @@ if ($sekme === 'pages'):
     $ort    = $liste ? (int) round(array_sum(array_map(static fn(array $o): int => $o['sonuc']['puan'], $liste)) / count($liste)) : 0;
     $filtre = (string) (array_search((string) ($_GET['status'] ?? ''), $durumUrl, true) ?: 'tumu');
     $gorunen = $filtre === 'tumu' ? $liste : array_values(array_filter($liste, static fn(array $o): bool => $o['sonuc']['durum'] === $filtre));
-    $filtreUrl = static fn(string $d): string => panel_url('seo') . ($d === 'tumu' ? '' : '?status=' . $durumUrl[$d]);
+    $filtreUrl = static fn(string $d): string => panel_url('seo') . '?section=pages' . ($d === 'tumu' ? '' : '&status=' . $durumUrl[$d]);
     ?>
     <div class="parac">
       <nav class="pcipler" aria-label="Puana göre süz">

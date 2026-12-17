@@ -24,7 +24,7 @@ function panel_aksiyonlar(): array
         ['kod' => 'alt',    'ad' => 'Alt metni eksik görsel',             'sayi' => count(array_filter(medya_ozetleri(), static fn(array $o): bool => $o['alt_eksik'])),
          'url' => panel_url('media') . '?section=missing-alt', 'ikon' => 'fi-picture'],
         ['kod' => 'seo',    'ad' => 'SEO puanı zayıf sayfa',              'sayi' => count(array_filter($seo, static fn(array $o): bool => $o['sonuc']['durum'] === 'kotu')),
-         'url' => panel_url('seo') . '?status=poor', 'ikon' => 'fi-chart-line-up'],
+         'url' => panel_url('seo') . '?section=pages&status=poor', 'ikon' => 'fi-chart-line-up'],
         ['kod' => 'eposta', 'ad' => 'E-posta gönderilemiyor (son deneme başarısız)', 'sayi' => (int) (eposta_hazir() && (eposta_durum()['son_sonuc'] ?? '') === 'hata'),
          'url' => panel_url('settings') . '?section=email', 'ikon' => 'fi-envelope'],
         ['kod' => 'ceviri', 'ad' => 'Türkçesi değişen, güncellenecek çeviri', 'sayi' => count($eskiler),
