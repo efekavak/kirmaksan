@@ -17,6 +17,11 @@ if ($sekmeler !== []) {
         require __DIR__ . '/urunler.php';
         return;
     }
+    if (!isset($sekmeler[$secili]) && $rota === 'pages') {   // 2026-12-17: liste düzeni (adres, son kayıt, SEO puanı) — vufitmutfak'tan
+        require_once __DIR__ . '/../cekirdek/sayfa-listesi.php';
+        sayfa_listesi_ciz($sekmeler);
+        return;
+    }
     if (!isset($sekmeler[$secili])) {
         sekme_kutulari_ciz($sekmeler);
         return;
