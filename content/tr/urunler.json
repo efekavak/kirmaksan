@@ -123,8 +123,9 @@
       ],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Butik Tesisler: 50–850 kg/saat Zeytinyağı Hattı",
+        "aciklama": "Saatte 50 kg'dan 850 kg'a kadar zeytin işleyen butik tesis hatları: küçük üreticiye kompakt, düşük bakım maliyetli zeytinyağı makineleri.",
+        "odak": "butik tesis"
       }
     },
     {
@@ -212,8 +213,9 @@
       "tablolar": [],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Orta Ölçekli Tesisler: 40–120 Ton/Gün",
+        "aciklama": "Günde 40 ile 120 ton zeytin işleyen orta ölçekli tesis hatları: senkronize çalışan dekantör, separatör ve malaksörle verimli zeytinyağı üretimi.",
+        "odak": "orta ölçekli tesis"
       }
     },
     {
@@ -262,8 +264,9 @@
       "tablolar": [],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Büyük Ölçekli Tesisler: 200–400 Ton/Gün",
+        "aciklama": "Günde 200 ile 400 ton zeytin işleyen büyük ölçekli tesis çözümleri: yüksek kapasiteli endüstriyel zeytinyağı fabrikalarının projelendirilmesi ve kurulumu.",
+        "odak": "büyük ölçekli tesis"
       }
     },
     {
@@ -312,8 +315,9 @@
       "tablolar": [],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Pirina Fabrikaları ve Pirina Dekantörleri",
+        "aciklama": "İkinci ekstraksiyonda pirinayı susuzlaştırırken yağını geri kazanan dekantörler ve pirina tesisi makineleri; pirina fabrikası kurulumu.",
+        "odak": "pirina"
       }
     },
     {
@@ -388,8 +392,9 @@
       "tablolar": [],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Dekantör: 2 Faz Zeytinyağı Santrifüjü",
+        "aciklama": "Zeytin hamurundaki yağı, suyu ve pirinayı santrifüj kuvvetiyle ayıran dekantör; yüksek randımanlı 2 faz zeytinyağı üretiminde hattın ana makinesi.",
+        "odak": "dekantör"
       }
     },
     {
@@ -446,8 +451,9 @@
       "tablolar": [],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Separatör: Zeytinyağı Berraklaştırma",
+        "aciklama": "Zeytinyağını berraklaştıran ve zeytin suyundaki yağ kalıntısını geri kazanan Alfa Laval separatör çözümleri; kurulum ve servis desteğiyle.",
+        "odak": "separatör"
       }
     },
     {
@@ -535,8 +541,9 @@
       "tablolar": [],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Malaksör: Su Ceketli Yoğurma Hazneleri",
+        "aciklama": "Zeytin hamurunu belirli sıcaklıkta yoğuran su ceketli, paslanmaz çelik malaksör hazneleri; 2×350 kg'dan 8×800 kg'a kadar seçenekler.",
+        "odak": "malaksör"
       }
     },
     {
@@ -583,8 +590,9 @@
         }
       ],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Zeytin Kırıcı: 22–45 kW Çekiçli Kırıcılar",
+        "aciklama": "Zeytini parçalayarak hamur haline getiren dört çekiçli, değiştirilebilir elekli paslanmaz zeytin kırıcı makineleri; 22 – 45 kW motor gücü.",
+        "odak": "kırıcı"
       }
     },
     {
@@ -636,8 +644,9 @@
         }
       ],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Zeytin Yıkama Makinesi: 40–150 Ton/Gün",
+        "aciklama": "Zeytini yapraktan, kumdan ve topraktan arındıran yaprak ayırıcılı, komple paslanmaz zeytin yıkama makineleri; günde 40 – 150 ton kapasite.",
+        "odak": "zeytin yıkama"
       }
     },
     {
@@ -673,13 +682,15 @@
       "tablolar": [],
       "galeri": [],
       "seo": {
-        "baslik": "",
-        "aciklama": ""
+        "baslik": "Zeytin Renk Ayırma Makinesi: 2 Ton/Saat",
+        "aciklama": "Zeytini renk, boy ve kusura göre ayıran, Türk mühendislerince geliştirilmiş yerli renk ayırma makinesi; saatte 2 ton kapasite, 12 çıkış.",
+        "odak": "renk ayırma"
       }
     }
   ],
   "seo": {
-    "baslik": "Ürünler",
-    "aciklama": "Butik, orta ve büyük ölçekli zeytinyağı tesisleri, pirina fabrikaları; dekantör, separatör, malaksör, kırıcı, yıkama ve renk ayırma makineleri."
+    "baslik": "Zeytinyağı Tesisleri ve Makineleri",
+    "aciklama": "Butik, orta ve büyük ölçekli zeytinyağı tesisleri, pirina fabrikaları; dekantör, separatör, malaksör, kırıcı, yıkama ve renk ayırma makineleri.",
+    "odak": "zeytinyağı tesisleri"
   }
 }
