@@ -29,7 +29,7 @@ require __DIR__ . '/cekirdek/talepler.php';
 require __DIR__ . '/cekirdek/seo.php';
 require __DIR__ . '/cekirdek/km.php';
 
-$GLOBALS['MK_LANG'] = 'tr';   // panel ekranları Türkçe; çeviriler alan başına (cekirdek/alanlar.php › dil_secimi_html)
+$GLOBALS['MK_LANG'] = 'tr';   // panel ekranları Türkçe; çeviriler sayfa başlığının altındaki dil seçimiyle (duzen/kabuk.php)
 oturum_baslat();
 
 $rota = panel_rota();

@@ -104,25 +104,6 @@ function metin_girdisi(array $a, string $id, string $ad, mixed $deger, string $s
         . '<textarea name="' . e($ad) . '" hidden' . $seo . ' data-zengin-kaynak>' . e($html) . '</textarea></div>';
 }
 
-/**
- * Alanın üstündeki TR · AR · GR seçimi. Çevirisi olmayan ya da Türkçesi sonradan değişen dilin düğmesinde
- * küçük bir nokta durur (açıklaması düğmenin adında). Tıklanan dilin kutusu görünür; öbürleri gizlenir ama
- * formda kalır (gönderilmeyen çeviri silinmesin).
- */
-function dil_secimi_html(array $a, mixed $tr, string $yol, array $dv, string $izYolu = ''): string
-{
-    $html = '<div class="pdil" role="group" aria-label="' . e($a['etiket']) . ' — dil">'
-        . '<button type="button" class="pdil__dugme" data-dil-sec="tr" aria-pressed="true">TR</button>';
-    foreach (CEVIRI_DILLERI as $dil) {
-        $durum = ceviri_durumu($tr, yol_al($dv[$dil] ?? [], $yol), yol_al($dv[$dil] ?? [], $izYolu !== '' ? $izYolu : ceviri_iz_yolu($yol)));
-        $not   = ['yok' => ' — çevirisi yok, sitede Türkçesi görünür', 'eski' => ' — Türkçesi değişti, çeviri güncel değil'][$durum] ?? '';
-        $html .= '<button type="button" class="pdil__dugme" data-dil-sec="' . $dil . '" aria-pressed="false"'
-            . ($not !== '' ? ' data-durum="' . $durum . '" title="' . e(MK_DIL_UZUN[$dil] . $not) . '" aria-label="' . e(MK_DIL_UZUN[$dil] . $not) . '"' : ' aria-label="' . e(MK_DIL_UZUN[$dil]) . '"')
-            . '>' . e(MK_DIL_ADLARI[$dil]) . '</button>';
-    }
-    return $html . '</div>';
-}
-
 /** Çeviri kutusunun üstündeki kısa not: çeviri yoksa ya da Türkçesi sonradan değiştiyse. */
 function ceviri_notu_html(string $tip, mixed $tr, mixed $ceviri, mixed $iz): string
 {
@@ -187,7 +168,7 @@ function alan_ciz(array $a, array $veri, string $onek, array $bag): void
                 $deger     = paragraf_html($deger);
             }
             $cevrilir = empty($a['ortak']) && isset($bag['dv']);
-            echo '<div class="pf__bas">' . alan_etiketi($a, $id) . ($cevrilir ? dil_secimi_html($a, $deger, $yol, $bag['dv']) : '') . '</div>';
+            echo '<div class="pf__bas">' . alan_etiketi($a, $id) . '</div>';
             if (!$cevrilir) {
                 echo metin_girdisi($a, $id, $ad, $deger, $seoMetin);
             } else {
@@ -542,7 +523,7 @@ function liste_metin_ciz(array $a, array $satirlar, string $ad, string $id, arra
     }
 
     echo '<div class="pmadde" data-liste data-oge="' . e($oge) . '" data-min="' . (int) ($a['min'] ?? 0) . '" data-max="' . (int) ($a['max_oge'] ?? 30) . '"' . ($cevrilir ? ' data-dil-alan' : '') . '>';
-    echo '<div class="pf__bas"><span class="pf__etiket">' . e($a['etiket']) . '</span>' . ($cevrilir ? dil_secimi_html($a, $satirlar, $a['yol'], $bag['dv']) : '') . '</div>';
+    echo '<div class="pf__bas"><span class="pf__etiket">' . e($a['etiket']) . '</span></div>';
     echo alan_ipucu($a);
     if ($cevrilir) {
         foreach (CEVIRI_DILLERI as $dil) {
@@ -636,8 +617,7 @@ function gorsel_ciz(array $a, array $veri, string $onek, string $ad, string $id,
         <?php endif; ?>
         <?php if ($altAd !== null): ?>
           <div class="pgorsel__alt"<?= $altCevrilir ? ' data-dil-alan' : '' ?>>
-          <div class="pf__bas"><label class="pf__etiket pf__etiket--kucuk" for="<?= e(alan_kimligi($altAd)) ?>">Görsel açıklaması</label>
-            <?= $altCevrilir ? dil_secimi_html(['etiket' => 'Görsel açıklaması'], $altVal, $a['alt'], $bag['dv']) : '' ?></div>
+          <div class="pf__bas"><label class="pf__etiket pf__etiket--kucuk" for="<?= e(alan_kimligi($altAd)) ?>">Görsel açıklaması</label></div>
           <div class="pf__dil" data-dil-kutu="tr"><input type="text" class="pf__girdi" id="<?= e(alan_kimligi($altAd)) ?>" name="<?= e($altAd) ?>" value="<?= e($altVal) ?>" placeholder="Görsel açıklaması" data-seo-alt></div>
           <?php foreach ($altCevrilir ? CEVIRI_DILLERI : [] as $dil): $c = (string) yol_al($bag['dv'][$dil] ?? [], $a['alt'], ''); ?>
             <div class="pf__dil" data-dil-kutu="<?= $dil ?>" hidden>

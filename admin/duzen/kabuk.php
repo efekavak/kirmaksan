@@ -79,6 +79,12 @@ if ($rota === panel_kok_kodu()) {   // Özet: yol yalnız "Panel"
           <?php endif; ?>
           <h1><?= e($pBaslik) ?></h1>
           <?php if ($pAlt !== ''): ?><p class="psayfa-bas__alt"><?= e($pAlt) ?></p><?php endif; ?>
+          <?php if (str_contains($pIcerik, 'data-dil-kutu=')): /* çevrilebilir alanı olan ekran: tek seçim bütün alanları o dile geçirir */ ?>
+            <div class="pdil pdil--genel" role="group" aria-label="Düzenlenen dil">
+              <button type="button" class="pdil__dugme" data-dil-genel="tr" aria-pressed="true">Türkçe</button>
+              <?php foreach (CEVIRI_DILLERI as $dil): ?><button type="button" class="pdil__dugme" data-dil-genel="<?= $dil ?>" aria-pressed="false"><?= e(MK_DIL_UZUN[$dil]) ?></button><?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </div>
         <?php if ($pAksiyon !== ''): ?><div class="psayfa-bas__aksiyon"><?= $pAksiyon ?></div><?php endif; ?>
       </div>

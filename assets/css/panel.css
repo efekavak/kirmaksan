@@ -2350,3 +2350,7 @@ img.pgiris__logo-kucuk { width: 120px; }
 .purun-liste .psatir.is-surukleniyor { position: relative; z-index: 2; box-shadow: var(--p-golge-pop); }
 .purun-bos { padding: var(--p-sp-4); }
 @media (max-width: 600px) { .purun-liste .psatir__gorsel { display: none; } .purun-liste .psatir { gap: var(--p-sp-3); } }
+
+/* Sayfa başlığının altındaki tek dil seçimi: bütün çevrilebilir alanları o dile geçirir */
+.pdil--genel { margin-top: var(--p-sp-4); }
+.pdil--genel .pdil__dugme { height: 30px; padding: 0 var(--p-sp-4); font-size: var(--p-fs-sm); }

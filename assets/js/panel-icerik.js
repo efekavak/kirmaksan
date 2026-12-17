@@ -283,23 +283,30 @@
     kirlet();
   });
 
-  /* Dil seçimi (TR · AR · GR): alanın üstündeki düğme o alanın dil kutusunu gösterir. Öbür kutular
-     gizlenir ama formda kalır; kaydet hepsini birlikte gönderir. İç içe alanların kutularına dokunulmaz. */
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-dil-sec]');
-    if (!b) return;
-    e.preventDefault();
-    var alan = b.closest('[data-dil-alan]');
-    if (!alan) return;
-    var dil = b.getAttribute('data-dil-sec');
-    var bunun = function (el) { return el.closest('[data-dil-alan]') === alan; };
-    $$('[data-dil-sec]', alan).filter(bunun).forEach(function (d) { d.setAttribute('aria-pressed', d === b ? 'true' : 'false'); });
-    $$('[data-dil-kutu]', alan).filter(bunun).forEach(function (k) { k.hidden = k.getAttribute('data-dil-kutu') !== dil; });
-    if (dil === 'tr') return;
-    var kutu = $$('[data-dil-kutu="' + dil + '"]', alan).filter(bunun).filter(function (k) { return k.querySelector('input, textarea, [contenteditable]'); })[0];
-    var ilk = kutu && kutu.querySelector('input:not([type=hidden]), [contenteditable], textarea:not([hidden])');
-    if (ilk) ilk.focus();
-  });
+  /* Dil seçimi: sayfa başlığının altındaki Türkçe · Arapça · Yunanca seçimi bütün alanları o dile geçirir.
+     Öbür dillerin kutuları gizlenir ama formda kalır; kaydet hepsini birlikte gönderir. Seçim kayıttan
+     sonra da kalır (sessionStorage); listeye yeni eklenen satır da seçili dilde açılır. */
+  var etkinDil = 'tr';
+  function dilUygula() {
+    $$('[data-dil-kutu]').forEach(function (k) { k.hidden = k.getAttribute('data-dil-kutu') !== etkinDil; });
+  }
+  function dilSec(dil) {
+    if (!$('[data-dil-genel="' + dil + '"]')) dil = 'tr';
+    etkinDil = dil;
+    $$('[data-dil-genel]').forEach(function (d) { d.setAttribute('aria-pressed', d.getAttribute('data-dil-genel') === dil ? 'true' : 'false'); });
+    dilUygula();
+    try { sessionStorage.setItem('mk-panel-dil', dil); } catch (err) {}
+  }
+  if ($('[data-dil-genel]')) {
+    var kayitli = null;
+    try { kayitli = sessionStorage.getItem('mk-panel-dil'); } catch (err) {}
+    if (kayitli && kayitli !== 'tr') dilSec(kayitli);
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-dil-genel]');
+      if (b) { e.preventDefault(); dilSec(b.getAttribute('data-dil-genel')); return; }
+      if (etkinDil !== 'tr' && e.target.closest && e.target.closest('[data-liste-ekle]')) setTimeout(dilUygula, 0);
+    });
+  }
 
   // Tutamaca tıklamak satırı açıp kapatmasın
   document.addEventListener('click', function (e) {
