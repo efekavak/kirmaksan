@@ -15,7 +15,7 @@ $fabrika = ADRESLER[0] ?? null;
   <div class="footer-main">
     <div class="container footer-main__grid">
       <div class="footer-brand">
-        <a class="footer-brand__logo" href="<?= $kok ?>" aria-label="Kırmaksan ana sayfa"><img src="<?= asset('assets/logo/kirmaksan-acik.png') ?>" alt="Kırmaksan" width="188" height="91" loading="lazy"></a>
+        <a class="footer-brand__logo" href="<?= $kok ?>" aria-label="Kırmaksan ana sayfa"><img src="<?= asset('assets/logo/kirmaksan-acik.svg') ?>" alt="Kırmaksan" width="972" height="474" loading="lazy"></a>
         <p class="footer-brand__about"><?= e(ic('site', 'footer.marka_metin')) ?></p>
         <address class="footer-nap">
           <?php if ($fabrika): ?><a href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode($fabrika['metin']) ?>" target="_blank" rel="noopener"><?= ico('konum', 16) ?><span><?= e($fabrika['metin']) ?></span></a><?php endif; ?>
@@ -41,9 +41,10 @@ $fabrika = ADRESLER[0] ?? null;
       <nav class="footer-col" aria-label="Kurumsal">
         <p class="footer-col__title">Kurumsal</p>
         <ul>
-          <li><a href="<?= $kok ?>#hakkimizda">Hakkımızda</a></li>
-          <li><a href="<?= $kok ?>#surec">Süreç</a></li>
-          <li><a href="<?= $kok ?>#referanslar">Referanslar</a></li>
+          <li><a href="<?= url('hakkimizda') ?>">Hakkımızda</a></li>
+          <li><a href="<?= url('referanslar') ?>">Referanslar</a></li>
+          <li><a href="<?= url('kariyer') ?>">Kariyer</a></li>
+          <li><a href="<?= url('blog') ?>">Blog</a></li>
           <li><a href="<?= $kok ?>#sss">Sıkça Sorulan Sorular</a></li>
           <li><a href="<?= $kok ?>#iletisim">İletişim</a></li>
           <?php foreach (SOSYAL as $s): ?><li><a href="<?= e($s['href']) ?>" target="_blank" rel="noopener"><?= e($s['ad']) ?></a></li><?php endforeach; ?>

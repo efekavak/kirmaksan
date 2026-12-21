@@ -77,10 +77,10 @@ if ($slug === 'sitemap.xml') {
     require __DIR__ . '/app/site-haritasi.php';
     return;
 }
-/* GEÇİCİ (Arda 2026-12-21): yeni kimlikte yalnız ana sayfa yayında. Alt sayfa adresleri ana sayfadaki ilgili bölüme
-   geçici olarak (302) döner; sayfa dosyaları (pages/) ve rotalar duruyor — bu blok kalkınca sayfalar geri gelir. */
-if ($sayfa !== null && $sayfa !== 'anasayfa' && empty($GLOBALS['ONIZLEME_YAZI'])) {
-    $capa = ['hakkimizda' => '#hakkimizda', 'urunler' => '#urunler', 'urun' => '#urunler', 'servis' => '#surec', 'referanslar' => '#referanslar', 'iletisim' => '#iletisim'][$sayfa] ?? '';
+/* GEÇİCİ (Arda 2026-12-21): yeni kimlikte ana sayfa ve Kurumsal sayfaları (Hakkımızda, Referanslar, Kariyer, Blog) yayında.
+   Ürün, servis ve iletişim adresleri ana sayfadaki ilgili bölüme geçici olarak (302) döner; o sayfalar yeni kimlikle kurulunca bu blok kalkar. */
+if ($sayfa !== null && !in_array($sayfa, ['anasayfa', 'hakkimizda', 'referanslar', 'kariyer', 'blog', 'yazi'], true) && empty($GLOBALS['ONIZLEME_YAZI'])) {
+    $capa = ['urunler' => '#urunler', 'urun' => '#urunler', 'iletisim' => '#iletisim'][$sayfa] ?? '';
     header('Location: ' . url() . $capa, true, 302);
     return;
 }

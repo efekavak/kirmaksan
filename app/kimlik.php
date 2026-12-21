@@ -42,3 +42,11 @@ function wa_bag(string $mesaj): string
 {
     return 'https://wa.me/' . SITE['wa_href'] . '?text=' . rawurlencode($mesaj);
 }
+
+/* Tesis kapakları (3:4, assets/img/kapak/<ürün>.webp) ve makine görselleri (16:9 endüstriyel, assets/img/makine/<ürün>.webp):
+   dosya varsa onu, yoksa panelden gelen görseli döndürür. (Arda 2026-12-21) */
+function urun_gorsel(string $yol, string $yedek, string $klasor): string
+{
+    $dosya = 'assets/img/' . $klasor . '/' . basename($yol) . '.webp';
+    return is_file(MK_ROOT . '/' . $dosya) ? $dosya : $yedek;
+}

@@ -1,57 +1,69 @@
 <?php
+/* Hakkımızda (Arda 2026-12-21, yeni kimlik): başlık kutusu → hikâye (görsel + metin) → öne çıkanlar → misyon/vizyon → fuarlar → teklif kutusu.
+   Metinler panelden: content/<dil>/hakkimizda.json */
 $sayfa_baslik   = seo_baslik(ic('hakkimizda', 'seo.baslik'));
 $sayfa_aciklama = ic('hakkimizda', 'seo.aciklama');
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
-$sb = [
-    'ad'     => 'Hakkımızda',
-    'baslik' => ic('hakkimizda', 'sayfa.baslik'),
-    'metin'  => ic('hakkimizda', 'sayfa.metin'),
-];
+$sb = ['ad' => 'Hakkımızda', 'baslik' => ic('hakkimizda', 'sayfa.baslik'), 'metin' => ic('hakkimizda', 'sayfa.metin')];
+$fuar = (array) ic('hakkimizda', 'fuar.gorseller', []);
 ?>
 
 <main id="icerik">
   <?php require __DIR__ . '/../includes/sayfa-bas.php'; ?>
 
-  <?php /* Hikâye: mobilde görsel önce (DOM sırası), masaüstünde metin solda */ ?>
-  <section class="hk-hikaye" aria-labelledby="hikaye-baslik">
-    <div class="kap hh-ic">
-      <div class="hh-gorsel"><img src="<?= asset(ic('hakkimizda', 'hikaye.gorsel')) ?>" alt="<?= e(ic('hakkimizda', 'hikaye.gorsel_alt')) ?>" loading="lazy"></div>
-      <div class="hh-metin">
-        <h2 id="hikaye-baslik"><?= e(ic('hakkimizda', 'hikaye.baslik')) ?></h2>
-        <?php foreach (ic('hakkimizda', 'hikaye.paragraflar', []) as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+  <section class="ic-sec" aria-labelledby="hikaye-baslik">
+    <div class="container hk">
+      <figure class="hk__gorsel" data-reveal><img src="<?= asset(ic('hakkimizda', 'hikaye.gorsel')) ?>" alt="<?= e(ic('hakkimizda', 'hikaye.gorsel_alt')) ?>" loading="lazy" decoding="async"></figure>
+      <div class="hk__metin">
+        <h2 class="ic-h2" id="hikaye-baslik" data-reveal><?= e(ic('hakkimizda', 'hikaye.baslik')) ?></h2>
+        <?php foreach ((array) ic('hakkimizda', 'hikaye.paragraflar', []) as $p): ?><p data-reveal><?= e($p) ?></p><?php endforeach; ?>
+        <ul class="hk__rakam" data-reveal>
+          <?php foreach (array_slice(RAKAMLAR, 0, 3) as $r): ?>
+            <li><strong><?= e((string) $r['sayi']) ?></strong><span><?= e(trim(($r['ek'] ?? '') . ' · ' . $r['metin'], ' ·')) ?></span></li>
+          <?php endforeach; ?>
+        </ul>
       </div>
     </div>
-    <?php /* Öne çıkanlar (Efe referansı): beyaz dairede ikon + kısa metin, tek sıra */ ?>
-    <div class="kap"><ul class="hh-artilar">
-      <?php foreach (ic('hakkimizda', 'artilar', []) as $a): ?>
-        <li><span><?= ikon($a['ikon']) ?></span><?= e($a['metin']) ?></li>
-      <?php endforeach; ?>
-    </ul></div>
-  </section>
 
-
-  <section class="hk-ilke" aria-label="Misyon ve vizyon">
-    <div class="kap hi-ic">
-      <div class="hi-kart">
-        <h2><?= e(ic('hakkimizda', 'misyon.baslik')) ?></h2>
-        <p><?= e(ic('hakkimizda', 'misyon.metin')) ?></p>
-      </div>
-      <div class="hi-kart">
-        <h2><?= e(ic('hakkimizda', 'vizyon.baslik')) ?></h2>
-        <p><?= e(ic('hakkimizda', 'vizyon.metin')) ?></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="hk-fuar" aria-labelledby="fuar-baslik">
-    <div class="kap">
-      <h2 id="fuar-baslik"><?= e(ic('hakkimizda', 'fuar.baslik')) ?></h2>
-      <ul class="hf-liste">
-        <?php foreach (ic('hakkimizda', 'fuar.gorseller', []) as $g): ?><li><img src="<?= asset($g['gorsel']) ?>" alt="<?= e($g['alt']) ?>" loading="lazy"></li><?php endforeach; ?>
+    <div class="container">
+      <ul class="feats feats--izgara hk__artilar" aria-label="Öne çıkanlar">
+        <?php foreach ((array) ic('hakkimizda', 'artilar', []) as $i => $a): ?>
+          <li class="feats__item" data-reveal style="--d: <?= $i * 80 ?>ms"><span class="hk__no"><?= sprintf('%02d', $i + 1) ?></span><strong class="feats__title"><?= e($a['metin']) ?></strong></li>
+        <?php endforeach; ?>
       </ul>
     </div>
   </section>
+
+  <section class="ic-sec" aria-label="Misyon ve vizyon">
+    <div class="container ilke">
+      <?php foreach (['misyon', 'vizyon'] as $k): ?>
+        <article class="ilke__kutu" data-reveal>
+          <p class="ilke__etiket"><?= $k === 'misyon' ? '01' : '02' ?></p>
+          <h2 class="ilke__baslik"><?= e(ic('hakkimizda', $k . '.baslik')) ?></h2>
+          <p class="ilke__metin"><?= e(ic('hakkimizda', $k . '.metin')) ?></p>
+        </article>
+      <?php endforeach; ?>
+    </div>
+  </section>
+
+  <?php if ($fuar): ?>
+  <section class="ic-sec" aria-labelledby="fuar-baslik">
+    <div class="container">
+      <h2 class="ic-h2" id="fuar-baslik" data-reveal><?= e(ic('hakkimizda', 'fuar.baslik')) ?></h2>
+      <ul class="galeri" data-gallery>
+        <?php foreach ($fuar as $g): ?>
+          <li><button class="galeri__btn" type="button" data-full="<?= asset($g['gorsel']) ?>" data-cap="<?= e($g['alt']) ?>" aria-label="<?= e($g['alt']) ?> görselini büyüt">
+            <img src="<?= asset($g['gorsel']) ?>" alt="<?= e($g['alt']) ?>" loading="lazy" decoding="async"><span class="car__zoom"><?= ico('ara', 16) ?></span>
+          </button></li>
+        <?php endforeach; ?>
+      </ul>
+    </div>
+    <?php require __DIR__ . '/../includes/lightbox.php'; ?>
+  </section>
+  <?php endif; ?>
+
+  <?php require __DIR__ . '/../includes/kapanis.php'; ?>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

@@ -192,3 +192,19 @@
 
 - Düzeltmeler (2026-12-21, Arda): kaydırma takılmaları için özellik şeridi sabit 4'lü ızgara (hizmet kartları çıktı, süreçte zaten var), süreç bölümü sabitlenen yatay şerit yerine düz 3 sütun, backdrop-filter bulanıklıkları kaldırıldı, 16 büyük JPEG 1600 px / q78'e indirildi (ör. hero.jpg 1 MB → 300 KB), mega menü görseli lazy. Tesis kartları eşit genişlik 3:4, etiketler beyaz; referans etiketi tek satır + büyüteçle hizalı.
 - Tesis kapakları: Arda tasarım şablonu hazırlayacak (1200×1600 px, 3:4). Örnek şeffaf PNG: `_kaynak/kapak-sablonu/ornek-butik-tesisler.png` (kesik/urun-butik-tesisler-4.webp'den). Şablon gelince dört kart (butik, orta, büyük, pirina) aynı şablonla üretilip urunler.json › gorsel yerine kart görseli olarak eklenecek.
+
+## 2026-12-21 — Ana sayfa 2. tur + Kurumsal sayfaları
+- Slider tek parça: alt şerit kaldırıldı, başlık dikeyde ortada, soldan sağa şeffaflaşan siyah gradyan.
+- Tesis kartları: kapaklar `assets/img/kapak/<ürün>.webp` (3:4). Butik kapağı müşteri paketinden; Orta/Büyük/Pirina kapakları aynı stilde Magnific (Nano Banana Pro) ile üretildi. `urun_gorsel()` (app/kimlik.php) dosya varsa onu, yoksa panel görselini kullanır.
+- Makineler: solda numaralı liste, sağda metin + 16:10 endüstriyel görsel. Görseller `assets/img/makine/<ürün>.webp`; dekantör/malaksör/kırıcı/yıkama müşteri paketinden (Butik ekipmanları), separatör ve renk ayırma aynı stilde üretildi.
+- Süreç bölümü siteden kaldırıldı (menü, footer, ana sayfa).
+- Çizgi ayraçlar kutuya çevrildi (SSS, iletişim satırları, mobil menü, footer alt şeridi, header kaydırma çizgisi).
+- Header canlı siteyle aynı: Ana Sayfa · Kurumsal (Hakkımızda, Referanslar, Kariyer, Blog) · Ürünler · İletişim.
+- Kurumsal sayfaları yeni kimlikle açıldı (hakkimizda, referanslar, kariyer, blog, blog yazısı); index.php'deki geçici 302 artık yalnız ürün/servis/iletişim için.
+- Mega menü: 4 düzen denendi, 3. seçildi (solda başlıklar ince font, sağa yaslı tek görsel); seçici ve diğer düzenler silindi.
+- Paket notu: 850 kg/saat güç tablosu kaynakta 750 kg/saat ve 4×350 etiketli — ürün detayında doğrulanmadan yayımlanmayacak.
+- Aynı gün düzeltme: "box yoğunluğunu çok düşür" — metin blokları kutusuz, düz zeminde ve boşlukla ayrılıyor; kutu yalnız görsellerde ve tek koyu teklif alanında (ana.css sonu › SADELEŞTİRME). İç sayfalarda gri bölüm zemini de kaldırıldı.
+- Aynı gün: süs ikonları kaldırıldı (yalnız açılır ok, SSS artısı, kaydırma okları, menü ve sağ kenar sosyal kaldı); buton 42px, başlıklar küçültüldü, bölüm boşluğu 80px (ana.css sonu › MİNİMAL).
+- Site genişliği 1300px (--container).
+- Logo SVG: assets/logo/kirmaksan.svg (dişli koyu) ve kirmaksan-acik.svg (dişli beyaz, footer); kaynak: masaüstündeki kirmaksan-logo.svg. Eski PNG dosyaları duruyor (panelde kullanılıyor olabilir).
+- Ana sayfadan Referanslar bölümü kaldırıldı; referanslar yalnız /referanslar sayfasında.

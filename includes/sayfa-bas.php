@@ -1,19 +1,20 @@
 <?php
-/* İç sayfa başlığı (tüm iç sayfalarda tek stil, VU Fit Mutfak referansı): koyu bant — sayfa yolu, H1, kısa metin, iki buton.
-   Beklenen: $sb = ['ad' => sayfa adı (yol), 'baslik' => …, 'metin' => …, 'ust' => [ad, yol] (isteğe bağlı ara basamak), 'eylem' => false (butonsuz; blog)] */
+/* İç sayfa başlığı (Arda 2026-12-21, yeni kimlik): site genişliğinde gri kutu — sayfa yolu, H1, kısa metin; sağda isteğe bağlı görsel.
+   Beklenen: $sb = ['ad' => sayfa adı (yol), 'baslik' => …, 'metin' => …, 'ust' => [ad, yol] (isteğe bağlı), 'gorsel' => yol (isteğe bağlı)] */
 ?>
-<section class="sayfa-bas" aria-labelledby="sb-baslik">
-  <div class="kap">
-    <nav class="sb-yol" aria-label="Sayfa yolu">
-      <a href="<?= url() ?>">Ana Sayfa</a><span aria-hidden="true">/</span><?php if (isset($sb['ust'])): ?><a href="<?= url($sb['ust'][1]) ?>"><?= e($sb['ust'][0]) ?></a><span aria-hidden="true">/</span><?php endif; ?><span aria-current="page"><?= e($sb['ad']) ?></span>
-    </nav>
-    <h1 id="sb-baslik"><?= e($sb['baslik']) ?></h1>
-    <p><?= e($sb['metin']) ?></p>
-    <?php if ($sb['eylem'] ?? true): ?>
-    <div class="sb-eylem">
-      <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
-      <a class="btn sb-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
+<section class="pbas" aria-labelledby="pbas-baslik">
+  <div class="container">
+    <div class="pbas__kutu<?= !empty($sb['gorsel']) ? ' pbas__kutu--gorselli' : '' ?>">
+      <div class="pbas__yazi">
+        <nav class="pbas__yol" aria-label="Sayfa yolu">
+          <a href="<?= url() ?>">Ana Sayfa</a><span aria-hidden="true">/</span><?php if (isset($sb['ust'])): ?><a href="<?= url($sb['ust'][1]) ?>"><?= e($sb['ust'][0]) ?></a><span aria-hidden="true">/</span><?php endif; ?><span aria-current="page"><?= e($sb['ad']) ?></span>
+        </nav>
+        <h1 class="pbas__baslik" id="pbas-baslik"><?= e($sb['baslik']) ?></h1>
+        <?php if (!empty($sb['metin'])): ?><p class="pbas__metin"><?= e($sb['metin']) ?></p><?php endif; ?>
+      </div>
+      <?php if (!empty($sb['gorsel'])): ?>
+        <figure class="pbas__gorsel"><img src="<?= asset($sb['gorsel']) ?>" alt="" fetchpriority="high" decoding="async"></figure>
+      <?php endif; ?>
     </div>
-    <?php endif; ?>
   </div>
 </section>
