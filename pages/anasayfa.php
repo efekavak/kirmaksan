@@ -5,7 +5,7 @@ require __DIR__ . '/../includes/head.php'; ?>
 <?php require __DIR__ . '/../includes/header.php'; ?>
 
 <main id="icerik">
-  <section class="hero grain" aria-label="Kırmaksan">
+  <section class="hero" aria-label="Kırmaksan">
     <video class="hero-gorsel" src="<?= asset(HERO['video']) ?>" poster="<?= asset(HERO['poster']) ?>" autoplay muted loop playsinline preload="auto" aria-label="<?= e(HERO['alt']) ?>"></video>
     <div class="kap hero-ic">
       <div class="hero-sol">

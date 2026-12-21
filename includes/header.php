@@ -1,31 +1,11 @@
 <?php
-/* Header (Efe, 2026-12-17): üstte gri bilgi çubuğu (solda fabrika, sağda telefon + e-posta + dil);
-   altta beyaz şerit — solda logo, ortada menü, sağda kırmızı Teklif Al. Ürünler → sade mega menü.
-   Mobilde bilgi çubuğu gizlenir, menü düğmesi soldan çekmece açar. */
+/* Header (Arda, 2026-12-21): yüzen beyaz kart — solda logo, ortada menü, sağda dil seçici + kırmızı Teklif Al; üst bilgi çubuğu yok.
+   Ürünler → sade mega menü. Mobilde menü düğmesi soldan çekmece açar, dil seçimi çekmecenin altında. */
 $tesisler  = URUN_GRUPLARI['tesisler'];
 $makineler = URUN_GRUPLARI['makineler'];
 $dilSimdi  = array_values(array_filter(DILLER, fn($d) => $d['dil'] === DIL))[0];
 ?>
 <header class="ust" data-ust>
-  <div class="ust-bilgi">
-    <div class="ust-bilgi-ic">
-      <p>Fabrika: <?= e(SITE['fabrika']) ?></p>
-      <div class="ust-bilgi-sag">
-        <a href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
-        <a href="mailto:<?= e(SITE['eposta']) ?>"><?= ikon('posta') ?><?= e(SITE['eposta']) ?></a>
-        <?php if (count(DILLER) > 1): ?>
-        <div class="dil menu-acilir" data-acilir>
-          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e($dilSimdi['ad']) ?>"><?= e($dilSimdi['kod']) ?><?= ikon('asagi', 'ikon menu-ok') ?></button>
-          <ul class="acilir dil-liste">
-            <?php foreach (DILLER as $d): ?>
-              <li><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
-            <?php endforeach; ?>
-          </ul>
-        </div>
-        <?php endif; ?>
-      </div>
-    </div>
-  </div>
   <div class="ust-serit">
     <div class="ust-serit-ic">
       <button class="ust-menu-btn" type="button" aria-expanded="false" aria-controls="cekmece" data-cekmece-ac>
@@ -59,7 +39,17 @@ $dilSimdi  = array_values(array_filter(DILLER, fn($d) => $d['dil'] === DIL))[0];
       </a>
 
       <div class="ust-sag">
-        <a class="btn btn-kirmizi ust-teklif" href="<?= url('iletisim') ?>">Teklif Al</a>
+        <?php if (count(DILLER) > 1): ?>
+        <div class="dil menu-acilir" data-acilir>
+          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e($dilSimdi['ad']) ?>"><?= e($dilSimdi['kod']) ?><?= ikon('asagi', 'ikon menu-ok') ?></button>
+          <ul class="acilir dil-liste">
+            <?php foreach (DILLER as $d): ?>
+              <li><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
+            <?php endforeach; ?>
+          </ul>
+        </div>
+        <?php endif; ?>
+        <a class="btn btn-kirmizi ust-teklif" href="<?= url('iletisim') ?>">Teklif Al<span class="ust-teklif-ok"><?= ikon('sag') ?></span></a>
       </div>
     </div>
   </div>

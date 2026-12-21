@@ -1,10 +1,10 @@
 {
   "hero": {
-    "baslik": "Zeytinden yağa, kesintisiz hat.",
+    "baslik": "Zeytinden Yağa, Kesintisiz Hat.",
     "metin": "Butik tesisten 400 ton/gün fabrikaya; projelendirme, kurulum ve servis tek elden.",
-    "video": "assets/video/zeytin-hat.mp4",
-    "poster": "assets/img/zeytin-hat-poster.jpg",
-    "alt": "Yıkama hattında bant üzerinde ilerleyen yeşil zeytinler",
+    "video": "assets/video/seperator-yag.mp4",
+    "poster": "assets/img/seperator-yag-poster.jpg",
+    "alt": "Seperatörlerden paslanmaz tekneye akan taze zeytinyağı",
     "ikinci": {
       "ad": "Tesisleri İncele",
       "yol": "tesisler"
