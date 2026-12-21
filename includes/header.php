@@ -1,131 +1,125 @@
 <?php
-/* Header (Arda, 2026-12-21): yüzen beyaz kart — solda logo, ortada menü, sağda dil seçici + kırmızı Teklif Al; üst bilgi çubuğu yok.
-   Ürünler → sade mega menü. Mobilde menü düğmesi soldan çekmece açar, dil seçimi çekmecenin altında. */
+/* Header (Arda 2026-12-21, Çim Dünyası kimliği): yüzen beyaz hap — solda logo, ortada büyük harf menü, sağda dil + Teklif Al.
+   Kaydırınca tam genişlik düz bara açılır (ana.js). Ürünler → ızgara kutulu mega menü + önizleme. Mobilde sade liste menü.
+   Şimdilik yalnız ana sayfa yayında: bağlantılar ana sayfadaki bölümlere gider. */
+$kok       = url();
 $tesisler  = URUN_GRUPLARI['tesisler'];
 $makineler = URUN_GRUPLARI['makineler'];
 $dilSimdi  = array_values(array_filter(DILLER, fn($d) => $d['dil'] === DIL))[0];
+$menu = [
+    ['ad' => 'Kurumsal',    'capa' => '#hakkimizda'],
+    ['ad' => 'Ürünler',     'capa' => '#urunler', 'mega' => true],
+    ['ad' => 'Süreç',       'capa' => '#surec'],
+    ['ad' => 'Referanslar', 'capa' => '#referanslar'],
+    ['ad' => 'İletişim',    'capa' => '#iletisim'],
+];
+/* Mega menü kutuları: tesisler → ölçek şeridi, makineler → ilgili sekme */
+$megaOgeler = [];
+foreach ($tesisler['urunler'] as $u)  $megaOgeler[] = $u + ['grupAd' => $tesisler['ad'],  'ikon' => 'fabrika', 'hedef' => $kok . '#tesisler'];
+foreach ($makineler['urunler'] as $u) $megaOgeler[] = $u + ['grupAd' => $makineler['ad'], 'ikon' => 'makine',  'hedef' => $kok . '#hizmet-' . basename($u['yol'])];
+$megaIlk = $megaOgeler[0];
 ?>
-<header class="ust" data-ust>
-  <div class="ust-serit">
-    <div class="ust-serit-ic">
-      <button class="ust-menu-btn" type="button" aria-expanded="false" aria-controls="cekmece" data-cekmece-ac>
-        <span class="ust-menu-cizgi" aria-hidden="true"></span>
-        <span class="gizli">Menüyü aç</span>
-      </button>
+<header class="site-header<?= !empty($ust_bindir) ? ' is-overlay' : '' ?>" data-header>
+  <div class="header-main">
+    <div class="header-main__inner">
+      <a class="brand" href="<?= $kok ?>" aria-label="Kırmaksan ana sayfa">
+        <img src="<?= asset('assets/logo/kirmaksan.png') ?>" alt="Kırmaksan" width="188" height="91">
+      </a>
 
-      <nav class="ust-menu" aria-label="Ana menü">
-        <ul>
-          <?php foreach (MENU as $m): ?>
-            <?php if ($m['tur'] === 'mega'): ?>
-              <li><a href="<?= url($m['yol']) ?>" data-mega-ac aria-haspopup="true" aria-expanded="false"><?= e($m['ad']) ?><?= ikon('asagi', 'ikon menu-ok') ?></a></li>
-            <?php elseif ($m['tur'] === 'acilir'): ?>
-              <li class="menu-acilir" data-acilir>
-                <a href="<?= url($m['yol']) ?>" aria-haspopup="true" aria-expanded="false"><?= e($m['ad']) ?><?= ikon('asagi', 'ikon menu-ok') ?></a>
-                <ul class="acilir">
-                  <?php foreach ($m['alt'] as $a): ?>
-                    <li><a href="<?= url($a['yol']) ?>"><?= e($a['ad']) ?><?= ikon('sag') ?></a></li>
-                  <?php endforeach; ?>
-                </ul>
+      <nav class="nav" aria-label="Ana menü">
+        <ul class="nav__list">
+          <?php foreach ($menu as $m): ?>
+            <?php if (!empty($m['mega'])): ?>
+              <li class="nav__item has-mega" data-mega>
+                <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-urunler"><?= e($m['ad']) ?><?= ico('asagi', 14) ?></button>
               </li>
             <?php else: ?>
-              <li><a href="<?= url($m['yol']) ?>" data-mega-kapat-uzerine><?= e($m['ad']) ?></a></li>
+              <li class="nav__item"><a class="nav__link" href="<?= $kok . $m['capa'] ?>"><?= e($m['ad']) ?></a></li>
             <?php endif; ?>
           <?php endforeach; ?>
         </ul>
       </nav>
 
-      <a class="ust-logo" href="<?= url() ?>" aria-label="Kırmaksan ana sayfa">
-        <img src="<?= asset('assets/logo/kirmaksan.png') ?>" alt="Kırmaksan" width="188" height="91">
-      </a>
-
-      <div class="ust-sag">
+      <div class="header-actions">
         <?php if (count(DILLER) > 1): ?>
-        <div class="dil menu-acilir" data-acilir>
-          <button type="button" aria-haspopup="true" aria-expanded="false" aria-label="<?= e($dilSimdi['ad']) ?>"><?= e($dilSimdi['kod']) ?><?= ikon('asagi', 'ikon menu-ok') ?></button>
-          <ul class="acilir dil-liste">
-            <?php foreach (DILLER as $d): ?>
-              <li><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><?= e($d['ad']) ?><span><?= e($d['kod']) ?></span></a></li>
-            <?php endforeach; ?>
-          </ul>
+        <div class="nav__item has-drop dil-sec" data-drop>
+          <button class="nav__link" type="button" aria-expanded="false" aria-controls="drop-dil" aria-label="<?= e($dilSimdi['ad']) ?>"><?= e($dilSimdi['kod']) ?><?= ico('asagi', 14) ?></button>
+          <div class="drop" id="drop-dil" hidden data-drop-panel>
+            <ul>
+              <?php foreach (DILLER as $d): ?>
+                <li><a class="drop__link" href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><span class="drop__name"><?= e($d['ad']) ?></span><span class="drop__desc"><?= e($d['kod']) ?></span></a></li>
+              <?php endforeach; ?>
+            </ul>
+          </div>
         </div>
         <?php endif; ?>
-        <a class="btn btn-kirmizi ust-teklif" href="<?= url('iletisim') ?>">Teklif Al<span class="ust-teklif-ok"><?= ikon('sag') ?></span></a>
+        <a class="btn btn--green btn--sm btn--fly header-actions__cta" href="<?= $kok ?>#iletisim">Teklif Al<span class="btn__ico"><?= ico('ok', 16) ?></span></a>
+        <button class="icon-btn menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu" data-menu-toggle><?= ico('menu', 22) ?></button>
       </div>
     </div>
-  </div>
 
-  <?php /* ---------- Ürünler mega menüsü (masaüstü): iki liste + üzerine gelinen ürünün önizlemesi (Efe, 2026-12-14) ---------- */ ?>
-  <div class="mega" id="mega" data-mega>
-    <div class="kap mega-kutu" data-mega-onizle>
-      <?php $n = 0; foreach ([$tesisler, $makineler] as $g): ?>
-        <div class="mega-kolon">
-          <p class="mega-etiket"><?= e($g['ad']) ?></p>
-          <ul>
-            <?php foreach ($g['urunler'] as $u): ?>
-              <li><a href="<?= url($u['yol']) ?>" data-mega-i="<?= $n++ ?>"><span><?= e($u['ad']) ?></span><small><?= e($u['ozellik']) ?></small></a></li>
+    <!-- Mega menü: Ürünler (ızgara kutular + önizleme) -->
+    <div class="mega" id="mega-urunler" hidden data-mega-panel>
+      <div class="mega__inner">
+        <div class="mv1">
+          <div class="mv1__grid">
+            <?php foreach ($megaOgeler as $i => $u): ?>
+              <a class="mv1__tile" href="<?= e($u['hedef']) ?>" data-mm-item data-img="<?= asset($u['gorsel']) ?>" data-name="<?= e($u['ad']) ?>" data-desc="<?= e($u['kisa']) ?>" data-group="<?= e($u['grupAd']) ?>" data-uses=""<?= $i === 0 ? ' aria-current="true"' : '' ?>>
+                <span class="mv1__ico"><?= ico($u['ikon'], 22) ?></span>
+                <span class="mv1__name"><?= e($u['ad']) ?></span>
+                <span class="mv1__group"><?= e($u['ozellik']) ?></span>
+              </a>
             <?php endforeach; ?>
-          </ul>
-        </div>
-      <?php endforeach; ?>
-      <div class="mega-onizleme">
-        <?php $n = 0; foreach ([$tesisler, $makineler] as $g): foreach ($g['urunler'] as $u): ?>
-          <div class="mega-oge"<?= $n++ === 0 ? '' : ' hidden' ?>>
-            <span class="mega-gorsel"><img src="<?= asset($u['gorsel']) ?>" alt="" loading="lazy"></span>
-            <strong><?= e($u['ad']) ?></strong>
-            <p><?= e($u['kisa']) ?></p>
           </div>
-        <?php endforeach; endforeach; ?>
-        <a class="mega-tumu" href="<?= url('urunler') ?>">Tüm ürünler<?= ikon('sag') ?></a>
+          <a class="mmp mmp--side" href="<?= e($megaIlk['hedef']) ?>" data-mm-preview>
+            <span class="mmp__media"><img src="<?= asset($megaIlk['gorsel']) ?>" alt="" loading="lazy" decoding="async" data-mm-img></span>
+            <span class="mmp__body">
+              <span class="mmp__group" data-mm-group><?= e($megaIlk['grupAd']) ?></span>
+              <span class="mmp__name" data-mm-name><?= e($megaIlk['ad']) ?></span>
+              <span class="mmp__desc" data-mm-desc><?= e($megaIlk['kisa']) ?></span>
+              <span class="mmp__go">İncele<?= ico('ok', 16) ?></span>
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </header>
-<div class="mega-perde" data-mega-perde></div>
 
+<!-- Mobil menü -->
+<div class="mobile-menu mm" id="mobil-menu" hidden data-mobile-menu>
+  <div class="mm__panel">
+    <div class="mm__head">
+      <a class="brand" href="<?= $kok ?>" aria-label="Kırmaksan ana sayfa"><img src="<?= asset('assets/logo/kirmaksan.png') ?>" alt="Kırmaksan" width="188" height="91"></a>
+      <button class="icon-btn" type="button" aria-label="Menüyü kapat" data-menu-close><?= ico('kapat', 22) ?></button>
+    </div>
 
-<?php /* ---------- Mobil çekmece ---------- */ ?>
-<div class="cekmece" id="cekmece" data-cekmece aria-label="Site menüsü">
-  <div class="cekmece-ust">
-    <a class="ust-logo" href="<?= url() ?>" aria-label="Kırmaksan ana sayfa">
-      <img src="<?= asset('assets/logo/kirmaksan.png') ?>" alt="Kırmaksan" width="188" height="91">
-    </a>
-    <button class="cekmece-kapat" type="button" data-cekmece-kapat><?= ikon('kapat') ?><span class="gizli">Menüyü kapat</span></button>
-  </div>
-  <nav aria-label="Mobil menü">
-    <?php foreach (MENU as $m): ?>
-      <?php if ($m['tur'] === 'link'): ?>
-        <a class="cek-baslik" href="<?= url($m['yol']) ?>"><?= e($m['ad']) ?></a>
-      <?php else: ?>
-        <div class="cek-oge" data-akordeon>
-          <button class="cek-baslik" type="button" aria-expanded="false"><?= e($m['ad']) ?><?= ikon('asagi', 'ikon cek-ok') ?></button>
-          <div class="cek-liste"><div>
-            <?php if ($m['tur'] === 'mega'): ?>
-              <?php foreach ([$tesisler, $makineler] as $g): ?>
-                <p class="mega-etiket"><?= e($g['ad']) ?></p>
-                <ul>
-                  <?php foreach ($g['urunler'] as $u): ?>
-                    <li><a href="<?= url($u['yol']) ?>"><span><?= e($u['ad']) ?></span><small><?= e($u['ozellik']) ?></small></a></li>
-                  <?php endforeach; ?>
-                </ul>
-              <?php endforeach; ?>
-            <?php else: ?>
-              <ul>
-                <?php foreach ($m['alt'] as $a): ?>
-                  <li><a href="<?= url($a['yol']) ?>"><span><?= e($a['ad']) ?></span></a></li>
-                <?php endforeach; ?>
-              </ul>
-            <?php endif; ?>
-          </div></div>
+    <nav class="mm__body" aria-label="Mobil menü">
+      <details class="mm1__acc">
+        <summary>Ürünler<?= ico('asagi', 16) ?></summary>
+        <div class="mm1__sub">
+          <?php foreach ([$tesisler, $makineler] as $gi => $g): ?>
+            <p class="mm__label"><?= e($g['ad']) ?></p>
+            <?php foreach ($g['urunler'] as $u): ?>
+              <a class="mm1__svc" href="<?= $kok . ($gi === 0 ? '#tesisler' : '#hizmet-' . basename($u['yol'])) ?>" data-menu-close><?= ico($gi === 0 ? 'fabrika' : 'makine', 18) ?><span><?= e($u['ad']) ?></span></a>
+            <?php endforeach; ?>
+          <?php endforeach; ?>
         </div>
+      </details>
+      <?php foreach ($menu as $m): if (!empty($m['mega'])) continue; ?>
+        <a class="mm1__link" href="<?= $kok . $m['capa'] ?>" data-menu-close><?= e($m['ad']) ?><?= ico('ok', 16) ?></a>
+      <?php endforeach; ?>
+    </nav>
+
+    <div class="mm__foot">
+      <?php if (count(DILLER) > 1): ?>
+        <div class="mm__dil"><?php foreach (DILLER as $d): ?><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><?= e($d['kod']) ?></a><?php endforeach; ?></div>
       <?php endif; ?>
-    <?php endforeach; ?>
-  </nav>
-  <div class="cekmece-alt">
-    <?php if (count(DILLER) > 1): ?><div class="cek-dil"><?php foreach (DILLER as $d): ?><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><?= e($d['kod']) ?></a><?php endforeach; ?></div><?php endif; ?>
-    <a class="cek-tel" href="tel:<?= SITE['tel_href'] ?>"><?= ikon('telefon') ?><?= e(SITE['tel']) ?></a>
-    <div class="mega-alt-eylem">
-      <a class="btn btn-cizgili mega-wa" href="https://wa.me/<?= SITE['wa_href'] ?>" target="_blank" rel="noopener"><?= ikon('whatsapp') ?>WhatsApp</a>
-      <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
+      <a class="btn btn--green btn--block" href="<?= $kok ?>#iletisim" data-menu-close>Teklif Al<?= ico('ok', 16) ?></a>
+      <div class="mm__contact">
+        <a href="tel:<?= SITE['tel_href'] ?>"><?= ico('telefon', 16) ?><?= e(SITE['tel']) ?></a>
+        <a href="<?= e(wa_bag('Merhaba, bilgi almak istiyorum.')) ?>" target="_blank" rel="noopener"><?= ico('whatsapp', 16) ?>WhatsApp</a>
+      </div>
     </div>
   </div>
 </div>

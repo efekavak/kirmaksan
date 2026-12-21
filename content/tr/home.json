@@ -20,19 +20,23 @@
     "ozellikler": [
       {
         "ikon": "fabrika",
-        "ad": "Kendi fabrikamızda üretim"
+        "ad": "Kendi fabrikamızda üretim",
+        "metin": "Makineleri Balıkesir 2. OSB'deki 7.000 m² fabrikamızda üretiyoruz."
       },
       {
         "ikon": "katman",
-        "ad": "Projeden ruhsata tek elden"
+        "ad": "Projeden ruhsata tek elden",
+        "metin": "Mimari çizimden ruhsat alımına kadar süreci bünyemizdeki ekiple yürütüyoruz."
       },
       {
         "ikon": "olcek",
-        "ad": "50 kg/saat – 400 ton/gün"
+        "ad": "50 kg/saat – 400 ton/gün",
+        "metin": "Butik tesisten büyük ölçekli fabrikaya her kapasiteye uygun hat."
       },
       {
         "ikon": "anahtar",
-        "ad": "Orijinal yedek parça"
+        "ad": "Orijinal yedek parça",
+        "metin": "Bakım ve onarımda orijinal parça kullanıyoruz."
       }
     ],
     "buton": "Hakkımızda"

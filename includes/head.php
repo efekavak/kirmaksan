@@ -20,10 +20,14 @@ $sayfa_aciklama = ($sayfa_aciklama ?? '') ?: (string) ic('site', 'seo.aciklama')
 <meta property="og:title" content="<?= e($sayfa_baslik) ?>">
 <meta property="og:description" content="<?= e($sayfa_aciklama) ?>">
 <meta name="theme-color" content="#212121">
-<link rel="preload" href="<?= asset('assets/fonts/arimo-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="<?= asset('assets/img/zeytin-hat-poster.jpg') ?>" as="image">
-<link rel="stylesheet" href="<?= asset('assets/css/site.css') ?>">
-<script src="<?= asset('assets/js/site.js') ?>" defer></script>
+<?php /* Yeni kimlik (Arda 2026-12-21): Outfit + ana.css / ana.js. Eski site.css / site.js yalnız kapalı duran alt sayfalar için depoda. */ ?>
+<link rel="preload" href="<?= asset('assets/fonts/Outfit-latin.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="<?= asset('assets/fonts/Outfit-latin-ext.woff2') ?>" as="font" type="font/woff2" crossorigin>
+<?php if (!empty($on_yukle)): ?><link rel="preload" href="<?= asset($on_yukle) ?>" as="image">
+<?php endif; ?>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="<?= asset('assets/css/ana.css') ?>">
+<script src="<?= asset('assets/js/ana.js') ?>" defer></script>
 <?php
 /* Ölçüm (panel › SEO › Ölçüm ve doğrulama): Consent Mode v2 — ziyaretçi bantta "Kabul et" diyene kadar izinsiz.
    noindex sayfalarda (404, önizleme) ölçüm yapılmaz, bant da çıkmaz; footer aynı kararı $GLOBALS['OLCUM']'dan okur. */
@@ -54,5 +58,5 @@ try{if(localStorage.getItem('mk_cerez')==='kabul')mkClarity();}catch(e){}</scrip
 <?php endif; ?>
 <?= (string) ic('site', 'olcum.kod.head') /* panel › SEO › Sayfaya eklenen kod › head (yöneticinin kodu, olduğu gibi) */ ?>
 </head>
-<body>
-<a class="atla" href="#icerik">İçeriğe geç</a>
+<body class="<?= e($govde_sinif ?? '') ?>">
+<a class="skip-link" href="#icerik">İçeriğe geç</a>

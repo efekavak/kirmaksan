@@ -42,6 +42,7 @@ $slug = dil_baslat($ham);
 
 require __DIR__ . '/app/veri.php';
 require __DIR__ . '/app/ikon.php';
+require __DIR__ . '/app/kimlik.php';
 
 $rotalar = [
     ''           => 'anasayfa',
@@ -74,6 +75,13 @@ if ($sayfa === null && preg_match('#^blog/([a-z0-9-]+)$#', $slug, $m)) {
 }
 if ($slug === 'sitemap.xml') {
     require __DIR__ . '/app/site-haritasi.php';
+    return;
+}
+/* GEÇİCİ (Arda 2026-12-21): yeni kimlikte yalnız ana sayfa yayında. Alt sayfa adresleri ana sayfadaki ilgili bölüme
+   geçici olarak (302) döner; sayfa dosyaları (pages/) ve rotalar duruyor — bu blok kalkınca sayfalar geri gelir. */
+if ($sayfa !== null && $sayfa !== 'anasayfa' && empty($GLOBALS['ONIZLEME_YAZI'])) {
+    $capa = ['hakkimizda' => '#hakkimizda', 'urunler' => '#urunler', 'urun' => '#urunler', 'servis' => '#surec', 'referanslar' => '#referanslar', 'iletisim' => '#iletisim'][$sayfa] ?? '';
+    header('Location: ' . url() . $capa, true, 302);
     return;
 }
 if ($sayfa === null) {
