@@ -10,6 +10,17 @@ declare(strict_types=1);
  * denince artar; o hesabın açık oturumları bir sonraki istekte düşer (oturum_acik()).
  */
 
+/**
+ * Yerel geliştirme: istek bu makineden ve localhost adıyla geliyorsa panel şifresiz açılır
+ * (giriş formunda alanlar boş bırakılınca). Canlıda REMOTE_ADDR döngü adresi olmadığı için
+ * her zaman false; orada kurulum anahtarı + şifre akışı aynen geçerli.
+ */
+function panel_yerel(): bool
+{
+    return in_array($_SERVER['SERVER_NAME'] ?? '', ['localhost', '127.0.0.1'], true)
+        && in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true);
+}
+
 function kullanici_dosyasi(): string
 {
     return MK_ROOT . '/storage/panel-kullanicilar.json';
@@ -26,7 +37,7 @@ function kullanicilar(): array
         }
     }
     $hesap = pcfg('giris');
-    if (empty($hesap['hash'])) {
+    if (empty($hesap['hash']) && !panel_yerel()) {
         return [];
     }
     return [[

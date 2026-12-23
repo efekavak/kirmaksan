@@ -140,7 +140,7 @@ $hatirlanan = hatirlanan_kullanici();
           <?php /* Hatırlanan ad doluysa odak şifreye geçiyor: kullanıcı adı
                    zaten yazılı, imleci oraya koymak fazladan bir tuş. */ ?>
           <div class="palan">
-            <input class="palan__girdi" type="text" id="kullanici" name="kullanici" required
+            <input class="palan__girdi" type="text" id="kullanici" name="kullanici"<?= panel_yerel() ? '' : ' required' ?>
                    autocomplete="username" spellcheck="false" autocapitalize="none"
                    value="<?= e($hatirlanan) ?>" placeholder=" "
                    <?= $hatirlanan === '' ? 'autofocus' : '' ?>>
@@ -148,7 +148,7 @@ $hatirlanan = hatirlanan_kullanici();
           </div>
 
           <div class="palan palan--sifre">
-            <input class="palan__girdi" type="password" id="sifre" name="sifre" required
+            <input class="palan__girdi" type="password" id="sifre" name="sifre"<?= panel_yerel() ? '' : ' required' ?>
                    autocomplete="current-password" placeholder=" "
                    <?= $hatirlanan !== '' ? 'autofocus' : '' ?>>
             <label class="palan__etiket" for="sifre">Şifre</label>

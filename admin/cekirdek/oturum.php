@@ -235,14 +235,19 @@ function oturum_giris(string $kullanici, string $sifre, bool $hatirla): ?string
         return 'Çok fazla hatalı deneme yapıldı. ' . ceil($kalan / 60) . ' dakika sonra tekrar deneyin.';
     }
 
-    if ($kullanici === '' || $sifre === '') {
+    if ($kullanici === '' && $sifre === '' && panel_yerel()) {
+        // Yerelde boş giriş: ilk etkin hesapla şifresiz oturum (bkz. panel_yerel()).
+        $hesap      = array_values(array_filter(kullanicilar(), static fn ($k) => !empty($k['aktif'])))[0] ?? null;
+        $sifreDogru = $hesap !== null;
+        $kullanici  = (string) ($hesap['kullanici'] ?? '');
+    } elseif ($kullanici === '' || $sifre === '') {
         return 'Kullanıcı adı ve şifre zorunludur.';
+    } else {
+        $hesap = kullanici_bul($kullanici);
+        // Hesap yoksa da password_verify çalışır (ana hesabın özetiyle): süre "bu kullanıcı var mı"yı ele vermez.
+        $hash       = (string) ($hesap['hash'] ?? (pcfg('giris')['hash'] ?? ''));
+        $sifreDogru = $hash !== '' && password_verify($sifre, $hash);
     }
-
-    $hesap = kullanici_bul($kullanici);
-    // Hesap yoksa da password_verify çalışır (ana hesabın özetiyle): süre "bu kullanıcı var mı"yı ele vermez.
-    $hash       = (string) ($hesap['hash'] ?? (pcfg('giris')['hash'] ?? ''));
-    $sifreDogru = $hash !== '' && password_verify($sifre, $hash);
 
     if ($hesap === null || !$sifreDogru || empty($hesap['aktif'])) {
         panel_kilit_arttir();
