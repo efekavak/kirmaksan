@@ -40,7 +40,7 @@ $ofis = ADRESLER[1] ?? ADRESLER[0] ?? null;
         <?php if ($ofis): ?><address class="kr__adres"><strong><?= e($ofis['ad']) ?></strong><span><?= e($ofis['metin']) ?></span></address><?php endif; ?>
       </div>
       <div class="kapanis__eylem">
-        <a class="btn pbas__ana" href="mailto:<?= e(SITE['eposta']) ?>?subject=<?= rawurlencode((string) ($basvuru['konu'] ?? 'İş Başvurusu')) ?>"><?= e(SITE['eposta']) ?></a>
+        <a class="btn btn--green" href="mailto:<?= e(SITE['eposta']) ?>?subject=<?= rawurlencode((string) ($basvuru['konu'] ?? 'İş Başvurusu')) ?>"><?= e(SITE['eposta']) ?></a>
       </div>
     </div>
   </section>
