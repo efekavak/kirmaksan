@@ -1,5 +1,5 @@
 <?php
-/* Footer (Arda 2026-12-21, Çim Dünyası kimliği): koyu zemin + hafif dekoratif halkalar; marka + iletişim, ürün kolonları, kurumsal.
+/* Footer (Arda 2026-12-21, Çim Dünyası kimliği): düz koyu zemin; marka + iletişim, ürün kolonları, kurumsal.
    Sağ kenarda Instagram + WhatsApp, mobilde alt bar. Şimdilik yalnız ana sayfa yayında: bağlantılar ana sayfa bölümlerine gider. */
 $kok     = url();
 $waLink  = wa_bag('Merhaba, teklif almak istiyorum.');
@@ -7,11 +7,6 @@ $insta   = current(array_filter(SOSYAL, fn($s) => stripos($s['ad'], 'instagram')
 $fabrika = ADRESLER[0] ?? null;
 ?>
 <footer class="site-footer">
-  <div class="footer-deco" aria-hidden="true">
-    <span class="footer-deco__ring footer-deco__ring--1"></span>
-    <span class="footer-deco__ring footer-deco__ring--2"></span>
-  </div>
-
   <div class="footer-main">
     <div class="container footer-main__grid">
       <div class="footer-brand">

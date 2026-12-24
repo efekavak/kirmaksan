@@ -379,21 +379,9 @@ body:not(.has-overlay-header) { padding-top: var(--header-h); }
    FOOTER — koyu zemin + hafif, şeffaf dekoratif öğeler
    ========================================================================== */
 .site-footer { position: relative; overflow: hidden; isolation: isolate; background: #141414; color: rgba(255, 255, 255, .92); }
-.footer-deco { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.footer-deco__leaf { position: absolute; fill: none; stroke: var(--lime); stroke-width: .8; }
-.footer-deco__leaf--1 { width: 360px; height: 360px; right: -70px; top: -50px; opacity: .1; transform: rotate(12deg); }
-.footer-deco__leaf--2 { width: 240px; height: 240px; left: -70px; bottom: 60px; opacity: .07; transform: rotate(-115deg); }
-.footer-deco__ring { position: absolute; border-radius: 50%; border: 1px solid rgba(227, 0, 0, .14); }
-.footer-deco__ring--1 { width: 560px; height: 560px; right: 14%; top: -330px; }
-.footer-deco__ring--2 { width: 300px; height: 300px; left: 34%; bottom: -200px; border-color: rgba(255, 255, 255, .05); }
-.footer-deco__grass {
-  position: absolute; left: 0; right: 0; bottom: 0; height: 110px;
-  background: repeating-linear-gradient(95deg, rgba(227, 0, 0, .06) 0 1px, transparent 1px 9px);
-  mask-image: linear-gradient(0deg, #000, transparent); -webkit-mask-image: linear-gradient(0deg, #000, transparent);
-}
 .footer-main { position: relative; padding-top: 72px; }
 .footer-main__grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 48px; }
-.footer-brand__logo { display: block; width: 140px; }
+.footer-brand__logo { display: block; width: 100px; }
 .footer-brand__logo svg { width: 100%; height: auto; }
 .footer-brand__about { margin-top: 18px; max-width: 340px; font-size: 14px; color: rgba(255, 255, 255, .6); }
 .footer-nap { display: grid; gap: 10px; margin-top: 22px; font-size: 14px; }
