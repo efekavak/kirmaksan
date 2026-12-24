@@ -34,8 +34,8 @@ $kareler = fn(array $liste): string => implode('', array_map(fn(array $k): strin
   <?php require __DIR__ . '/../includes/sayfa-bas.php'; ?>
 
   <section class="ic-sec" aria-labelledby="genel-baslik">
-    <div class="container hk">
-      <figure class="hk__gorsel sv__gorsel"><img src="<?= asset($anaGorsel) ?>" alt="<?= e($urun['ad']) ?>" fetchpriority="high" decoding="async"></figure>
+    <div class="container hk ud__ust<?= $tesisMi ? ' ud__ust--dik' : '' ?>">
+      <figure class="hk__gorsel"><img src="<?= asset($anaGorsel) ?>" alt="<?= e($urun['ad']) ?>" fetchpriority="high" decoding="async"></figure>
       <div class="ud__metin">
         <h2 class="ic-h2" id="genel-baslik"><?= e($urunIc['hakkinda']) ?></h2>
         <?php foreach ($urunIc['giris'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
@@ -50,10 +50,10 @@ $kareler = fn(array $liste): string => implode('', array_map(fn(array $k): strin
   </section>
 
   <?php if (!empty($urunIc['modeller'])): ?>
-    <section class="ic-sec" id="modeller" aria-labelledby="modeller-baslik">
+    <section class="mdl__sec sec--grey" id="modeller" aria-labelledby="modeller-baslik">
       <div class="container">
         <h2 class="ic-h2" id="modeller-baslik">Modeller</h2>
-        <div class="mdl" data-modeller>
+        <div class="mdl<?= $tesisMi ? ' mdl--hat' : '' ?>" data-modeller>
           <div class="mdl__liste" role="tablist" aria-label="Modeller" aria-orientation="vertical">
             <?php foreach ($urunIc['modeller'] as $i => $m): ?>
               <button type="button" role="tab" id="mdl-<?= $i ?>" aria-controls="mdl-p-<?= $i ?>" aria-selected="<?= $i ? 'false' : 'true' ?>"<?= $i ? ' tabindex="-1"' : '' ?>><strong><?= e($m['ad']) ?></strong><small><?= e($m['ozellik']) ?></small></button>
@@ -62,9 +62,11 @@ $kareler = fn(array $liste): string => implode('', array_map(fn(array $k): strin
           <?php foreach ($urunIc['modeller'] as $i => $m): ?>
             <article class="mdl__panel<?= $i ? '' : ' is-on' ?>" id="mdl-p-<?= $i ?>" aria-labelledby="mdl-<?= $i ?>">
               <figure class="mdl__sahne"><img src="<?= asset($kesik($m['gorsel'] ?: $urunIc['gorsel'])) ?>" alt="<?= $m['gorsel'] ? e($m['ad']) : '' ?>" loading="lazy" decoding="async"><?php if (!$m['gorsel']): ?><figcaption>Temsili görsel</figcaption><?php endif; ?></figure>
-              <h3><?= e($m['ad']) ?></h3>
-              <small><?= e($m['ozellik']) ?></small>
-              <p><?= e($m['metin']) ?></p>
+              <div>
+                <h3><?= e($m['ad']) ?></h3>
+                <small><?= e($m['ozellik']) ?></small>
+                <p><?= e($m['metin']) ?></p>
+              </div>
             </article>
           <?php endforeach; ?>
         </div>
@@ -74,12 +76,15 @@ $kareler = fn(array $liste): string => implode('', array_map(fn(array $k): strin
 
   <?php if (!empty($urunIc['detay'])): ?>
     <section class="ic-sec" aria-label="Ayrıntılar">
-      <?php foreach ($urunIc['detay'] as $baslik => $paragraflar): ?>
-        <div class="container ud__iki">
-          <h2 class="ic-h2"><?= e($baslik) ?></h2>
-          <div class="ud__metin"><?php foreach ($paragraflar as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></div>
-        </div>
-      <?php endforeach; ?>
+      <?php $yanyana = count($urunIc['detay']) === 2; /* iki başlık yan yana (Hakkımızda › misyon/vizyon düzeni), tek başlık solda başlık sağda metin */ ?>
+      <div class="container <?= $yanyana ? 'ilke' : 'ud__detay' ?>">
+        <?php foreach ($urunIc['detay'] as $baslik => $paragraflar): ?>
+          <div class="<?= $yanyana ? 'ilke__kutu' : 'ud__iki' ?>">
+            <h2 class="<?= $yanyana ? 'ilke__baslik' : 'ic-h2' ?>"><?= e($baslik) ?></h2>
+            <div class="ud__metin"><?php foreach ($paragraflar as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></div>
+          </div>
+        <?php endforeach; ?>
+      </div>
     </section>
   <?php endif; ?>
 

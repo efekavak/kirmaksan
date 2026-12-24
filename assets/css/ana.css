@@ -1605,3 +1605,33 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
   .kr__nitelik { grid-template-columns: 1fr; gap: 20px; }
   .kr__nitelik ul { grid-template-columns: 1fr; gap: 14px; }
 }
+
+/* ---------- Ürün sayfası (Efe 2026-12-24) ---------- */
+/* Makine fotoğrafları 16:9: kırpılmadan, geniş; tesis kapakları dik */
+.ud__ust { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.ud__ust .hk__gorsel { min-height: 0; aspect-ratio: 16 / 9; }
+.ud__ust--dik { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.ud__ust--dik .hk__gorsel { aspect-ratio: 1; }
+.ilke .ud__metin { margin-top: 12px; }
+.ilke .ud__metin p:last-child, .ud__ust .ud__metin p:last-child { margin-bottom: 0; }
+
+/* Modeller: gri şerit; solda liste, ortada makine, sağda bilgisi */
+.mdl__sec { padding-block: 64px; }
+.mdl { grid-template-columns: 320px minmax(0, 1fr); gap: 24px 56px; }
+.mdl__liste button:hover { background: rgba(255, 255, 255, .6); }
+.mdl__liste [aria-selected="true"], .mdl__liste [aria-selected="true"]:hover { background: var(--white); }
+.mdl__panel { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: 48px; align-items: center; }
+.mdl__sahne { aspect-ratio: 3 / 2; margin: 0; padding: 0; }
+.mdl__sahne figcaption { left: 0; bottom: 0; }
+.mdl__panel h3 { font-size: 22px; }
+/* Tesis hatları çok geniş: görsel tam genişlikte, bilgi altında */
+.mdl--hat .mdl__panel { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.mdl--hat .mdl__sahne { aspect-ratio: 5 / 2; }
+
+@media (max-width: 1100px) {
+  .mdl__panel { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+@media (max-width: 960px) {
+  .ud__ust, .ud__ust--dik, .mdl { grid-template-columns: minmax(0, 1fr); }
+  .mdl__sec { padding-block: 44px; }
+}
