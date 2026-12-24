@@ -84,5 +84,11 @@ if ($sayfa === null) {
     $noindex = true;
 }
 
+/* İç sayfalarda header koyu başlık alanının üstünde yüzer (404 hariç; ana sayfa kendi değerini yazar) */
+if ($sayfa !== '404') {
+    $ust_bindir  = true;
+    $govde_sinif = 'has-overlay-header';
+}
+
 ob_start('dil_cevir');
 require __DIR__ . '/pages/' . $sayfa . '.php';

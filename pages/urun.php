@@ -16,14 +16,14 @@ require __DIR__ . '/../includes/header.php';
 
 $tesisMi = $urunGk === 'tesisler';
 $sb = ['ad' => $urun['ad'], 'baslik' => $urun['ad'], 'metin' => $urunIc['ozet'], 'ust' => ['Ürünler', 'urunler'],
-       'gorsel' => urun_gorsel($urun['yol'], $urunIc['gorsel'], $tesisMi ? 'kapak' : 'makine')];
+       'teklif' => 'Merhaba, ' . $urun['ad'] . ' için teklif almak istiyorum.'];
+$anaGorsel = urun_gorsel($urun['yol'], $urunIc['gorsel'], $tesisMi ? 'kapak' : 'makine');
 
 /* Zeminsiz görsel: assets/img/kesik/<ad>.webp varsa onu, yoksa asıl görseli döndürür */
 $kesik = function (string $yol): string {
     $k = 'assets/img/kesik/' . pathinfo($yol, PATHINFO_FILENAME) . '.webp';
     return is_file(MK_ROOT . '/' . $k) ? $k : $yol;
 };
-$teklif = wa_bag('Merhaba, ' . $urun['ad'] . ' için teklif almak istiyorum.');
 /* Büyütülebilen kareler (ana.js › data-gallery; sayfada tek galeri kökü olur) */
 $kareler = fn(array $liste): string => implode('', array_map(fn(array $k): string =>
     '<li><button class="ud__kare" type="button" data-full="' . asset($kesik($k['gorsel'])) . '" data-cap="' . e($k['ad']) . '" aria-label="' . e($k['ad']) . '"><img src="' . asset($kesik($k['gorsel'])) . '" alt="" loading="lazy" decoding="async"></button>'
@@ -34,14 +34,11 @@ $kareler = fn(array $liste): string => implode('', array_map(fn(array $k): strin
   <?php require __DIR__ . '/../includes/sayfa-bas.php'; ?>
 
   <section class="ic-sec" aria-labelledby="genel-baslik">
-    <div class="container ud__iki">
-      <h2 class="ic-h2" id="genel-baslik"><?= e($urunIc['hakkinda']) ?></h2>
+    <div class="container hk">
+      <figure class="hk__gorsel sv__gorsel"><img src="<?= asset($anaGorsel) ?>" alt="<?= e($urun['ad']) ?>" fetchpriority="high" decoding="async"></figure>
       <div class="ud__metin">
+        <h2 class="ic-h2" id="genel-baslik"><?= e($urunIc['hakkinda']) ?></h2>
         <?php foreach ($urunIc['giris'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
-        <div class="ud__eylem">
-          <a class="btn btn--green" href="<?= e($teklif) ?>" target="_blank" rel="noopener">Teklif Al</a>
-          <a class="btn btn--line" href="tel:<?= SITE['tel_href'] ?>"><?= e(SITE['tel']) ?></a>
-        </div>
       </div>
     </div>
     <?php foreach (array_filter([[$urunIc['secenek']['baslik'] ?? '', $urunIc['secenek']['liste'] ?? []], ['Öne Çıkan Özellikler', $urunIc['ozellikler'] ?? []]], fn($l) => $l[1]) as [$lb, $liste]): ?>

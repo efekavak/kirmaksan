@@ -5,7 +5,8 @@ $sayfa_baslik   = seo_baslik(ic('urunler', 'seo.baslik'));
 $sayfa_aciklama = ic('urunler', 'seo.aciklama');
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
-$sb = ['ad' => 'Ürünler', 'baslik' => ic('urunler', 'sayfa.baslik'), 'metin' => ic('urunler', 'sayfa.metin')];
+$sb = ['ad' => 'Ürünler', 'baslik' => ic('urunler', 'sayfa.baslik'), 'metin' => ic('urunler', 'sayfa.metin'),
+       'teklif' => 'Merhaba, ürünleriniz için teklif almak istiyorum.'];
 ?>
 
 <main id="icerik">
