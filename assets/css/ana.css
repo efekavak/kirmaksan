@@ -393,7 +393,7 @@ body:not(.has-overlay-header) { padding-top: var(--header-h); }
 }
 .footer-main { position: relative; padding-top: 72px; }
 .footer-main__grid { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 48px; }
-.footer-brand__logo { display: block; width: 180px; }
+.footer-brand__logo { display: block; width: 140px; }
 .footer-brand__logo svg { width: 100%; height: auto; }
 .footer-brand__about { margin-top: 18px; max-width: 340px; font-size: 14px; color: rgba(255, 255, 255, .6); }
 .footer-nap { display: grid; gap: 10px; margin-top: 22px; font-size: 14px; }
@@ -1340,7 +1340,13 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 .feats__item, .feats--izgara .feats__item { min-height: 0; padding: 0; border-radius: 0; background: none; }
 .feats__item:hover { background: none; }
 .feats--izgara { gap: 32px; }
-@media (max-width: 960px) { .feats--izgara { gap: 22px 20px; } .feats--izgara .feats__item { padding: 0; } }
+/* Özellik ikonları (Efe 2026-12-24): açık gri karede kırmızı çizgi ikon; mobilde yazının solunda. İkon panelden seçilir */
+.feats--izgara .feats__item { gap: 18px; }
+.feats__ikon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: var(--radius); background: var(--grey); color: var(--lime); }
+.feats__ikon svg { width: 26px; height: 26px; }
+.feats__text { margin-top: 6px; }
+@media (max-width: 960px) { .feats--izgara { gap: 28px 20px; } .feats--izgara .feats__item { padding: 0; } }
+@media (max-width: 560px) { .feats--izgara .feats__item { grid-template-columns: 56px minmax(0, 1fr); gap: 16px; } }
 
 /* SSS: kutu yok; açık soru hafif gri zemin */
 .qa { background: none; }

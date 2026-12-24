@@ -68,8 +68,11 @@ foreach ($makineler['urunler'] as $u) {
       <ul class="feats feats--izgara" aria-label="Öne çıkan özellikler">
         <?php foreach (HK_OZELLIK as $i => $o): ?>
           <li class="feats__item" data-reveal style="--d: <?= min($i, 4) * 80 ?>ms">
-            <strong class="feats__title"><?= e($o['ad']) ?></strong>
-            <span class="feats__text"><?= e($o['metin'] ?? '') ?></span>
+            <span class="feats__ikon"><?= ikon($o['ikon'] ?? 'tik') ?></span>
+            <div>
+              <strong class="feats__title"><?= e($o['ad']) ?></strong>
+              <span class="feats__text"><?= e($o['metin'] ?? '') ?></span>
+            </div>
           </li>
         <?php endforeach; ?>
       </ul>
