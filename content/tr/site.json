@@ -59,5 +59,61 @@
       "head": "",
       "body": ""
     }
+  },
+  "menu": {
+    "anasayfa": "Ana Sayfa",
+    "kurumsal_ad": "Kurumsal",
+    "urunler": "Ürünler",
+    "iletisim": "İletişim",
+    "dugme": "Teklif Al",
+    "kurumsal": [
+      {
+        "ad": "Hakkımızda",
+        "href": "/hakkimizda"
+      },
+      {
+        "ad": "Referanslar",
+        "href": "/referanslar"
+      },
+      {
+        "ad": "Kariyer",
+        "href": "/kariyer"
+      },
+      {
+        "ad": "Blog",
+        "href": "/blog"
+      }
+    ],
+    "footer_ad": "Kurumsal",
+    "footer": [
+      {
+        "ad": "Hakkımızda",
+        "href": "/hakkimizda"
+      },
+      {
+        "ad": "Referanslar",
+        "href": "/referanslar"
+      },
+      {
+        "ad": "Kariyer",
+        "href": "/kariyer"
+      },
+      {
+        "ad": "Blog",
+        "href": "/blog"
+      },
+      {
+        "ad": "Sıkça Sorulan Sorular",
+        "href": "/#sss"
+      },
+      {
+        "ad": "Servis",
+        "href": "/servis"
+      },
+      {
+        "ad": "İletişim",
+        "href": "/iletisim"
+      }
+    ]
   }
 }

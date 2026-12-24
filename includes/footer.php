@@ -33,16 +33,11 @@ $fabrika = ADRESLER[0] ?? null;
         </ul>
       </nav>
 
-      <nav class="footer-col" aria-label="Kurumsal">
-        <p class="footer-col__title">Kurumsal</p>
+      <nav class="footer-col" aria-label="<?= e(ic('site', 'menu.footer_ad')) ?>">
+        <p class="footer-col__title"><?= e(ic('site', 'menu.footer_ad')) ?></p>
         <ul>
-          <li><a href="<?= url('hakkimizda') ?>">Hakkımızda</a></li>
-          <li><a href="<?= url('referanslar') ?>">Referanslar</a></li>
-          <li><a href="<?= url('kariyer') ?>">Kariyer</a></li>
-          <li><a href="<?= url('blog') ?>">Blog</a></li>
-          <li><a href="<?= $kok ?>#sss">Sıkça Sorulan Sorular</a></li>
-          <li><a href="<?= url('servis') ?>">Servis</a></li>
-          <li><a href="<?= url('iletisim') ?>">İletişim</a></li>
+          <?php foreach (menu_baglantilari('footer') as $b): ?><li><a href="<?= url($b['yol']) ?>"><?= e($b['ad']) ?></a></li>
+          <?php endforeach; ?>
           <?php foreach (SOSYAL as $s): ?><li><a href="<?= e($s['href']) ?>" target="_blank" rel="noopener"><?= e($s['ad']) ?></a></li><?php endforeach; ?>
         </ul>
       </nav>

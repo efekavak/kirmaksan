@@ -9,7 +9,7 @@ declare(strict_types=1);
 $gruplar = pcfg('gruplar');
 $bolumler = array_fill_keys(array_merge(array_values($gruplar), ['Ayarlar']), []);   // sol menüdeki sırayla
 foreach (panel_moduller() as $kod => $m) {
-    if (($m['menude'] ?? true) === false) {
+    if (($m['menude'] ?? true) === false || $kod === 'help') {
         continue;
     }
     $grup = !empty($m['altta']) ? 'Ayarlar' : ($gruplar[$m['grup']] ?? $m['grup']);
@@ -37,6 +37,7 @@ $sorular = [
     ['Sitedeki formdan gelen mesajlar nerede?', 'Gelen Kutusu’nda. Yeni mesaj gelince menüde okunmamış sayısı görünür ve Site Ayarları › E-posta’daki adreslere bildirim gider. E-posta gitmese de mesaj Gelen Kutusu’nda kayıtlıdır.'],
     ['Telefon numarası ya da adres değişti.', 'Site Ayarları › İşletme Bilgileri’nden değiştirin; header, footer ve İletişim sayfası birlikte güncellenir.'],
     ['Eski bir adrese gelenler hata sayfası görüyor.', 'SEO › Bulunamayan adresler, açılmayan adresleri sayar. “Yönlendir” ile doğru sayfaya bağlayın.'],
+    ['Menüdeki bir yazıyı ya da bağlantıyı değiştirmek istiyorum.', 'Menü ekranında Üst Menü ya da Footer Bağlantıları’nı açın. Bağlantıyı göz simgesiyle gizleyebilir, tutamaçtan sürükleyip sırasını değiştirebilirsiniz. Ürünler menüsü Ürünler ekranındaki sırayı izler.'],
     ['Yeni bir kullanıcı açmak istiyorum.', 'Site Ayarları › Kullanıcılar’dan kullanıcı ekleyin. Her hesap panelin tamamını kullanır; şifre paylaşmak yerine herkese ayrı hesap açın.'],
     ['Kimin neyi değiştirdiğini görmek istiyorum.', 'Site Ayarları › İşlem Kaydı her kaydı kişisi, ekranı ve değişen alanlarıyla listeler.'],
 ];

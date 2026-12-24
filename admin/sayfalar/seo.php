@@ -10,13 +10,14 @@ declare(strict_types=1);
 $bulunamayan = bulunamadilar();
 /* Giriş ekranı Sayfa İçerikleri gibi kutu ızgarası; her kutu kendi ekranında açılır (sekme şeridi yok). */
 $sekmeler = [
-    'pages'     => ['ad' => 'Sayfalar', 'ikon' => 'fi-browser', 'alt' => 'Her sayfanın Google görünümü ve SEO puanı.'],
+    'pages'     => ['ad' => 'Sayfalar', 'ikon' => 'fi-browser', 'alt' => 'Her sayfanın Google görünümü, SEO puanı ve yapılacaklar.'],
+    'general'   => ['ad' => 'Genel Ayarlar', 'ikon' => 'fi-settings', 'alt' => 'Google başlığı, varsayılan açıklama, başlık şablonu.'],
     'redirects' => ['ad' => 'Yönlendirmeler', 'ikon' => 'fi-arrow-small-right', 'alt' => 'Eski adresleri yenisine taşıyan 301 yönlendirmeleri.'],
     'not-found' => ['ad' => 'Bulunamayan Adresler', 'ikon' => 'fi-triangle-warning',
                     'alt' => ($bulunamayan !== [] ? count($bulunamayan) . ' adres kayıtlı' : 'Kayıt yok') . ' · Ziyaretçinin açamadığı adresler.'],
     'tracking'  => ['ad' => 'Ölçüm ve Doğrulama', 'ikon' => 'fi-chart-line-up', 'alt' => 'Search Console, Analytics, Tag Manager, Pixel, Clarity, çerez bandı.'],
 ];
-$sekme    = isset($sekmeler[$_GET['section'] ?? '']) ? (string) $_GET['section'] : (isset($_GET['status']) ? 'pages' : '');
+$sekme    = isset($sekmeler[$_GET['section'] ?? '']) ? (string) $_GET['section'] : (isset($_GET['status']) || isset($_GET['view']) ? 'pages' : '');
 $durumAd  = ['iyi' => 'İyi', 'orta' => 'Geliştirilebilir', 'kotu' => 'Zayıf'];
 $durumUrl = ['iyi' => 'good', 'orta' => 'fair', 'kotu' => 'poor'];   // ?status= değeri İngilizce (URL sınırı)
 
@@ -30,7 +31,7 @@ if (isset($_GET['edit'])) {
     }
     if ($kayit === null) {
         bildirim('olumsuz', 'Sayfa bulunamadı; adresi değişmiş ya da kaldırılmış olabilir.');
-        panel_yonlendir(panel_url('seo'));
+        panel_yonlendir(panel_url('seo') . '?section=pages');
     }
     if ($kayit['sema'] === null) {           // blog yazısı: SEO kutusu yazının kendi ekranında
         header('Location: ' . $kayit['url'], true, 302);
@@ -55,7 +56,7 @@ if (isset($_GET['edit'])) {
     $sonuc   = duzenleyici_isle($sema);
     $pBaslik = $kayit['ad'] . ' — SEO';
     $pAlt    = 'Bu sayfanın Google’da görünen başlığı, açıklaması ve odak kelimesi.';
-    $pGeri   = ['ad' => 'SEO', 'url' => panel_url('seo')];
+    $pGeri   = ['ad' => 'Sayfalar', 'url' => panel_url('seo') . '?section=pages'];
     duzenleyici_ciz($sema, $sonuc);
     return;
 }
@@ -116,6 +117,15 @@ if ($sekme === 'tracking') {
     $pGeri   = ['ad' => 'Ölçüm ve Doğrulama', 'url' => panel_url('seo') . '?section=tracking'];
     $sonuc   = duzenleyici_isle($sema);
     $pAlt    = isset($sv['yol']) ? explode(' · ', $sv['alt'], 2)[1] : (string) ($b['nerede'] ?? '');
+    duzenleyici_ciz($sema, $sonuc);
+    return;
+}
+
+/* ── Genel ayarlar: sitenin varsayılan arama metinleri (admin/semalar/ayarlar.php › arama) ── */
+if ($sekme === 'general') {
+    $sema  = sema_yukle('ayarlar', ['bolum' => 'arama']);
+    $sonuc = duzenleyici_isle($sema);
+    $pAlt  = (string) ($sema['aciklama'] ?? $pAlt);
     duzenleyici_ciz($sema, $sonuc);
     return;
 }
@@ -181,48 +191,8 @@ if ($sekme === 'pages'):
     $ort    = $liste ? (int) round(array_sum(array_map(static fn(array $o): int => $o['sonuc']['puan'], $liste)) / count($liste)) : 0;
     $filtre = (string) (array_search((string) ($_GET['status'] ?? ''), $durumUrl, true) ?: 'tumu');
     $gorunen = $filtre === 'tumu' ? $liste : array_values(array_filter($liste, static fn(array $o): bool => $o['sonuc']['durum'] === $filtre));
-    $filtreUrl = static fn(string $d): string => panel_url('seo') . '?section=pages' . ($d === 'tumu' ? '' : '&status=' . $durumUrl[$d]);
-    ?>
-    <div class="parac">
-      <nav class="pcipler" aria-label="Puana göre süz">
-        <a class="pcip<?= $filtre === 'tumu' ? ' pcip--aktif' : '' ?>" href="<?= e($filtreUrl('tumu')) ?>">Tümü <span class="pcip__sayi"><?= count($liste) ?></span></a>
-        <?php foreach (['kotu', 'orta', 'iyi'] as $d): ?>
-          <a class="pcip<?= $filtre === $d ? ' pcip--aktif' : '' ?>" href="<?= e($filtreUrl($d)) ?>"><?= e($durumAd[$d]) ?> <span class="pcip__sayi"><?= $sayi[$d] ?></span></a>
-        <?php endforeach; ?>
-      </nav>
-      <p class="pseo-ort">Ortalama puan <span class="pseo__puan pseo__puan--kucuk pseo__puan--<?= $ort >= 80 ? 'iyi' : ($ort >= 50 ? 'orta' : 'kotu') ?>"><?= $ort ?></span></p>
-    </div>
+    require __DIR__ . '/seo-sayfalar.php';
 
-    <?php if ($gorunen === []): ?>
-      <div class="pbos">
-        <span class="pbos__ikon" aria-hidden="true"><?= ikon_html('fi-check') ?></span>
-        <p class="pbos__baslik">Bu grupta sayfa yok</p>
-        <p style="margin-top: var(--p-sp-4)"><a class="pbtn pbtn--ikincil pbtn--kucuk" href="<?= e($filtreUrl('tumu')) ?>">Tüm sayfaları göster</a></p>
-      </div>
-    <?php else: ?>
-      <div class="psatirlar">
-        <?php foreach ($gorunen as $o):
-            $duzenle = $o['sema'] === null ? $o['url'] : panel_url('seo') . '?edit=' . rawurlencode($o['id']);
-            $odak    = trim((string) $o['girdi']['odak']);
-            ?>
-          <div class="psatir">
-            <span class="pseo__puan pseo__puan--kucuk pseo__puan--<?= e($o['sonuc']['durum']) ?>" title="<?= e($durumAd[$o['sonuc']['durum']]) ?>"><?= $o['sonuc']['puan'] ?></span>
-            <span class="psatir__govde">
-              <a class="psatir__baslik" href="<?= e($duzenle) ?>"><?= e(duz($o['ad'])) ?></a>
-              <span class="psatir__alt"><?= e($o['tur']) ?> · <?= e($o['girdi']['adres']) ?> · <?= $odak !== '' ? 'Odak: ' . e($odak) : 'Odak kelime yok' ?></span>
-            </span>
-            <span class="psatir__aksiyon">
-              <a class="pbtn pbtn--ikincil pbtn--kucuk" href="<?= e($duzenle) ?>"><?= ikon_html('fi-edit') ?><span>SEO’yu düzenle</span></a>
-              <?php if (!str_contains($o['tur'], 'taslak')): ?>
-                <a class="pbtn pbtn--metin pbtn--kucuk" href="<?= e(url($o['girdi']['adres'], 'tr')) ?>" target="_blank" rel="noopener" aria-label="Sitede görüntüle"><?= ikon_html('fi-eye') ?></a>
-              <?php endif; ?>
-            </span>
-          </div>
-        <?php endforeach; ?>
-      </div>
-    <?php endif; ?>
-
-<?php
 /* ── Bulunamayan adresler ──────────────────────────────────────────────── */
 elseif ($sekme === 'not-found'): ?>
     <p class="pf__ipucu pgecmis__not">Sitede açılmayan (404) adreslere gelen ziyaretler burada sayılır: eski bir bağlantı, yanlış yazılmış adres ya da kaldırılmış bir sayfa.

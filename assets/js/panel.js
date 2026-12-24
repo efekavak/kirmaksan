@@ -193,4 +193,16 @@
       if (e.key === 'Escape' && !zilKutu.hidden) { zilAc(false); zilDugme.focus(); }
     });
   }
+
+  // Sağ sütun yapışkan (panel.css › .pduzen__yan): ekrandan uzunsa üst değeri eksiye iner, alt ucu ekranda durur
+  var yan = document.querySelector('.pduzen__yan');
+  if (yan && window.ResizeObserver) {
+    var yanUst = function () {
+      var tepe = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--p-tepe-h')) || 64;
+      yan.style.setProperty('--yan-ust', Math.min(tepe + 16, window.innerHeight - yan.offsetHeight - 88) + 'px');   // 88: alttaki "Kaydedilmemiş değişiklikler" çubuğu
+    };
+    yanUst();
+    new ResizeObserver(yanUst).observe(yan);   // bölüm açılıp kapanınca yükseklik değişir
+    window.addEventListener('resize', yanUst);
+  }
 })();

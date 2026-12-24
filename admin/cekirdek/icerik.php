@@ -619,7 +619,7 @@ function sema_birlestir(array $alanlar, array $tr, array $dv, array $post, array
                     }
                     break;
                 }
-                if (!array_key_exists($deger, sayfa_secenekleri()) && $deger !== (string) ($eskiTr ?? '')) {
+                if (!array_key_exists($deger, sayfa_secenekleri() + ($a['ek'] ?? [])) && $deger !== (string) ($eskiTr ?? '')) {
                     $hatalar[] = "$etiket için listeden bir sayfa seçilmeli.";
                     break;
                 }

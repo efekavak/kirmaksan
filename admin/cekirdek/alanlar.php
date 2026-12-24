@@ -222,7 +222,7 @@ function alan_ciz(array $a, array $veri, string $onek, array $bag): void
             break;
 
         case 'baglanti':
-            $secenekler = sayfa_secenekleri();
+            $secenekler = sayfa_secenekleri() + ($a['ek'] ?? []);   // 'ek': sayfa içi bağlantı gibi ek seçenekler
             $mevcut     = is_scalar($deger) ? (string) $deger : '';
             echo alan_etiketi($a, $id);
             echo '<select class="pf__girdi" id="' . e($id) . '" name="' . e($ad) . '">';
@@ -350,7 +350,7 @@ function liste_ciz(array $a, array $satirlar, string $ad, string $id, array $bag
     $sabit    = !empty($a['sabit']);
     $oge      = $a['oge'] ?? 'Öğe';
 
-    echo '<div class="pliste' . (!empty($a['izgara']) ? ' pliste--izgara' : '') . '" data-liste data-oge="' . e($oge) . '"'
+    echo '<div class="pliste' . (!empty($a['izgara']) ? ' pliste--izgara' : '') . (!empty($a['satir_ici']) ? ' pliste--satir-ici' : '') . '" data-liste data-oge="' . e($oge) . '"'
         . (!empty($a['kimlik']) ? ' data-liste-kimlik="' . e($a['kimlik']) . '"' : '')
         . ' data-min="' . (int) ($a['min'] ?? ($sabit ? count($satirlar) : 0)) . '"'
         . ' data-max="' . (int) ($a['max_oge'] ?? ($sabit ? count($satirlar) : 99)) . '">';

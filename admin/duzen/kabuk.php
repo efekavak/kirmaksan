@@ -58,7 +58,7 @@ if ($rota === panel_kok_kodu()) {   // Özet: yol yalnız "Panel"
 <title><?= e($pBaslik) ?> — <?= e(pcfg('baslik')) ?></title>
 <link rel="icon" href="<?= e(asset('favicon.ico')) ?>" sizes="any">
 <link rel="apple-touch-icon" href="<?= e(asset('assets/img/brand/apple-touch-icon.png')) ?>">
-<link rel="preload" as="font" type="font/woff2" href="<?= e(asset('assets/fonts/arimo-latin.woff2')) ?>" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="<?= e(asset('assets/fonts/manrope-latin.woff2')) ?>" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('assets/css/panel.css')) ?>">
 </head>
 <body class="ppanel" data-panel>

@@ -15,7 +15,7 @@ return [
                 ['yol' => 'hero.metin', 'tip' => 'uzun', 'etiket' => 'Başlığın altındaki metin', 'seo_rol' => 'aciklama_yedek', 'satir' => 2, 'max' => 240],
                 ['yol' => 'hero.ikinci.ad', 'tip' => 'metin', 'etiket' => 'İkinci düğmenin yazısı', 'yarim' => true, 'zorunlu' => true, 'max' => 40,
                  'ipucu' => '“Teklif Al” düğmesinin yanındaki bağlantı.'],
-                ['yol' => 'hero.ikinci.yol', 'tip' => 'baglanti', 'etiket' => 'İkinci düğmenin gideceği sayfa', 'yarim' => true],
+                ['yol' => 'hero.ikinci.yol', 'tip' => 'baglanti', 'etiket' => 'İkinci düğmenin gideceği sayfa', 'yarim' => true, 'ek' => ['/#tesisler' => 'Ana Sayfa › Tesisler']],
             ],
         ],
         'hero-gorsel' => [
@@ -32,49 +32,26 @@ return [
             'alanlar' => [
                 ['yol' => 'hakkimizda.baslik', 'tip' => 'metin', 'etiket' => 'Başlık', 'zorunlu' => true, 'max' => 80],
                 ['yol' => 'hakkimizda.metin', 'tip' => 'uzun', 'etiket' => 'Metin', 'satir' => 5, 'max' => 900],
-                ['yol' => 'hakkimizda.ozellikler', 'tip' => 'liste', 'etiket' => 'Özellikler', 'oge' => 'Özellik', 'max_oge' => 6, 'yeni' => ['ikon' => 'tik', 'ad' => ''],
+                ['yol' => 'hakkimizda.ozellikler', 'tip' => 'liste', 'etiket' => 'Özellikler', 'oge' => 'Özellik', 'max_oge' => 6, 'yeni' => ['ikon' => 'tik', 'ad' => '', 'metin' => ''],
                  'alanlar' => [
                     ['yol' => 'ad', 'tip' => 'metin', 'etiket' => 'Yazı', 'zorunlu' => true, 'max' => 60],
+                    ['yol' => 'metin', 'tip' => 'uzun', 'etiket' => 'Açıklama', 'satir' => 2, 'max' => 200, 'ipucu' => 'Yazının altında görünür.'],
                     ['yol' => 'ikon', 'tip' => 'ikon', 'etiket' => 'İkon'],
                  ]],
-                ['yol' => 'hakkimizda.buton', 'tip' => 'metin', 'etiket' => 'Düğme yazısı', 'zorunlu' => true, 'max' => 30, 'ipucu' => 'Düğme Hakkımızda sayfasına gider.'],
                 ['yol' => 'hakkimizda.gorsel', 'tip' => 'gorsel', 'etiket' => 'Büyük fotoğraf', 'zorunlu' => true, 'alt' => 'hakkimizda.gorsel_alt', 'oran' => 'dikey, 4:5'],
                 ['yol' => 'hakkimizda.gorsel2', 'tip' => 'gorsel', 'etiket' => 'Küçük fotoğraf', 'zorunlu' => true, 'alt' => 'hakkimizda.gorsel2_alt', 'oran' => 'kare'],
             ],
         ],
-        'hizmetler' => [
-            'baslik'  => 'Hizmetler',
-            'nerede'  => 'Üç görselli kart: projelendirme, kurulum, servis.',
-            'alanlar' => [
-                ['yol' => 'hizmetler.baslik', 'tip' => 'metin', 'etiket' => 'Başlık', 'zorunlu' => true, 'max' => 80],
-                ['yol' => 'hizmetler.liste', 'tip' => 'liste', 'etiket' => 'Kartlar', 'oge' => 'Kart', 'sabit' => true, 'alanlar' => [
-                    ['yol' => 'ad', 'tip' => 'metin', 'etiket' => 'Başlık', 'zorunlu' => true, 'max' => 50],
-                    ['yol' => 'metin', 'tip' => 'uzun', 'etiket' => 'Metin', 'satir' => 3, 'max' => 300],
-                    ['yol' => 'yol', 'tip' => 'baglanti', 'etiket' => 'Kartın gideceği sayfa'],
-                    ['yol' => 'gorsel', 'tip' => 'gorsel', 'etiket' => 'Görsel', 'zorunlu' => true, 'oran' => 'dikey, 3:4'],
-                ]],
-            ],
-        ],
         'rakamlar' => [
             'baslik'  => 'Rakamlar',
-            'nerede'  => 'Sayarak artan dört rakam.',
+            'nerede'  => 'İlk üçü sitede görünür: ana sayfadaki rozet, Tesisler başlığının yanı ve Hakkımızda.',
             'alanlar' => [
-                ...km_baslik('rakamlar'),
                 ['yol' => 'rakamlar.liste', 'tip' => 'liste', 'etiket' => 'Rakamlar', 'oge' => 'Rakam', 'sabit' => true, 'alanlar' => [
                     ['yol' => 'sayi', 'tip' => 'sayi', 'etiket' => 'Sayı', 'yarim' => true, 'zorunlu' => true,
                      'ipucu' => 'Yalnız rakam (ör. 2012, 400). Yıl olmayan sayı sitede sayarak artar.'],
                     ['yol' => 'ek', 'tip' => 'metin', 'etiket' => 'Sayının eki', 'yarim' => true, 'max' => 10, 'ipucu' => 'ör. + ya da ton'],
                     ['yol' => 'metin', 'tip' => 'metin', 'etiket' => 'Açıklama', 'zorunlu' => true, 'max' => 80],
                 ]],
-            ],
-        ],
-        'blog' => [
-            'baslik'  => 'Blog Yazıları',
-            'nerede'  => 'Kaydırmalı yazı kartları.',
-            'alanlar' => [
-                ...km_baslik('blog'),
-                ['yol' => 'blog.yazilar', 'tip' => 'yazi_secimi', 'etiket' => 'Gösterilecek yazılar',
-                 'ipucu' => 'İşaretlenen yazılar bu sırayla görünür; yeni işaretlenen sona eklenir. Taslak ve zamanlanmış yazı sitede görünmez.'],
             ],
         ],
         'sss' => [
@@ -94,9 +71,6 @@ return [
             'nerede'  => 'Footer üstündeki iletişim bölümü.',
             'alanlar' => [
                 ...km_baslik('dunya'),
-                ['yol' => 'dunya.buton', 'tip' => 'metin', 'etiket' => 'Düğme yazısı', 'zorunlu' => true, 'max' => 30, 'ipucu' => 'Düğme İletişim sayfasına gider.'],
-                ['yol' => 'dunya.ulkeler', 'tip' => 'liste_metin', 'etiket' => 'Ülkeler', 'oge' => 'Ülke', 'max' => 60, 'max_oge' => 60,
-                 'ipucu' => 'Makine gönderdiğiniz ülkeler. Liste boşsa bölümde ülke adı görünmez.'],
             ],
         ],
         'seo' => km_seo_bolumu(),

@@ -39,7 +39,7 @@ $hatirlanan = hatirlanan_kullanici();
 <title><?= e($basliklar[$mod][0]) ?> — <?= e(pcfg('baslik')) ?> | <?= e($marka['name']) ?></title>
 <link rel="icon" href="<?= e(asset('favicon.ico')) ?>" sizes="any">
 <link rel="apple-touch-icon" href="<?= e(asset('assets/img/brand/apple-touch-icon.png')) ?>">
-<link rel="preload" as="font" type="font/woff2" href="<?= e(asset('assets/fonts/arimo-latin.woff2')) ?>" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="<?= e(asset('assets/fonts/manrope-latin.woff2')) ?>" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('assets/css/panel.css')) ?>">
 </head>
 <body class="pgiris-govde">
@@ -48,10 +48,13 @@ $hatirlanan = hatirlanan_kullanici();
 
   <!-- Sol: marka kompozisyonu -->
   <aside class="pgiris__marka" aria-hidden="true">
+    <div class="pgiris__cizgiler"></div>
     <div class="pgiris__marka-ic">
       <img class="pgiris__logo" src="<?= e(asset('assets/logo/kirmaksan-acik.png')) ?>" alt="Kırmaksan" width="188" height="91">
+      <span class="pgiris__kural"></span>
       <p class="pgiris__slogan"><?= e((string) (Content::load('site')['slogan'] ?? '')) ?></p>
     </div>
+    <p class="pgiris__konum"><?= e((string) (Content::load('site')['fabrika'] ?? '')) ?></p>
   </aside>
 
   <!-- Sağ: giriş formu -->

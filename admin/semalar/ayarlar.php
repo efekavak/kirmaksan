@@ -1,5 +1,5 @@
 <?php
-/** Site Ayarları — content/<dil>/site.json. $arg['bolum']: isletme | kimlik (ölçüm kodları: SEO › Ölçüm ve doğrulama) */
+/** Site Ayarları — content/<dil>/site.json. $arg['bolum']: isletme | footer | arama (SEO › Genel Ayarlar; ölçüm kodları: SEO › Ölçüm ve Doğrulama) */
 $bolum = (string) ($arg['bolum'] ?? 'isletme');
 $sema  = ['dosya' => 'site'];
 
@@ -13,7 +13,7 @@ if ($bolum === 'isletme') {
                 ['yol' => 'ad', 'tip' => 'metin', 'ortak' => true, 'etiket' => 'Marka adı', 'yarim' => true, 'zorunlu' => true, 'max' => 40],
                 ['yol' => 'kurulus', 'tip' => 'sayi', 'etiket' => 'Kuruluş yılı', 'yarim' => true],
                 ['yol' => 'unvan', 'tip' => 'metin', 'ortak' => true, 'etiket' => 'Ticari unvan', 'zorunlu' => true, 'max' => 160, 'ipucu' => 'Footer’ın en altında görünür.'],
-                ['yol' => 'slogan', 'tip' => 'metin', 'etiket' => 'Kısa tanım', 'max' => 80],
+                ['yol' => 'slogan', 'tip' => 'metin', 'etiket' => 'Kısa tanım', 'max' => 80, 'ipucu' => 'Panel giriş ekranında logonun altında görünür.'],
             ],
         ],
         'iletisim' => [
@@ -23,7 +23,7 @@ if ($bolum === 'isletme') {
                 ['yol' => 'tel', 'tip' => 'metin', 'ortak' => true, 'etiket' => 'Telefon', 'yarim' => true, 'zorunlu' => true, 'max' => 20, 'yer_tutucu' => '0266 373 11 64'],
                 ['yol' => 'wa', 'tip' => 'metin', 'ortak' => true, 'etiket' => 'WhatsApp numarası', 'yarim' => true, 'zorunlu' => true, 'max' => 20, 'yer_tutucu' => '0535 625 52 58'],
                 ['yol' => 'eposta', 'tip' => 'metin', 'ortak' => true, 'etiket' => 'E-posta', 'zorunlu' => true, 'max' => 120, 'eposta' => true],
-                ['yol' => 'fabrika', 'tip' => 'metin', 'etiket' => 'Fabrika satırı', 'max' => 80, 'ipucu' => 'Header’ın üst şeridinde; ör. Balıkesir 2. OSB, Altıeylül'],
+                ['yol' => 'fabrika', 'tip' => 'metin', 'etiket' => 'Fabrika satırı', 'max' => 80, 'ipucu' => 'Panel giriş ekranının altında görünür; ör. Balıkesir 2. OSB, Altıeylül'],
                 ['yol' => 'adresler', 'tip' => 'liste', 'etiket' => 'Adresler', 'oge' => 'Adres', 'max_oge' => 4, 'yeni' => ['ad' => '', 'metin' => ''], 'alanlar' => [
                     ['yol' => 'ad', 'tip' => 'metin', 'etiket' => 'Başlık', 'zorunlu' => true, 'max' => 40, 'yer_tutucu' => 'ör. Fabrika'],
                     ['yol' => 'metin', 'tip' => 'uzun', 'etiket' => 'Adres', 'zorunlu' => true, 'satir' => 2, 'max' => 240],
@@ -48,8 +48,8 @@ if ($bolum === 'isletme') {
             ],
         ],
     ];
-} elseif ($bolum === 'kimlik') {
-    $sema['aciklama'] = 'Sitenin Google’daki varsayılan başlığı ve açıklaması, footer metinleri.';
+} elseif ($bolum === 'arama') {
+    $sema['aciklama'] = 'Sitenin Google’daki varsayılan başlığı, açıklaması ve başlık şablonu.';
     $sema['bolumler'] = [
         'seo' => [
             'baslik'  => 'Arama Motoru',
@@ -62,8 +62,13 @@ if ($bolum === 'isletme') {
                  'ipucu' => '%s yerine sayfanın başlığı gelir; ör. %s | Kırmaksan'],
             ],
         ],
+    ];
+} elseif ($bolum === 'footer') {
+    $sema['aciklama'] = 'Footer’daki tanıtım metni ve sayfaların sonundaki çağrı alanı.';
+    $sema['bolumler'] = [
         'footer' => [
-            'baslik'  => 'Footer',
+            'baslik'  => 'Footer ve Kapanış',
+            'acik'    => true,
             'alanlar' => [
                 ['yol' => 'footer.kapanis_baslik', 'tip' => 'metin', 'etiket' => 'Kapanış başlığı', 'zorunlu' => true, 'max' => 80],
                 ['yol' => 'footer.kapanis_metin', 'tip' => 'uzun', 'etiket' => 'Kapanış metni', 'satir' => 2, 'max' => 300],

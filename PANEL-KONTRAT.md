@@ -52,7 +52,7 @@ Tek yetki düzeyi: her hesap panelin tamamını kullanır (ayarlar, kullanıcıl
 - [x] Revizyon geçmişi: Blog, Ürünler, Ana Sayfa
 - [x] İşlem kaydı: kim neyi ne zaman değiştirdi (tüm kayıt ve silmeler)
 - [x] Bildirim: yeni form mesajı → e-posta + panel rozeti; posta sağlık kartı + test maili
-- [ ] Menü yönetimi — **kurulmaz.** Panelden yeni sayfa açılmıyor; Ürünler menüsü ürün listesinden otomatik beslenir.
+- [x] Menü yönetimi (2026-12-24, Sekiz modeli): başlık yazıları, Kurumsal açılır menüsü ve footer sütunu (`site.json › menu`); Ürünler menüsü ürün listesinden otomatik beslenir
 - [x] WhatsApp numarası ve mesaj şablonu Site Ayarları'nda
 - [x] Yedek: her kayıtta içerik dosyasının kopyası; ekran geçmişinden geri dönülebilir
 
@@ -60,7 +60,6 @@ Tek yetki düzeyi: her hesap panelin tamamını kullanır (ayarlar, kullanıcıl
 
 | Modül | Neden |
 |---|---|
-| Menü editörü | Sabit menü, yeni sayfa açılmıyor (yukarıda) |
 | Kariyer başvuru formu | Sitede form yok; kariyer sayfası e-posta yönlendiriyor |
 | Sayfa oluşturucu / yerleşim değiştirme | Müşteri içerik düzenler, tasarım koddadır |
 

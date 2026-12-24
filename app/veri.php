@@ -119,15 +119,12 @@ define('IHRACAT', $ana['dunya']['ulkeler']);
 define('SERVIS', ic('servis', 'hizmetler.liste', []));
 unset($ana);
 
-/* Üst menü (sabit; PANEL-KONTRAT: menü editörü yok). 'tur' => mega (Ürünler) ya da düz bağlantı. */
-const MENU = [
-    ['ad' => 'Kurumsal',    'yol' => 'hakkimizda',  'tur' => 'link'],
-    ['ad' => 'Ürünler',     'yol' => 'urunler',     'tur' => 'mega'],
-    ['ad' => 'Servis',      'yol' => 'servis',      'tur' => 'link'],
-    ['ad' => 'Referanslar', 'yol' => 'referanslar', 'tur' => 'link'],
-    ['ad' => 'Blog',        'yol' => 'blog',        'tur' => 'link'],
-    ['ad' => 'İletişim',    'yol' => 'iletisim',    'tur' => 'link'],
-];
+/* Panelden düzenlenen menü listesi ('kurumsal' ya da 'footer'): gizli bağlantı düşer, 'yol' url() biçiminde. */
+function menu_baglantilari(string $liste): array
+{
+    $gorunen = array_filter((array) ic('site', "menu.$liste", []), static fn(array $b): bool => empty($b['gizli']));
+    return array_values(array_map(static fn(array $b): array => ['ad' => $b['ad'], 'yol' => ltrim($b['href'], '/')], $gorunen));
+}
 
 /* Dil seçici: TR, EN, AR, GR (çeviri altyapısı app/dil.php). */
 const DILLER = [

@@ -269,6 +269,48 @@ function sekme_kutulari_ciz(array $sekmeler): void
     }
 }
 
+/** Sekmeler gruplu satır listesi olarak: ikon · ad · kısa açıklama · ok. Grup başlığında öğe sayısı. */
+function sekme_listesi_ciz(array $sekmeler): void
+{
+    $gruplu = [];
+    foreach ($sekmeler as $anahtar => $t) {
+        $gruplu[(string) ($t['grup'] ?? '')][$anahtar] = $t;
+    }
+    foreach ($gruplu as $g => $liste) {
+        echo '<section class="psatir-grup">';
+        if ($g !== '') {
+            echo '<h2 class="psatir-grup__baslik">' . e($g) . ' <span>' . count($liste) . '</span></h2>';
+        }
+        echo '<nav class="psatirlar" aria-label="' . e($g !== '' ? $g : 'Düzenlenecek sayfa') . '">';
+        foreach ($liste as $anahtar => $t) {
+            $href = !empty($t['url']) ? (string) $t['url'] : '?section=' . rawurlencode((string) $anahtar);
+            echo '<a class="psatir" href="' . e($href) . '">'
+                . '<span class="psatir__ikon" aria-hidden="true">' . ikon_html((string) ($t['ikon'] ?? 'fi-browser')) . '</span>'
+                . '<span class="psatir__ad">' . e($t['ad']) . (!empty($t['taslak']) ? ' <span class="prozet">Taslak</span>' : '') . '</span>'
+                . '<span class="psatir__alt">' . e($t['alt'] ?? '') . '</span>'
+                . '<span class="psatir__ok" aria-hidden="true">' . ikon_html('fi-angle-small-right') . '</span></a>';
+        }
+        echo '</nav></section>';
+    }
+}
+
+/**
+ * "Sitede Böyle Görünecek" kutusu (Sekiz panelinden, 2026-12-24). Menü ekranlarında ($sema['onizleme'] = 'ust' | 'footer')
+ * header / footer maketi formdaki değerlerle canlı çizilir (panel-icerik.js); diğer ekranlarda sayfanın kayıtlı hâli küçültülür.
+ */
+function onizleme_ciz(array $sema, string $siteUrl): void
+{
+    $menu = (string) ($sema['onizleme'] ?? '');
+    echo '<div class="ponizle"><div class="ponizle__bas"><span class="ponizle__baslik">Sitede Böyle Görünecek</span>'
+        . '<span class="ponizle__durum' . ($menu !== '' ? ' is-canli">Canlı' : '">Kayıtlı hâli') . '</span></div>'
+        . '<div class="ponizle__pencere"><div class="ponizle__cubuk" aria-hidden="true"><i></i><i></i><i></i><span>' . e((string) substr($siteUrl, strlen(BASE_PATH))) . '</span></div>'
+        . ($menu !== ''
+            ? '<div class="ponizle__sahne" data-onizle-menu="' . e($menu) . '" data-logo="' . e(asset('assets/logo/kirmaksan.png')) . '"></div>'
+            : '<div class="ponizle__sayfa"><iframe src="' . e($siteUrl) . '" tabindex="-1" aria-hidden="true" loading="lazy"></iframe></div>')
+        . '</div><div class="ponizle__alt"><p>' . ($menu !== '' ? 'Yazdıkça güncellenir; Kaydet’e basana kadar sitede değişmez.' : 'Sayfanın sitedeki kayıtlı hâli; kaydettikten sonra yenilenir.') . '</p>'
+        . '<a href="' . e($siteUrl) . '" target="_blank" rel="noopener">' . ikon_html('fi-arrow-up-right-from-square') . '<span>Sitede aç</span></a></div></div>';
+}
+
 /** Ekranın alt belgeleri (sözleşmeler gibi) — mevcut adres parametreleri korunur. */
 function sekmeleri_ciz(array $sekmeler): void
 {
@@ -449,6 +491,9 @@ function duzenleyici_ciz(array $sema, ?array $sonuc): void
       <?php if (!$tam): ?>
       <aside class="pduzen__yan">
         <?php
+        if ($siteUrl !== null) {
+            onizleme_ciz($sema, $siteUrl);
+        }
         // WordPress "Yayımla" kutusu: üstte görüntüle, ortada ikonlu durum satırları, altta gri şeritte kaydet
         $yayin   = $sema['yayinla'][0] ?? null;
         $durumV  = $yayin !== null ? (string) (yol_al($veriTr[alan_dosyasi($yayin, [], $sema)], $yayin['yol']) ?? ($yayin['varsayilan'] ?? '')) : '';

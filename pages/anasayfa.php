@@ -41,7 +41,7 @@ foreach ($makineler['urunler'] as $u) {
       <p class="hero__lead"><?= e(HERO['metin']) ?></p>
       <div class="hero__ctas">
         <a class="btn btn--light" href="#iletisim">Teklif Al<?= ico('ok', 18) ?></a>
-        <a class="btn btn--ghost" href="#tesisler"><?= e(HERO['ikinci']['ad']) ?></a>
+        <a class="btn btn--ghost" href="<?= str_starts_with(HERO['ikinci']['yol'], '/#') ? e(substr(HERO['ikinci']['yol'], 1)) : url(HERO['ikinci']['yol']) ?>"><?= e(HERO['ikinci']['ad']) ?></a>
       </div>
     </div>
   </section>
