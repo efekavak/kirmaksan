@@ -1,5 +1,5 @@
 <?php
-/* Kariyer (Arda 2026-12-21, yeni kimlik): solda ilan kutusu (bilgi kutucukları + nitelikler), sağda yapışkan başvuru kutusu.
+/* Kariyer (Arda 2026-12-21, yeni kimlik): ilan bilgileri gri şeritte → aranan nitelikler → tam genişlik başvuru alanı (kapanis stilleri).
    Metinler: content/<dil>/kariyer.json */
 $sayfa_baslik   = seo_baslik(ic('kariyer', 'seo.baslik'));
 $sayfa_aciklama = ic('kariyer', 'seo.aciklama');
@@ -14,26 +14,34 @@ $ofis = ADRESLER[1] ?? ADRESLER[0] ?? null;
 <main id="icerik">
   <?php require __DIR__ . '/../includes/sayfa-bas.php'; ?>
 
-  <section class="ic-sec" aria-labelledby="ilan-baslik">
-    <div class="container kr">
-      <article class="kr__ilan">
-        <h2 class="ic-h2" id="ilan-baslik"><?= e($ilan['baslik'] ?? '') ?></h2>
-        <dl class="kr__bilgi">
-          <?php foreach ((array) ($ilan['bilgiler'] ?? []) as $b): ?><div><dt><?= e($b['ad']) ?></dt><dd><?= e($b['deger']) ?></dd></div><?php endforeach; ?>
-        </dl>
-        <div class="kr__nitelik">
-          <h3><?= e($ilan['nitelik_baslik'] ?? '') ?></h3>
-          <ul>
-            <?php foreach ((array) ($ilan['nitelikler'] ?? []) as $a): ?><li><?= ico('tik', 14) ?><span><?= e($a) ?></span></li><?php endforeach; ?>
-          </ul>
-        </div>
-      </article>
-      <aside class="kr__basvuru">
-        <h2><?= e($basvuru['baslik'] ?? 'Başvuru') ?></h2>
-        <p><?= e($basvuru['metin'] ?? '') ?></p>
-        <a class="btn btn--green btn--block" href="mailto:<?= e(SITE['eposta']) ?>?subject=<?= rawurlencode((string) ($basvuru['konu'] ?? 'İş Başvurusu')) ?>"><?= ico('posta', 16) ?><?= e(SITE['eposta']) ?></a>
-        <?php if ($ofis): ?><address><small><?= e($ofis['ad']) ?></small><?= e($ofis['metin']) ?></address><?php endif; ?>
-      </aside>
+  <section class="kr__serit sec--grey" aria-labelledby="ilan-baslik">
+    <div class="container">
+      <h2 class="ic-h2" id="ilan-baslik" data-reveal><?= e($ilan['baslik'] ?? '') ?></h2>
+      <dl class="kr__bilgi" data-reveal>
+        <?php foreach ((array) ($ilan['bilgiler'] ?? []) as $b): ?><div><dt><?= e($b['ad']) ?></dt><dd><?= e($b['deger']) ?></dd></div><?php endforeach; ?>
+      </dl>
+    </div>
+  </section>
+
+  <section class="ic-sec" aria-labelledby="nitelik-baslik">
+    <div class="container kr__nitelik">
+      <h2 class="ic-h2" id="nitelik-baslik" data-reveal><?= e($ilan['nitelik_baslik'] ?? '') ?></h2>
+      <ul data-reveal>
+        <?php foreach ((array) ($ilan['nitelikler'] ?? []) as $a): ?><li><?= e($a) ?></li><?php endforeach; ?>
+      </ul>
+    </div>
+  </section>
+
+  <section class="kapanis" aria-labelledby="basvuru-baslik">
+    <div class="container kapanis__ic">
+      <div>
+        <h2 class="kapanis__baslik" id="basvuru-baslik"><?= e($basvuru['baslik'] ?? 'Başvuru') ?></h2>
+        <p class="kapanis__metin"><?= e($basvuru['metin'] ?? '') ?></p>
+        <?php if ($ofis): ?><address class="kr__adres"><strong><?= e($ofis['ad']) ?></strong><span><?= e($ofis['metin']) ?></span></address><?php endif; ?>
+      </div>
+      <div class="kapanis__eylem">
+        <a class="btn pbas__ana" href="mailto:<?= e(SITE['eposta']) ?>?subject=<?= rawurlencode((string) ($basvuru['konu'] ?? 'İş Başvurusu')) ?>"><?= e(SITE['eposta']) ?></a>
+      </div>
     </div>
   </section>
 </main>
