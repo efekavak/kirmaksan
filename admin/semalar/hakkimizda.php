@@ -28,20 +28,23 @@ return [
             'baslik'  => 'Artılarımız',
             'nerede'  => 'İkonlu kısa maddeler.',
             'alanlar' => [
-                ['yol' => 'artilar', 'tip' => 'liste', 'etiket' => 'Maddeler', 'oge' => 'Madde', 'max_oge' => 8, 'yeni' => ['ikon' => 'tik', 'metin' => ''], 'alanlar' => [
+                ['yol' => 'artilar', 'tip' => 'liste', 'etiket' => 'Maddeler', 'oge' => 'Madde', 'max_oge' => 8, 'yeni' => ['ikon' => 'tik', 'metin' => '', 'aciklama' => ''], 'alanlar' => [
                     ['yol' => 'metin', 'tip' => 'metin', 'etiket' => 'Yazı', 'zorunlu' => true, 'max' => 80],
+                    ['yol' => 'aciklama', 'tip' => 'metin', 'etiket' => 'Kısa açıklama', 'max' => 120],
                     ['yol' => 'ikon', 'tip' => 'ikon', 'etiket' => 'İkon'],
                 ]],
             ],
         ],
         'misyon' => [
             'baslik'  => 'Misyon ve Vizyon',
-            'nerede'  => 'Yan yana iki metin.',
+            'nerede'  => 'Yan yana iki fotoğraf; metinler fotoğrafın üstünde durur.',
             'alanlar' => [
                 ['yol' => 'misyon.baslik', 'tip' => 'metin', 'etiket' => 'Misyon başlığı', 'zorunlu' => true, 'max' => 60],
                 ['yol' => 'misyon.metin', 'tip' => 'uzun', 'etiket' => 'Misyon', 'zorunlu' => true, 'satir' => 4, 'max' => 800],
+                ['yol' => 'misyon.gorsel', 'tip' => 'gorsel', 'etiket' => 'Misyon fotoğrafı', 'zorunlu' => true, 'oran' => 'yatay, 4:3'],
                 ['yol' => 'vizyon.baslik', 'tip' => 'metin', 'etiket' => 'Vizyon başlığı', 'zorunlu' => true, 'max' => 60],
                 ['yol' => 'vizyon.metin', 'tip' => 'uzun', 'etiket' => 'Vizyon', 'zorunlu' => true, 'satir' => 4, 'max' => 800],
+                ['yol' => 'vizyon.gorsel', 'tip' => 'gorsel', 'etiket' => 'Vizyon fotoğrafı', 'zorunlu' => true, 'oran' => 'yatay, 4:3'],
             ],
         ],
         'fuar' => [

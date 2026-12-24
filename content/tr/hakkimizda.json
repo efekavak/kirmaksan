@@ -16,28 +16,34 @@
   "artilar": [
     {
       "ikon": "fabrika",
-      "metin": "Kendi fabrikamızda üretim"
+      "metin": "Kendi fabrikamızda üretim",
+      "aciklama": "Makineleri Balıkesir 2. OSB'deki 7.000 m² fabrikamızda üretiyoruz."
     },
     {
       "ikon": "katman",
-      "metin": "Projeden ruhsata tek elden"
+      "metin": "Projeden ruhsata tek elden",
+      "aciklama": "Mimari çizimden ruhsat alımına kadar süreci bünyemizdeki ekiple yürütüyoruz."
     },
     {
       "ikon": "olcek",
-      "metin": "50 kg/saat – 400 ton/gün"
+      "metin": "50 kg/saat – 400 ton/gün",
+      "aciklama": "Butik tesisten büyük ölçekli fabrikaya her kapasiteye uygun hat."
     },
     {
       "ikon": "anahtar",
-      "metin": "Orijinal yedek parça"
+      "metin": "Orijinal yedek parça",
+      "aciklama": "Bakım ve onarımda orijinal parça kullanıyoruz."
     }
   ],
   "misyon": {
     "baslik": "Misyonumuz",
-    "metin": "Dinamik, genç ve girişimci ekibimizle zeytin ve zeytinyağı üretiminde kullanılan makineleri fabrikaların ihtiyacına göre üretmek, kurmak ve satmak; üretimin yanında teknik destek de sunmak."
+    "metin": "Dinamik, genç ve girişimci ekibimizle zeytin ve zeytinyağı üretiminde kullanılan makineleri fabrikaların ihtiyacına göre üretmek, kurmak ve satmak; üretimin yanında teknik destek de sunmak.",
+    "gorsel": "assets/img/hero-2.jpg"
   },
   "vizyon": {
     "baslik": "Vizyonumuz",
-    "metin": "Fabrika makinelerine yeni teknolojiler kazandırmak, müşteri memnuniyetini her zaman ön planda tutmak ve insan, bilim, emek ve teknoloji değerlerinden ayrılmadan hayatı kolaylaştıran yenilikçi ürünler üretmek."
+    "metin": "Fabrika makinelerine yeni teknolojiler kazandırmak, müşteri memnuniyetini her zaman ön planda tutmak ve insan, bilim, emek ve teknoloji değerlerinden ayrılmadan hayatı kolaylaştıran yenilikçi ürünler üretmek.",
+    "gorsel": "assets/img/hero-3.jpg"
   },
   "fuar": {
     "baslik": "Fuarlarda Kırmaksan",

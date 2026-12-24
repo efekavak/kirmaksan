@@ -1,5 +1,5 @@
 <?php
-/* Hakkımızda (Arda 2026-12-21, yeni kimlik): başlık kutusu → hikâye (görsel + metin) → öne çıkanlar → misyon/vizyon → fuarlar → teklif kutusu.
+/* Hakkımızda (Arda 2026-12-21, yeni kimlik): başlık kutusu → hikâye (görsel + metin) → öne çıkanlar (gri şerit, ikonlu) → misyon/vizyon (fotoğraf üstünde metin) → fuarlar → kapanış.
    Metinler panelden: content/<dil>/hakkimizda.json */
 $sayfa_baslik   = seo_baslik(ic('hakkimizda', 'seo.baslik'));
 $sayfa_aciklama = ic('hakkimizda', 'seo.aciklama');
@@ -25,11 +25,19 @@ $fuar = (array) ic('hakkimizda', 'fuar.gorseller', []);
         </ul>
       </div>
     </div>
+  </section>
 
+  <section class="hk__serit sec--grey" aria-label="Öne çıkanlar">
     <div class="container">
-      <ul class="feats feats--izgara hk__artilar" aria-label="Öne çıkanlar">
+      <ul class="feats feats--izgara">
         <?php foreach ((array) ic('hakkimizda', 'artilar', []) as $i => $a): ?>
-          <li class="feats__item" data-reveal style="--d: <?= $i * 80 ?>ms"><span class="hk__no"><?= sprintf('%02d', $i + 1) ?></span><strong class="feats__title"><?= e($a['metin']) ?></strong></li>
+          <li class="feats__item" data-reveal style="--d: <?= $i * 80 ?>ms">
+            <span class="feats__ikon"><?= ikon($a['ikon'] ?? 'tik') ?></span>
+            <div>
+              <strong class="feats__title"><?= e($a['metin']) ?></strong>
+              <?php if (!empty($a['aciklama'])): ?><span class="feats__text"><?= e($a['aciklama']) ?></span><?php endif; ?>
+            </div>
+          </li>
         <?php endforeach; ?>
       </ul>
     </div>
@@ -39,7 +47,7 @@ $fuar = (array) ic('hakkimizda', 'fuar.gorseller', []);
     <div class="container ilke">
       <?php foreach (['misyon', 'vizyon'] as $k): ?>
         <article class="ilke__kutu" data-reveal>
-          <p class="ilke__etiket"><?= $k === 'misyon' ? '01' : '02' ?></p>
+          <img src="<?= asset(ic('hakkimizda', $k . '.gorsel')) ?>" alt="" loading="lazy" decoding="async">
           <h2 class="ilke__baslik"><?= e(ic('hakkimizda', $k . '.baslik')) ?></h2>
           <p class="ilke__metin"><?= e(ic('hakkimizda', $k . '.metin')) ?></p>
         </article>

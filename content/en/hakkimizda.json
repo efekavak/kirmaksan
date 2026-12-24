@@ -24,26 +24,34 @@
   "artilar": [
     {
       "metin": "Manufactured in our own factory",
+      "aciklama": "We build the machines at our 7,000 m² factory in the Balıkesir 2nd Organised Industrial Zone.",
       "_tr": {
-        "metin": "ddb9f0c49cfb"
+        "metin": "ddb9f0c49cfb",
+        "aciklama": "bd770cffaa45"
       }
     },
     {
       "metin": "One point of contact, from design to permits",
+      "aciklama": "Our in-house team runs the process from architectural drawings to permits.",
       "_tr": {
-        "metin": "685cb66be7e4"
+        "metin": "685cb66be7e4",
+        "aciklama": "d58f86e37822"
       }
     },
     {
       "metin": "50 kg/hour – 400 tonnes/day",
+      "aciklama": "A line for every capacity, from boutique plants to large-scale mills.",
       "_tr": {
-        "metin": "cdb9134f7cd2"
+        "metin": "cdb9134f7cd2",
+        "aciklama": "540392e91d63"
       }
     },
     {
       "metin": "Original spare parts",
+      "aciklama": "We use original parts in maintenance and repair.",
       "_tr": {
-        "metin": "7659ef8bdc9f"
+        "metin": "7659ef8bdc9f",
+        "aciklama": "fc91e4f52746"
       }
     }
   ],
