@@ -34,7 +34,7 @@ $digerler = array_slice(array_values(array_filter($yazilar, fn($y) => $y['yol'] 
         <div class="yz__kart yz__kart--koyu">
           <h2><?= e((string) ic('site', 'footer.kapanis_baslik')) ?></h2>
           <p><?= e((string) ic('site', 'footer.kapanis_metin')) ?></p>
-          <a class="btn btn--green btn--block" href="<?= url() ?>#iletisim">Teklif Al<?= ico('ok', 16) ?></a>
+          <a class="btn btn--green btn--block" href="<?= url('iletisim') ?>">Teklif Al<?= ico('ok', 16) ?></a>
           <a class="btn btn--koyu-line btn--block" href="tel:<?= SITE['tel_href'] ?>"><?= ico('telefon', 16) ?><?= e(SITE['tel']) ?></a>
         </div>
         <?php if ($digerler): ?>

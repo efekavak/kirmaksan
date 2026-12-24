@@ -417,6 +417,27 @@
     fromHash();
   }
 
+  /* ---------- Ürün sayfası: model listesi (masaüstünde sekme; mobilde modeller alt alta, liste gizli) ---------- */
+  const mdl = $('[data-modeller]');
+  if (mdl) {
+    const tabs = $$('[role="tab"]', mdl);
+    const pick = (i, focus) => {
+      tabs.forEach((t, k) => {
+        t.setAttribute('aria-selected', k === i);
+        t.tabIndex = k === i ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).classList.toggle('is-on', k === i);
+      });
+      if (focus) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+        if (d) { e.preventDefault(); pick((i + d + tabs.length) % tabs.length, true); }
+      });
+    });
+  }
+
   /* ---------- Sayaçlar (bento) ---------- */
   const countIO = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (!en.isIntersecting) return;
@@ -446,7 +467,7 @@
     const show = (i) => {
       cur = (i + items.length) % items.length;
       lbImg.src = items[cur].dataset.full;
-      lbImg.alt = items[cur].dataset.cap + ' uygulaması';
+      lbImg.alt = items[cur].dataset.cap;
       lbCap.textContent = `${items[cur].dataset.cap} · ${cur + 1} / ${items.length}`;
     };
     // data-group taşıyan kare (ör. bir projenin kapağı) yalnız kendi grubunda gezinir; gizli grup kareleri de dahil

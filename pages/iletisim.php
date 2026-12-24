@@ -35,49 +35,44 @@ $sb = [
     'metin'  => ic('iletisim', 'sayfa.metin'),
 ];
 $kanallar = [
-    ['ikon' => 'telefon',  'ad' => 'Telefon',            'metin' => SITE['tel'],    'href' => 'tel:' . SITE['tel_href']],
-    ['ikon' => 'whatsapp', 'ad' => 'WhatsApp / Viber',   'metin' => SITE['wa'],     'href' => 'https://wa.me/' . SITE['wa_href']],
-    ['ikon' => 'posta',    'ad' => 'E-posta',            'metin' => SITE['eposta'], 'href' => 'mailto:' . SITE['eposta']],
+    ['Telefon',  'tel:' . SITE['tel_href'], SITE['tel']],
+    ['WhatsApp / Viber', 'https://wa.me/' . SITE['wa_href'], SITE['wa']],
+    ['E-posta', 'mailto:' . SITE['eposta'], SITE['eposta']],
 ];
-$hata = fn(string $k): string => isset($hatalar[$k]) ? '<span class="il-hata">' . e($hatalar[$k]) . '</span>' : '';
+foreach (ADRESLER as $a) $kanallar[] = [$a['ad'], 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($a['metin']), $a['metin']];
+$hata = fn(string $k): string => isset($hatalar[$k]) ? '<span class="frm__hata" role="alert">' . e($hatalar[$k]) . '</span>' : '';
 ?>
 
 <main id="icerik">
   <?php require __DIR__ . '/../includes/sayfa-bas.php'; ?>
 
-  <section class="ic-bolum" aria-label="İletişim bilgileri ve form">
-    <div class="kap il-ic">
-      <div class="il-bilgi">
-        <ul class="il-kanal">
-          <?php foreach ($kanallar as $k): ?>
-            <li><a href="<?= e($k['href']) ?>"<?= str_starts_with($k['href'], 'http') ? ' target="_blank" rel="noopener"' : '' ?>><span class="il-ikon"><?= ikon($k['ikon']) ?></span><span><small><?= e($k['ad']) ?></small><?= e($k['metin']) ?></span></a></li>
-          <?php endforeach; ?>
-        </ul>
-        <?php foreach (ADRESLER as $a): ?>
-          <address><strong><?= e($a['ad']) ?></strong><?= e($a['metin']) ?></address>
+  <section class="ic-sec" aria-label="İletişim bilgileri ve form">
+    <div class="container ilt">
+      <dl class="ilt__bilgi">
+        <?php foreach ($kanallar as [$ad, $h, $deger]): ?>
+          <div><dt><?= e($ad) ?></dt><dd><a href="<?= e($h) ?>"<?= str_starts_with($h, 'http') ? ' target="_blank" rel="noopener"' : '' ?>><?= e($deger) ?></a></dd></div>
         <?php endforeach; ?>
-        <p class="il-unvan"><?= e(SITE['unvan']) ?></p>
-      </div>
+      </dl>
 
-      <div class="il-form-kap">
+      <div class="ilt__form" id="form">
         <?php if ($gonderildi): ?>
-          <div class="il-tamam" role="status">
-            <h2><?= e(ic('iletisim', 'form.tamam_baslik')) ?></h2>
+          <div role="status">
+            <h2 class="ic-h2"><?= e(ic('iletisim', 'form.tamam_baslik')) ?></h2>
             <p><?= e(ic('iletisim', 'form.tamam_metin')) ?></p>
           </div>
         <?php else: ?>
-          <form class="il-form" method="post" action="<?= url('iletisim') ?>" novalidate>
-            <h2><?= e(ic('iletisim', 'form.baslik')) ?></h2>
-            <?php if (isset($hatalar['genel'])): ?><p class="il-hata" role="alert"><?= e($hatalar['genel']) ?></p><?php endif; ?>
-            <label>Ad Soyad<input type="text" name="ad" autocomplete="name" value="<?= e($form['ad']) ?>" required><?= $hata('ad') ?></label>
-            <div class="il-ikili">
-              <label>Telefon<input type="tel" name="telefon" autocomplete="tel" value="<?= e($form['telefon']) ?>"><?= $hata('telefon') ?></label>
-              <label>E-posta<input type="email" name="eposta" autocomplete="email" value="<?= e($form['eposta']) ?>"><?= $hata('eposta') ?></label>
+          <form class="frm" method="post" action="<?= url('iletisim') ?>#form" novalidate>
+            <h2 class="ic-h2"><?= e(ic('iletisim', 'form.baslik')) ?></h2>
+            <?= $hata('genel') ?>
+            <label><span>Ad Soyad</span><input type="text" name="ad" autocomplete="name" value="<?= e($form['ad']) ?>" required><?= $hata('ad') ?></label>
+            <div class="frm__iki">
+              <label><span>Telefon</span><input type="tel" name="telefon" autocomplete="tel" value="<?= e($form['telefon']) ?>"><?= $hata('telefon') ?></label>
+              <label><span>E-posta</span><input type="email" name="eposta" autocomplete="email" value="<?= e($form['eposta']) ?>"><?= $hata('eposta') ?></label>
             </div>
-            <label>Mesajınız<textarea name="mesaj" rows="6" required><?= e($form['mesaj']) ?></textarea><?= $hata('mesaj') ?></label>
-            <label class="il-onay"><input type="checkbox" name="kvkk" value="1"<?= !empty($_POST['kvkk']) ? ' checked' : '' ?> required><span>Kişisel verilerimin bu talebe yanıt verilmesi amacıyla işlenmesini kabul ediyorum.</span></label><?= $hata('kvkk') ?>
-            <label class="il-bal" aria-hidden="true">Web sitesi<input type="text" name="web_sitesi" tabindex="-1" autocomplete="off"></label>
-            <button class="btn btn-kirmizi" type="submit">Gönder<?= ikon('sag') ?></button>
+            <label><span>Mesajınız</span><textarea name="mesaj" rows="6" required><?= e($form['mesaj']) ?></textarea><?= $hata('mesaj') ?></label>
+            <label class="frm__onay"><input type="checkbox" name="kvkk" value="1"<?= !empty($_POST['kvkk']) ? ' checked' : '' ?> required><span>Kişisel verilerimin bu talebe yanıt verilmesi amacıyla işlenmesini kabul ediyorum.</span></label><?= $hata('kvkk') ?>
+            <label class="frm__bal" aria-hidden="true">Web sitesi<input type="text" name="web_sitesi" tabindex="-1" autocomplete="off"></label>
+            <button class="btn btn--green" type="submit">Gönder</button>
           </form>
         <?php endif; ?>
       </div>

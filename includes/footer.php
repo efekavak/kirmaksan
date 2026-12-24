@@ -27,14 +27,14 @@ $fabrika = ADRESLER[0] ?? null;
       <nav class="footer-col" aria-label="<?= e(URUN_GRUPLARI['tesisler']['ad']) ?>">
         <p class="footer-col__title"><?= e(URUN_GRUPLARI['tesisler']['ad']) ?></p>
         <ul>
-          <?php foreach (URUN_GRUPLARI['tesisler']['urunler'] as $u): ?><li><a href="<?= $kok ?>#tesisler"><?= e($u['ad']) ?></a></li><?php endforeach; ?>
+          <?php foreach (URUN_GRUPLARI['tesisler']['urunler'] as $u): ?><li><a href="<?= url($u['yol']) ?>"><?= e($u['ad']) ?></a></li><?php endforeach; ?>
         </ul>
       </nav>
 
       <nav class="footer-col" aria-label="<?= e(URUN_GRUPLARI['makineler']['ad']) ?>">
         <p class="footer-col__title"><?= e(URUN_GRUPLARI['makineler']['ad']) ?></p>
         <ul>
-          <?php foreach (URUN_GRUPLARI['makineler']['urunler'] as $u): ?><li><a href="<?= $kok ?>#hizmet-<?= e(basename($u['yol'])) ?>"><?= e($u['ad']) ?></a></li><?php endforeach; ?>
+          <?php foreach (URUN_GRUPLARI['makineler']['urunler'] as $u): ?><li><a href="<?= url($u['yol']) ?>"><?= e($u['ad']) ?></a></li><?php endforeach; ?>
         </ul>
       </nav>
 
@@ -46,7 +46,8 @@ $fabrika = ADRESLER[0] ?? null;
           <li><a href="<?= url('kariyer') ?>">Kariyer</a></li>
           <li><a href="<?= url('blog') ?>">Blog</a></li>
           <li><a href="<?= $kok ?>#sss">Sıkça Sorulan Sorular</a></li>
-          <li><a href="<?= $kok ?>#iletisim">İletişim</a></li>
+          <li><a href="<?= url('servis') ?>">Servis</a></li>
+          <li><a href="<?= url('iletisim') ?>">İletişim</a></li>
           <?php foreach (SOSYAL as $s): ?><li><a href="<?= e($s['href']) ?>" target="_blank" rel="noopener"><?= e($s['ad']) ?></a></li><?php endforeach; ?>
         </ul>
       </nav>
@@ -81,7 +82,7 @@ $fabrika = ADRESLER[0] ?? null;
 <nav class="mobile-bar" aria-label="Hızlı iletişim">
   <a href="tel:<?= SITE['tel_href'] ?>"><?= ico('telefon', 20) ?><span>Ara</span></a>
   <a href="<?= e($waLink) ?>" target="_blank" rel="noopener"><?= ico('whatsapp', 20) ?><span>WhatsApp</span></a>
-  <a class="mobile-bar__cta" href="<?= $kok ?>#iletisim"><?= ico('ok', 20) ?><span>Teklif Al</span></a>
+  <a class="mobile-bar__cta" href="<?= url('iletisim') ?>"><?= ico('ok', 20) ?><span>Teklif Al</span></a>
 </nav>
 
 <?php if (!empty($GLOBALS['OLCUM'])): /* Çerez onay bandı: karar localStorage › mk_cerez ('kabul' | 'ret'); ret de kabul kadar kolay (KVKK) */ ?>

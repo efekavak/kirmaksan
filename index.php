@@ -77,13 +77,6 @@ if ($slug === 'sitemap.xml') {
     require __DIR__ . '/app/site-haritasi.php';
     return;
 }
-/* GEÇİCİ (Arda 2026-12-21): yeni kimlikte ana sayfa ve Kurumsal sayfaları (Hakkımızda, Referanslar, Kariyer, Blog) yayında.
-   Ürün, servis ve iletişim adresleri ana sayfadaki ilgili bölüme geçici olarak (302) döner; o sayfalar yeni kimlikle kurulunca bu blok kalkar. */
-if ($sayfa !== null && !in_array($sayfa, ['anasayfa', 'hakkimizda', 'referanslar', 'kariyer', 'blog', 'yazi'], true) && empty($GLOBALS['ONIZLEME_YAZI'])) {
-    $capa = ['urunler' => '#urunler', 'urun' => '#urunler', 'iletisim' => '#iletisim'][$sayfa] ?? '';
-    header('Location: ' . url() . $capa, true, 302);
-    return;
-}
 if ($sayfa === null) {
     http_response_code(404);
     bulunamadi_kaydet($ham_yol);

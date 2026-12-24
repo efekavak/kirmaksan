@@ -1,7 +1,7 @@
 <?php
 /* Header (Arda 2026-12-21, Çim Dünyası kimliği): yüzen beyaz hap — solda logo, ortada büyük harf menü, sağda dil + Teklif Al.
    Menü başlıkları ve hiyerarşi canlı siteyle aynı: Ana Sayfa · Kurumsal (Hakkımızda, Referanslar, Kariyer, Blog) · Ürünler · İletişim.
-   Ürünler → mega menü (solda başlıklar, sağda görsel). Ürün sayfaları gelene kadar ürünler ana sayfa bölümlerine gider. */
+   Ürünler → mega menü (solda başlıklar, sağda görsel). Ürünler ürün sayfalarına, Teklif Al ve İletişim iletişim sayfasına gider. */
 $kok       = url();
 $tesisler  = URUN_GRUPLARI['tesisler'];
 $makineler = URUN_GRUPLARI['makineler'];
@@ -14,10 +14,10 @@ $kurumsal  = [
 ];
 $simdiki = $sayfa ?? 'anasayfa';
 if ($simdiki === 'yazi') $simdiki = 'blog';
-/* Mega menü öğeleri: tesisler → ölçek kartları, makineler → ilgili sekme */
+/* Mega menü öğeleri: her ürün kendi sayfasına */
 $megaOgeler = [];
-foreach ($tesisler['urunler'] as $u)  $megaOgeler[] = ['gorsel' => urun_gorsel($u['yol'], $u['gorsel'], 'kapak')] + $u + ['grupAd' => $tesisler['ad'],  'ikon' => 'fabrika', 'hedef' => $kok . '#tesisler'];
-foreach ($makineler['urunler'] as $u) $megaOgeler[] = ['gorsel' => urun_gorsel($u['yol'], $u['gorsel'], 'makine')] + $u + ['grupAd' => $makineler['ad'], 'ikon' => 'makine',  'hedef' => $kok . '#hizmet-' . basename($u['yol'])];
+foreach ($tesisler['urunler'] as $u)  $megaOgeler[] = ['gorsel' => urun_gorsel($u['yol'], $u['gorsel'], 'kapak')] + $u + ['grupAd' => $tesisler['ad'],  'ikon' => 'fabrika', 'hedef' => url($u['yol'])];
+foreach ($makineler['urunler'] as $u) $megaOgeler[] = ['gorsel' => urun_gorsel($u['yol'], $u['gorsel'], 'makine')] + $u + ['grupAd' => $makineler['ad'], 'ikon' => 'makine',  'hedef' => url($u['yol'])];
 $megaIlk = $megaOgeler[0];
 /* Mega menü sütunları: canlı sitedeki sıra — Zeytinyağı Üretim Tesisi (butik/orta/büyük), Pirina, makineler */
 $olcekli = array_values(array_filter($megaOgeler, fn($u) => $u['grupAd'] === $tesisler['ad'] && stripos(basename($u['yol']), 'pirina') === false));
@@ -48,9 +48,9 @@ $megaOge = function (array $u, string $sinif, bool $ilk = false) {
             </div>
           </li>
           <li class="nav__item has-mega" data-mega>
-            <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-urunler">Ürünler<?= ico('asagi', 14) ?></button>
+            <button class="nav__link" type="button" aria-expanded="false" aria-controls="mega-urunler"<?= in_array($simdiki, ['urunler', 'urun'], true) ? ' aria-current="page"' : '' ?>>Ürünler<?= ico('asagi', 14) ?></button>
           </li>
-          <li class="nav__item"><a class="nav__link" href="<?= $kok ?>#iletisim">İletişim</a></li>
+          <li class="nav__item"><a class="nav__link" href="<?= url('iletisim') ?>"<?= $simdiki === 'iletisim' ? ' aria-current="page"' : '' ?>>İletişim</a></li>
         </ul>
       </nav>
 
@@ -67,7 +67,7 @@ $megaOge = function (array $u, string $sinif, bool $ilk = false) {
           </div>
         </div>
         <?php endif; ?>
-        <a class="btn btn--green btn--sm btn--fly header-actions__cta" href="<?= $kok ?>#iletisim">Teklif Al<span class="btn__ico"><?= ico('ok', 16) ?></span></a>
+        <a class="btn btn--green btn--sm btn--fly header-actions__cta" href="<?= url('iletisim') ?>">Teklif Al<span class="btn__ico"><?= ico('ok', 16) ?></span></a>
         <button class="icon-btn menu-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="mobil-menu" data-menu-toggle><?= ico('menu', 22) ?></button>
       </div>
     </div>
@@ -83,6 +83,7 @@ $megaOge = function (array $u, string $sinif, bool $ilk = false) {
           <div class="mgc__liste">
             <p class="mg__baslik"><?= e($makineler['ad']) ?></p>
             <?php foreach ($makineOge as $u): ?><?= $megaOge($u, 'mgc__link') ?><?= e($u['ad']) ?></a><?php endforeach; ?>
+            <a class="mgc__link mgc__tum" href="<?= url('urunler') ?>">Tüm Ürünler</a>
           </div>
           <a class="mgc__gorsel" href="<?= e($megaIlk['hedef']) ?>" data-mm-preview aria-label="<?= e($megaIlk['ad']) ?>">
             <img src="<?= asset($megaIlk['gorsel']) ?>" alt="" loading="lazy" decoding="async" data-mm-img>
@@ -114,22 +115,23 @@ $megaOge = function (array $u, string $sinif, bool $ilk = false) {
       <details class="mm1__acc">
         <summary>Ürünler<?= ico('asagi', 16) ?></summary>
         <div class="mm1__sub">
-          <?php foreach ([$tesisler, $makineler] as $gi => $g): ?>
+          <a class="mm1__svc" href="<?= url('urunler') ?>"><span>Tüm Ürünler</span></a>
+          <?php foreach ([$tesisler, $makineler] as $g): ?>
             <p class="mm__label"><?= e($g['ad']) ?></p>
             <?php foreach ($g['urunler'] as $u): ?>
-              <a class="mm1__svc" href="<?= $kok . ($gi === 0 ? '#tesisler' : '#hizmet-' . basename($u['yol'])) ?>" data-menu-close><span><?= e($u['ad']) ?></span></a>
+              <a class="mm1__svc" href="<?= url($u['yol']) ?>"><span><?= e($u['ad']) ?></span></a>
             <?php endforeach; ?>
           <?php endforeach; ?>
         </div>
       </details>
-      <a class="mm1__link" href="<?= $kok ?>#iletisim" data-menu-close>İletişim<?= ico('ok', 16) ?></a>
+      <a class="mm1__link" href="<?= url('iletisim') ?>">İletişim<?= ico('ok', 16) ?></a>
     </nav>
 
     <div class="mm__foot">
       <?php if (count(DILLER) > 1): ?>
         <div class="mm__dil"><?php foreach (DILLER as $d): ?><a href="<?= dil_url($d['dil']) ?>" lang="<?= $d['lang'] ?>" hreflang="<?= $d['lang'] ?>"<?= $d['dil'] === DIL ? ' aria-current="true"' : '' ?>><img class="bayrak" src="<?= asset('assets/img/bayrak/' . strtolower($d['kod']) . '.svg') ?>" alt="" width="20" height="15"><?= e($d['kod']) ?></a><?php endforeach; ?></div>
       <?php endif; ?>
-      <a class="btn btn--green btn--block" href="<?= $kok ?>#iletisim" data-menu-close>Teklif Al<?= ico('ok', 16) ?></a>
+      <a class="btn btn--green btn--block" href="<?= url('iletisim') ?>">Teklif Al<?= ico('ok', 16) ?></a>
       <div class="mm__contact">
         <a href="tel:<?= SITE['tel_href'] ?>"><?= ico('telefon', 16) ?><?= e(SITE['tel']) ?></a>
         <a href="<?= e(wa_bag('Merhaba, bilgi almak istiyorum.')) ?>" target="_blank" rel="noopener"><?= ico('whatsapp', 16) ?>WhatsApp</a>

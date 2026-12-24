@@ -1,12 +1,10 @@
 <?php
-/* Ürün detay sayfası — endüstriyel üretici düzeni (Alfa Laval / Pieralisi referansı; Efe 2026-12-17):
-   ortak sayfa başı · ürün açıklaması (metin + zeminsiz makine) ve özellik kartları
-   · Modeller (görselli kartlar) · Nasıl Çalışır / Ayrıntılar (koyu) · Hat Bileşenleri · Görseller · Diğer ürünler.
-   $urunAd index.php'den; içerik URUN_GRUPLARI + URUN_ICERIK. */
-$urun = null;
-foreach (URUN_GRUPLARI as $g) {
+/* Ürün detay sayfası (2026-12-24, yeni kimlik): başlık + görsel · açıklama ve Teklif Al · özellikler · Modeller (solda liste, sağda
+   seçilen model; mobilde alt alta) · ayrıntılar · hat bileşenleri · görseller · diğer ürünler.
+   $urunAd index.php'den; içerik URUN_GRUPLARI + URUN_ICERIK (content/<dil>/urunler.json). Boş bölüm görünmez. */
+foreach (URUN_GRUPLARI as $gk => $g) {
     foreach ($g['urunler'] as $aday) {
-        if ($aday['yol'] === 'urunler/' . $urunAd) { $urun = $aday; $urunGrup = $g; }
+        if ($aday['yol'] === 'urunler/' . $urunAd) { $urun = $aday; $urunGrup = $g; $urunGk = $gk; }
     }
 }
 $urunIc = URUN_ICERIK[$urunAd];
@@ -16,138 +14,121 @@ $sayfa_aciklama = $urunIc['seo']['aciklama'] ?: $urunIc['ozet'];
 require __DIR__ . '/../includes/head.php';
 require __DIR__ . '/../includes/header.php';
 
-$sb = ['ad' => $urun['ad'], 'baslik' => $urun['ad'], 'metin' => $urunIc['ozet'], 'ust' => ['Ürünler', 'urunler']];
+$tesisMi = $urunGk === 'tesisler';
+$sb = ['ad' => $urun['ad'], 'baslik' => $urun['ad'], 'metin' => $urunIc['ozet'], 'ust' => ['Ürünler', 'urunler'],
+       'gorsel' => urun_gorsel($urun['yol'], $urunIc['gorsel'], $tesisMi ? 'kapak' : 'makine')];
 
-/* Zeminsiz (dekupe) görsel: assets/img/kesik/<ad>.webp varsa onu, yoksa asıl görseli döndürür */
-$kesik = function (string $yol): array {
-    $k = 'assets/img/kesik/' . basename($yol, '.jpg') . '.webp';
-    return is_file(__DIR__ . '/../' . $k) ? [$k, true] : [$yol, false];
+/* Zeminsiz görsel: assets/img/kesik/<ad>.webp varsa onu, yoksa asıl görseli döndürür */
+$kesik = function (string $yol): string {
+    $k = 'assets/img/kesik/' . pathinfo($yol, PATHINFO_FILENAME) . '.webp';
+    return is_file(MK_ROOT . '/' . $k) ? $k : $yol;
 };
-[$anaGorsel, $anaKesik] = $kesik($urunIc['gorsel']);
-
-$ozellikler = $urunIc['ozellikler'] ?? [];
-$gri = false;
-$zemin = function () use (&$gri): string { $gri = !$gri; return $gri ? 'up-bolum gri' : 'up-bolum'; };
-$giris = $urunIc['giris'];
+$teklif = wa_bag('Merhaba, ' . $urun['ad'] . ' için teklif almak istiyorum.');
+/* Büyütülebilen kareler (ana.js › data-gallery; sayfada tek galeri kökü olur) */
+$kareler = fn(array $liste): string => implode('', array_map(fn(array $k): string =>
+    '<li><button class="ud__kare" type="button" data-full="' . asset($kesik($k['gorsel'])) . '" data-cap="' . e($k['ad']) . '" aria-label="' . e($k['ad']) . '"><img src="' . asset($kesik($k['gorsel'])) . '" alt="" loading="lazy" decoding="async"></button>'
+    . (empty($k['gizli']) ? '<span>' . e($k['ad']) . '</span>' : '') . '</li>', $liste));
 ?>
 
-<main id="icerik" class="up">
+<main id="icerik">
   <?php require __DIR__ . '/../includes/sayfa-bas.php'; ?>
 
-  <?php /* Ürün açıklaması: metin solda, zeminsiz makine sağda (mobilde görsel önce: DOM sırası, masaüstünde grid alanları) */ ?>
-  <section class="<?= $zemin() ?>" id="genel-bakis" aria-labelledby="genel-baslik">
-    <div class="kap">
-      <div class="up-genel">
-        <div class="up-genel-gorsel<?= $anaKesik ? ' kesik' : '' ?>"><img src="<?= asset($anaGorsel) ?>" alt="<?= e($urun['ad']) ?>" fetchpriority="high"></div>
-        <div class="up-genel-metin">
-          <h2 class="ic-h2" id="genel-baslik"><?= e($urunIc['hakkinda']) ?></h2>
-          <p class="up-oz"><?= e($giris[0]) ?></p>
-          <?php foreach (array_slice($giris, 1) as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
-          <a class="bag-ok" href="<?= url('iletisim') ?>">Bu ürün için teklif alın<?= ikon('sag') ?></a>
+  <section class="ic-sec" aria-labelledby="genel-baslik">
+    <div class="container ud__iki">
+      <h2 class="ic-h2" id="genel-baslik"><?= e($urunIc['hakkinda']) ?></h2>
+      <div class="ud__metin">
+        <?php foreach ($urunIc['giris'] as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
+        <div class="ud__eylem">
+          <a class="btn btn--green" href="<?= e($teklif) ?>" target="_blank" rel="noopener">Teklif Al</a>
+          <a class="btn btn--line" href="tel:<?= SITE['tel_href'] ?>"><?= e(SITE['tel']) ?></a>
         </div>
       </div>
-      <?php if ($ozellikler || !empty($urunIc['secenek'])): ?>
-        <div class="up-ozellik-bas">
-          <h3><?= !empty($urunIc['secenek']) ? e($urunIc['secenek']['baslik']) : 'Öne Çıkan Özellikler' ?></h3>
-        </div>
-        <?php if (!empty($urunIc['secenek'])): ?>
-          <ul class="up-secenek"><?php foreach ($urunIc['secenek']['liste'] as $s): ?><li><?= e($s) ?></li><?php endforeach; ?></ul>
-          <?php if ($ozellikler): ?><div class="up-ozellik-bas"><h3>Öne Çıkan Özellikler</h3></div><?php endif; ?>
-        <?php endif; ?>
-        <?php if ($ozellikler): ?>
-          <ul class="up-ozellik" style="--sutun: <?= count($ozellikler) === 5 ? 5 : 4 ?>"><?php foreach ($ozellikler as $o): ?><li><span><?= ikon('tik') ?></span><?= e($o) ?></li><?php endforeach; ?></ul>
-        <?php endif; ?>
-      <?php endif; ?>
     </div>
+    <?php foreach (array_filter([[$urunIc['secenek']['baslik'] ?? '', $urunIc['secenek']['liste'] ?? []], ['Öne Çıkan Özellikler', $urunIc['ozellikler'] ?? []]], fn($l) => $l[1]) as [$lb, $liste]): ?>
+      <div class="container ud__iki ud__iki--alt">
+        <h2 class="ic-h2"><?= e($lb) ?></h2>
+        <ul class="ud__liste"><?php foreach ($liste as $o): ?><li><?= e($o) ?></li><?php endforeach; ?></ul>
+      </div>
+    <?php endforeach; ?>
   </section>
 
-  <?php if (!empty($urunIc['modeller'])): /* Modeller (Efe 2026-12-17, alternatif 2): solda model listesi (sekme), sağda seçilen modelin büyük görseli ve bilgisi; mobilde modeller alt alta */ ?>
-    <section class="<?= $zemin() ?>" id="modeller" aria-labelledby="modeller-baslik">
-      <div class="kap">
+  <?php if (!empty($urunIc['modeller'])): ?>
+    <section class="ic-sec" id="modeller" aria-labelledby="modeller-baslik">
+      <div class="container">
         <h2 class="ic-h2" id="modeller-baslik">Modeller</h2>
-        <div class="mv" data-mv>
-          <ul class="mv-liste" role="tablist" aria-label="Modeller" aria-orientation="vertical">
-            <?php foreach ($urunIc['modeller'] as $mi => $m): ?><li><button type="button" role="tab" id="mv-sekme-<?= $mi ?>" aria-controls="mv-panel-<?= $mi ?>" aria-selected="<?= $mi ? 'false' : 'true' ?>"<?= $mi ? ' tabindex="-1"' : '' ?>><strong><?= e($m['ad']) ?></strong><small><?= e($m['ozellik']) ?></small></button></li><?php endforeach; ?>
-          </ul>
-          <div class="mv-paneller">
-            <?php foreach ($urunIc['modeller'] as $mi => $m): [$mg, $mk] = $kesik($m['gorsel'] ?: $urunIc['gorsel']); ?>
-              <div class="mv-panel" role="tabpanel" id="mv-panel-<?= $mi ?>" aria-labelledby="mv-sekme-<?= $mi ?>"<?= $mi ? ' hidden' : '' ?>>
-                <span class="mv-sahne<?= $mk ? ' kesik' : '' ?>"><img src="<?= asset($mg) ?>" alt="<?= $m['gorsel'] ? e($m['ad']) : '' ?>" loading="lazy"<?= $m['gorsel'] ? '' : ' class="up-temsili"' ?>></span>
-                <div class="mv-yazi">
-                  <div><strong><?= e($m['ad']) ?></strong><small><?= e($m['ozellik']) ?></small></div>
-                  <p><?= e($m['metin']) ?></p>
-                  <a class="btn btn-kirmizi" href="<?= url('iletisim') ?>">Teklif Al<?= ikon('sag') ?></a>
-                </div>
-              </div>
+        <div class="mdl" data-modeller>
+          <div class="mdl__liste" role="tablist" aria-label="Modeller" aria-orientation="vertical">
+            <?php foreach ($urunIc['modeller'] as $i => $m): ?>
+              <button type="button" role="tab" id="mdl-<?= $i ?>" aria-controls="mdl-p-<?= $i ?>" aria-selected="<?= $i ? 'false' : 'true' ?>"<?= $i ? ' tabindex="-1"' : '' ?>><strong><?= e($m['ad']) ?></strong><small><?= e($m['ozellik']) ?></small></button>
             <?php endforeach; ?>
           </div>
+          <?php foreach ($urunIc['modeller'] as $i => $m): ?>
+            <article class="mdl__panel<?= $i ? '' : ' is-on' ?>" id="mdl-p-<?= $i ?>" aria-labelledby="mdl-<?= $i ?>">
+              <figure class="mdl__sahne"><img src="<?= asset($kesik($m['gorsel'] ?: $urunIc['gorsel'])) ?>" alt="<?= $m['gorsel'] ? e($m['ad']) : '' ?>" loading="lazy" decoding="async"><?php if (!$m['gorsel']): ?><figcaption>Temsili görsel</figcaption><?php endif; ?></figure>
+              <h3><?= e($m['ad']) ?></h3>
+              <small><?= e($m['ozellik']) ?></small>
+              <p><?= e($m['metin']) ?></p>
+            </article>
+          <?php endforeach; ?>
         </div>
       </div>
     </section>
   <?php endif; ?>
 
-  <?php if (!empty($urunIc['detay'])): /* Nasıl Çalışır / Ayrıntılar: koyu bant, her başlık satır; paragraflar sütun */ ?>
-    <section class="up-bolum koyu" id="ayrintilar" aria-label="Ayrıntılar">
-      <div class="kap up-detay">
-        <?php foreach ($urunIc['detay'] as $baslik => $paragraflar): ?>
-          <div class="up-detay-satir">
-            <h2><?= e($baslik) ?></h2>
-            <div class="up-detay-sutun" style="--sutun: <?= min(3, count($paragraflar)) ?>">
-              <?php foreach ($paragraflar as $p): ?><p><?= e($p) ?></p><?php endforeach; ?>
-            </div>
-          </div>
-        <?php endforeach; ?>
-      </div>
+  <?php if (!empty($urunIc['detay'])): ?>
+    <section class="ic-sec" aria-label="Ayrıntılar">
+      <?php foreach ($urunIc['detay'] as $baslik => $paragraflar): ?>
+        <div class="container ud__iki">
+          <h2 class="ic-h2"><?= e($baslik) ?></h2>
+          <div class="ud__metin"><?php foreach ($paragraflar as $p): ?><p><?= e($p) ?></p><?php endforeach; ?></div>
+        </div>
+      <?php endforeach; ?>
     </section>
   <?php endif; ?>
 
-  <?php if (!empty($urunIc['parcalar'])): ?>
-    <section class="<?= $zemin() ?>" id="bilesenler" aria-labelledby="bilesen-baslik">
-      <div class="kap">
-        <div class="up-bilesen-kutu" data-bl-akis>
-          <div class="up-bilesen-bas">
+  <?php if (!empty($urunIc['parcalar']) || !empty($urunIc['tablolar']) || !empty($urunIc['galeri'])): ?>
+    <div data-gallery>
+      <?php if (!empty($urunIc['parcalar'])): ?>
+        <section class="ic-sec" aria-labelledby="bilesen-baslik">
+          <div class="container">
             <h2 class="ic-h2" id="bilesen-baslik">Hat Bileşenleri</h2>
-            <div class="bl-3-alt">
-              <button class="bl-3-ok" type="button" data-bl-geri aria-label="Önceki bileşenler"><?= ikon('sag') ?></button>
-              <button class="bl-3-ok" type="button" data-bl-ileri aria-label="Sonraki bileşenler"><?= ikon('sag') ?></button>
-            </div>
+            <ul class="ud__kareler"><?= $kareler($urunIc['parcalar']) ?></ul>
           </div>
-          <div class="bl-3-pencere">
-            <ul class="up-bilesen" data-bl-ray>
-              <?php foreach ($urunIc['parcalar'] as $p): ?><li><img src="<?= asset($p['gorsel']) ?>" alt="<?= e($p['ad']) ?>" loading="lazy" draggable="false"><strong><?= e($p['ad']) ?></strong></li><?php endforeach; ?>
-            </ul>
+        </section>
+      <?php endif; ?>
+      <?php if (!empty($urunIc['tablolar'])): ?>
+        <section class="ic-sec" aria-labelledby="tablo-baslik">
+          <div class="container ud__iki">
+            <h2 class="ic-h2" id="tablo-baslik">Güç ve Ağırlık Bilgisi</h2>
+            <ul class="ud__tablolar"><?= $kareler($urunIc['tablolar']) ?></ul>
           </div>
-        </div>
-        <?php if (!empty($urunIc['tablolar'])): ?>
-          <h3 class="up-alt-baslik">Güç ve Ağırlık Bilgisi</h3>
-          <div class="up-tablolar">
-            <?php foreach ($urunIc['tablolar'] as $t): ?><figure><img src="<?= asset($t['gorsel']) ?>" alt="<?= e($t['ad']) ?>" loading="lazy"><figcaption><?= e($t['ad']) ?></figcaption></figure><?php endforeach; ?>
+        </section>
+      <?php endif; ?>
+      <?php if (!empty($urunIc['galeri'])): ?>
+        <section class="ic-sec" aria-labelledby="gorsel-baslik">
+          <div class="container">
+            <h2 class="ic-h2" id="gorsel-baslik">Görseller</h2>
+            <ul class="ud__kareler ud__kareler--galeri"><?= $kareler(array_map(fn(string $gr): array => ['gorsel' => $gr, 'ad' => $urun['ad'], 'gizli' => true], array_merge([$urunIc['gorsel']], $urunIc['galeri']))) ?></ul>
           </div>
-        <?php endif; ?>
-      </div>
-    </section>
-  <?php endif; ?>
-
-  <?php if (!empty($urunIc['galeri'])): ?>
-    <section class="<?= $zemin() ?>" id="gorseller" aria-labelledby="gorsel-baslik">
-      <div class="kap">
-        <h2 class="ic-h2" id="gorsel-baslik">Görseller</h2>
-        <ul class="up-galeri"><?php foreach ($urunIc['galeri'] as $gr): [$gg] = $kesik($gr); ?><li><img src="<?= asset($gg) ?>" alt="<?= e($urun['ad']) ?>" loading="lazy"></li><?php endforeach; ?></ul>
-      </div>
-    </section>
-  <?php endif; ?>
-
-  <section class="<?= $zemin() ?>" aria-labelledby="diger-baslik">
-    <div class="kap">
-      <div class="ic-bas">
-        <h2 class="ic-h2" id="diger-baslik"><?= e($urunGrup['diger']) ?></h2>
-        <a class="bag-ok" href="<?= url('urunler') ?>">Tüm Ürünler<?= ikon('sag') ?></a>
-      </div>
-      <ul class="uk-izgara">
-        <?php foreach (array_slice(array_values(array_filter($urunGrup['urunler'], fn($d) => $d['yol'] !== $urun['yol'])), 0, 3) as $uk) require __DIR__ . '/../includes/urun-kart.php'; ?>
-      </ul>
+        </section>
+      <?php endif; ?>
     </div>
-  </section>
+    <?php require __DIR__ . '/../includes/lightbox.php'; ?>
+  <?php endif; ?>
+
+  <?php $ukListe = array_slice(array_values(array_filter($urunGrup['urunler'], fn($d) => $d['yol'] !== $urun['yol'])), 0, 3); $ukKapak = $tesisMi; if ($ukListe): ?>
+    <section class="ic-sec" aria-labelledby="diger-baslik">
+      <div class="container">
+        <div class="ud__bas">
+          <h2 class="ic-h2" id="diger-baslik"><?= e($urunGrup['diger']) ?></h2>
+          <a href="<?= url('urunler') ?>">Tüm Ürünler</a>
+        </div>
+        <?php require __DIR__ . '/../includes/urun-kart.php'; ?>
+      </div>
+    </section>
+  <?php endif; ?>
+
+  <?php require __DIR__ . '/../includes/kapanis.php'; ?>
 </main>
 
 <?php require __DIR__ . '/../includes/footer.php'; ?>

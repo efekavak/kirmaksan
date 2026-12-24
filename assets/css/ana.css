@@ -1529,3 +1529,91 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 
 /* Arapça: telefon numarası soldan sağa okunur (rakam grupları ters dizilmesin) */
 [dir="rtl"] .contact__blok[href^="tel:"] strong, [dir="rtl"] .faq__more a, [dir="rtl"] .footer-nap a[href^="tel:"] span { direction: ltr; unicode-bidi: isolate; }
+
+/* ==========================================================================
+   ÜRÜNLER, ÜRÜN DETAYI, SERVİS, İLETİŞİM (2026-12-24): düz zemin, boşlukla ayrılan metin; gri zemin yalnız makine görsellerinde ve formda
+   ========================================================================== */
+.pbas__kutu--gorselli { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 64px; padding-top: 32px; }
+.pbas__gorsel { min-height: 0; height: auto; margin: 0; aspect-ratio: 16 / 9; border-radius: var(--radius); }
+.uk__ozellik { font-size: 14px; color: rgba(255, 255, 255, .82); }
+.scale--uc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.mgc__tum { margin-top: 10px; font-weight: 500; color: var(--ink); }
+
+.ud__iki { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 64px; }
+.ud__iki + .ud__iki { margin-top: 56px; }
+.ud__metin p { max-width: 760px; margin-bottom: 14px; font-size: 16px; color: var(--ink-2); }
+.ud__eylem { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.ud__liste { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 40px; align-content: start; font-size: 15.5px; font-weight: 500; line-height: 1.45; }
+.ud__metin .ud__liste { margin-top: 28px; }
+.ud__bas { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.ud__bas a { flex: none; font-size: 14px; font-weight: 500; color: var(--lime-ink); }
+
+.mdl { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 24px 64px; align-items: start; }
+.mdl__liste { display: grid; gap: 2px; margin-inline-start: -18px; }
+.mdl__liste button { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 18px; border-radius: var(--radius); text-align: start; transition: background-color .2s var(--ease); }
+.mdl__liste button:hover, .mdl__liste [aria-selected="true"] { background: var(--grey); }
+.mdl__liste strong { font-size: 16px; font-weight: 500; }
+.mdl small { font-size: 14px; color: var(--muted); }
+.mdl__sahne { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 8; margin: 0 0 22px; padding: 32px; border-radius: var(--radius); background: var(--grey); }
+.mdl__sahne img { width: 100%; height: 100%; min-height: 0; object-fit: contain; mix-blend-mode: multiply; }
+.mdl__sahne figcaption { position: absolute; left: 16px; bottom: 12px; font-size: 13px; color: var(--muted); }
+.mdl__panel h3 { font-size: 20px; font-weight: 500; }
+.mdl__panel p { max-width: 720px; margin-top: 10px; font-size: 16px; color: var(--ink-2); }
+@media (min-width: 961px) {
+  .mdl__panel { grid-column: 2; grid-row: 1; }
+  .js .mdl__panel:not(.is-on) { display: none; }
+}
+
+.ud__kareler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px 12px; }
+.ud__kareler--galeri { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.ud__kare { display: block; width: 100%; aspect-ratio: 4 / 3; padding: 20px; border-radius: var(--radius); background: var(--grey); transition: background-color .2s var(--ease); }
+.ud__kare:hover { background: var(--stone); }
+.ud__kare img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.ud__kareler span, .ud__tablolar span { display: block; margin-top: 10px; font-size: 15px; font-weight: 500; }
+.ud__tablolar .ud__kare { aspect-ratio: auto; padding: 0; background: none; }
+/* Zeminsiz görseller büyütülünce koyu zeminde kaybolmasın */
+.lightbox img { background: var(--white); }
+
+.sv__gorsel { min-height: 0; aspect-ratio: 5 / 4; }
+.sv__liste { display: grid; gap: 22px; }
+.sv__liste li { display: grid; gap: 4px; }
+.sv__liste strong { font-size: 17px; font-weight: 500; }
+.sv__liste span { font-size: 15.5px; color: var(--ink-2); }
+
+.ilt { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.ilt__bilgi { display: grid; gap: 26px; margin: 0; }
+.ilt__bilgi dt { font-size: 14px; color: var(--muted); }
+.ilt__bilgi dd { margin: 4px 0 0; font-size: 17px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.ilt__bilgi a { transition: color .2s var(--ease); }
+.ilt__bilgi a:hover { color: var(--lime-ink); }
+.ilt__form { padding: 36px; border-radius: var(--radius); background: var(--grey); scroll-margin-top: calc(var(--header-h) + 20px); }
+.frm { display: grid; gap: 18px; justify-items: start; }
+.frm .ic-h2 { margin-bottom: 4px; }
+.frm label { display: grid; gap: 6px; width: 100%; font-size: 14px; color: var(--ink-2); }
+.frm__iki { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; width: 100%; align-items: start; }
+.frm input:not([type="checkbox"]), .frm textarea { width: 100%; padding: 12px 14px; border: 0; border-radius: var(--radius); background: var(--white); font: inherit; font-size: 16px; color: var(--ink); }
+.frm textarea { resize: vertical; }
+.frm .frm__onay { grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; line-height: 1.45; }
+.frm__onay input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--lime); }
+.frm__hata { font-size: 14px; font-weight: 500; color: #c20000; }
+.frm .frm__bal { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+[dir="rtl"] .ilt__bilgi a[href^="tel:"], [dir="rtl"] .ilt__bilgi a[href*="wa.me"], [dir="rtl"] .ud__eylem a[href^="tel:"] { direction: ltr; unicode-bidi: isolate; }
+
+@media (max-width: 960px) {
+  .pbas__kutu--gorselli { grid-template-columns: 1fr; }
+  .scale--uc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ud__iki, .ilt { grid-template-columns: 1fr; gap: 0; }
+  .ilt { gap: 36px; }
+  .ud__iki + .ud__iki { margin-top: 40px; }
+  .mdl { grid-template-columns: 1fr; gap: 36px; }
+  .mdl__liste { display: none; }
+  .mdl__sahne { margin-bottom: 14px; padding: 16px; }
+  .ud__kareler, .ud__kareler--galeri { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 8px; }
+  .ud__kare { padding: 12px; }
+  .ilt__form { padding: 24px 20px; }
+}
+@media (max-width: 560px) {
+  .ud__liste { grid-template-columns: 1fr; gap: 10px; }
+  .frm__iki { grid-template-columns: 1fr; }
+}

@@ -7,7 +7,7 @@
         <p class="kapanis__metin"><?= e((string) ic('site', 'footer.kapanis_metin')) ?></p>
       </div>
       <div class="kapanis__eylem">
-        <a class="btn btn--green" href="<?= url() ?>#iletisim">Teklif Al<?= ico('ok', 16) ?></a>
+        <a class="btn btn--green" href="<?= url('iletisim') ?>">Teklif Al<?= ico('ok', 16) ?></a>
         <a class="btn btn--koyu-line" href="tel:<?= SITE['tel_href'] ?>"><?= ico('telefon', 16) ?><?= e(SITE['tel']) ?></a>
       </div>
     </div>
