@@ -1509,22 +1509,23 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 }
 
 /* ==========================================================================
-   İLETİŞİM (Efe 2026-12-24: "sade ve temiz"): kutu, harita ve ikon yok; başlık + düz bilgiler
+   İLETİŞİM (Efe 2026-12-24: "6 olsun"): solda kırmızı ana blok, sağda telefon, e-posta ve iki adres blokları
    ========================================================================== */
-.contact__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 64px; align-items: start; }
-.contact__grid .s-title { margin-top: 0; }
-.contact__grid .btn { margin-top: 28px; }
-.contact__liste { display: grid; gap: 28px; margin: 0; }
-.contact__liste dt { font-size: 14px; color: var(--muted); }
-.contact__liste dd { margin: 4px 0 0; font-size: 17px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
-.contact__liste a { transition: color .2s var(--ease); }
-.contact__liste a:hover { color: var(--lime); }
+.contact { padding-top: 0; }
+.contact__grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; }
+.contact__ana { grid-row: span 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 40px; padding: 32px; border-radius: var(--radius); background: #cf0000; color: var(--white); }
+.contact__ana .s-title { margin-top: 0; color: var(--white); }
+.contact__ana .s-lead { color: var(--white); }
+.contact__ana .btn { background: var(--white); color: var(--ink); }
+.contact__blok { display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; gap: 28px; min-height: 150px; padding: 24px; border-radius: var(--radius); background: var(--grey); transition: background-color .2s var(--ease); }
+.contact__blok:hover { background: var(--stone); }
+.contact__blok small { font-size: 14px; color: var(--muted); }
+.contact__blok strong { font-size: 16px; font-weight: 500; line-height: 1.45; overflow-wrap: anywhere; }
 @media (max-width: 960px) {
-  .contact__grid { grid-template-columns: 1fr; gap: 24px; }
-  .contact__grid .btn { margin: 22px 0 12px; }
-  .contact__liste { gap: 24px; }
-  .contact__liste dd { font-size: 16px; }
+  .contact__grid { grid-template-columns: 1fr; gap: 8px; }
+  .contact__ana { grid-row: auto; gap: 28px; padding: 24px 20px; }
+  .contact__blok { min-height: 0; gap: 6px; padding: 18px 20px; }
 }
 
 /* Arapça: telefon numarası soldan sağa okunur (rakam grupları ters dizilmesin) */
-[dir="rtl"] .contact__liste a, [dir="rtl"] .faq__more a, [dir="rtl"] .footer-nap a[href^="tel:"] span { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .contact__blok[href^="tel:"] strong, [dir="rtl"] .faq__more a, [dir="rtl"] .footer-nap a[href^="tel:"] span { direction: ltr; unicode-bidi: isolate; }

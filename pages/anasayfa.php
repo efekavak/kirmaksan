@@ -150,23 +150,21 @@ foreach ($makineler['urunler'] as $u) {
     <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($s) => ['@type' => 'Question', 'name' => $s['soru'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $s['cevap']]], SSS)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
   </section>
 
-  <?php /* ---------- İletişim: solda başlık ve buton, sağda düz bilgiler ---------- */ ?>
-  <section class="contact sec--grey" id="iletisim" aria-labelledby="iletisim-baslik">
-    <div class="container contact__grid">
-      <div>
-        <?= bolum_bas((string) ic('home', 'dunya.baslik'), 'iletisim-baslik', (string) ic('home', 'dunya.metin')) ?>
-        <a class="btn btn--green" href="<?= e(wa_bag('Merhaba, teklif almak istiyorum.')) ?>" target="_blank" rel="noopener" data-reveal>Teklif Al</a>
+  <?php /* ---------- İletişim: solda kırmızı ana blok, sağda dört sade blok ---------- */ ?>
+  <section class="contact" id="iletisim" aria-labelledby="iletisim-baslik">
+    <div class="container contact__grid" data-reveal>
+      <div class="contact__ana">
+        <div>
+          <h2 class="s-title" id="iletisim-baslik"><?= e((string) ic('home', 'dunya.baslik')) ?></h2>
+          <p class="s-lead"><?= e((string) ic('home', 'dunya.metin')) ?></p>
+        </div>
+        <a class="btn" href="<?= e(wa_bag('Merhaba, teklif almak istiyorum.')) ?>" target="_blank" rel="noopener">Teklif Al</a>
       </div>
-      <dl class="contact__liste" data-reveal>
-        <div><dt>Telefon</dt><dd><a href="tel:<?= SITE['tel_href'] ?>"><?= e(SITE['tel']) ?></a></dd></div>
-        <div><dt>WhatsApp</dt><dd><a href="<?= e(wa_bag('Merhaba, teklif almak istiyorum.')) ?>" target="_blank" rel="noopener"><?= e(SITE['wa']) ?></a></dd></div>
-        <div><dt>E-posta</dt><dd><a href="mailto:<?= e(SITE['eposta']) ?>"><?= e(SITE['eposta']) ?></a></dd></div>
-      </dl>
-      <dl class="contact__liste" data-reveal>
-        <?php foreach (ADRESLER as $a): ?>
-          <div><dt><?= e($a['ad']) ?></dt><dd><a href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode($a['metin']) ?>" target="_blank" rel="noopener"><?= e($a['metin']) ?></a></dd></div>
-        <?php endforeach; ?>
-      </dl>
+      <a class="contact__blok" href="tel:<?= SITE['tel_href'] ?>"><small>Telefon</small><strong><?= e(SITE['tel']) ?></strong></a>
+      <a class="contact__blok" href="mailto:<?= e(SITE['eposta']) ?>"><small>E-posta</small><strong><?= e(SITE['eposta']) ?></strong></a>
+      <?php foreach (ADRESLER as $a): ?>
+        <a class="contact__blok" href="https://www.google.com/maps/dir/?api=1&destination=<?= rawurlencode($a['metin']) ?>" target="_blank" rel="noopener"><small><?= e($a['ad']) ?></small><strong><?= e($a['metin']) ?></strong></a>
+      <?php endforeach; ?>
     </div>
   </section>
 
