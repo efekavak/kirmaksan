@@ -1,5 +1,5 @@
 <?php
-/* Hakkımızda (Arda 2026-12-21, yeni kimlik): başlık kutusu → hikâye (görsel + metin) → öne çıkanlar (gri şerit, ikonlu) → misyon/vizyon (fotoğraf üstünde metin) → fuarlar → kapanış.
+/* Hakkımızda (Arda 2026-12-21, yeni kimlik): başlık kutusu → hikâye (görsel + metin) → öne çıkanlar (gri şerit, ikonlu) → misyon/vizyon (iki metin, ortada çizgi) → fuarlar → kapanış.
    Metinler panelden: content/<dil>/hakkimizda.json */
 $sayfa_baslik   = seo_baslik(ic('hakkimizda', 'seo.baslik'));
 $sayfa_aciklama = ic('hakkimizda', 'seo.aciklama');
@@ -47,7 +47,6 @@ $fuar = (array) ic('hakkimizda', 'fuar.gorseller', []);
     <div class="container ilke">
       <?php foreach (['misyon', 'vizyon'] as $k): ?>
         <article class="ilke__kutu" data-reveal>
-          <img src="<?= asset(ic('hakkimizda', $k . '.gorsel')) ?>" alt="" loading="lazy" decoding="async">
           <h2 class="ilke__baslik"><?= e(ic('hakkimizda', $k . '.baslik')) ?></h2>
           <p class="ilke__metin"><?= e(ic('hakkimizda', $k . '.metin')) ?></p>
         </article>

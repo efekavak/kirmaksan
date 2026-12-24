@@ -37,14 +37,12 @@ return [
         ],
         'misyon' => [
             'baslik'  => 'Misyon ve Vizyon',
-            'nerede'  => 'Yan yana iki fotoğraf; metinler fotoğrafın üstünde durur.',
+            'nerede'  => 'Yan yana iki metin.',
             'alanlar' => [
                 ['yol' => 'misyon.baslik', 'tip' => 'metin', 'etiket' => 'Misyon başlığı', 'zorunlu' => true, 'max' => 60],
                 ['yol' => 'misyon.metin', 'tip' => 'uzun', 'etiket' => 'Misyon', 'zorunlu' => true, 'satir' => 4, 'max' => 800],
-                ['yol' => 'misyon.gorsel', 'tip' => 'gorsel', 'etiket' => 'Misyon fotoğrafı', 'zorunlu' => true, 'oran' => 'yatay, 4:3'],
                 ['yol' => 'vizyon.baslik', 'tip' => 'metin', 'etiket' => 'Vizyon başlığı', 'zorunlu' => true, 'max' => 60],
                 ['yol' => 'vizyon.metin', 'tip' => 'uzun', 'etiket' => 'Vizyon', 'zorunlu' => true, 'satir' => 4, 'max' => 800],
-                ['yol' => 'vizyon.gorsel', 'tip' => 'gorsel', 'etiket' => 'Vizyon fotoğrafı', 'zorunlu' => true, 'oran' => 'yatay, 4:3'],
             ],
         ],
         'fuar' => [

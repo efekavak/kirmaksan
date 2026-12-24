@@ -1592,13 +1592,12 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 .hk__serit .feats--izgara { margin-block: 0; }
 .hk__serit .feats__ikon { background: var(--white); }
 
-/* Misyon / vizyon: iki fotoğraf, metin alttaki koyu geçişin üstünde */
-.ilke { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.ilke__kutu { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; min-height: 520px; padding: 40px; overflow: hidden; border-radius: var(--radius); background: var(--ink); color: var(--white); }
-.ilke__kutu img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
-.ilke__kutu::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(10, 10, 10, .92) 0%, rgba(10, 10, 10, .78) 38%, rgba(10, 10, 10, .12) 78%); }
-.ilke__baslik { font-size: clamp(24px, 2.2vw, 32px); font-weight: 500; letter-spacing: -.02em; }
-.ilke__metin { margin-top: 12px; max-width: 520px; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .86); }
+/* Misyon / vizyon: iki kısa metin, ortada ince çizgi */
+.ilke { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ilke__kutu { padding-inline-end: 64px; }
+.ilke__kutu + .ilke__kutu { padding-inline: 64px 0; border-inline-start: 1px solid rgba(33, 33, 33, .14); }
+.ilke__baslik { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.ilke__metin { margin-top: 12px; font-size: 17px; line-height: 1.7; color: var(--ink-2); }
 
 /* Kapanış: kenardan kenara, footer'a bitişik */
 .kapanis { padding-block: 64px; background: var(--lime); color: var(--white); }
@@ -1610,7 +1609,7 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 
 @media (max-width: 960px) {
   .hk__serit { padding-block: 44px; }
-  .ilke { grid-template-columns: 1fr; gap: 10px; }
-  .ilke__kutu { min-height: 440px; padding: 24px 20px; }
+  .ilke { grid-template-columns: 1fr; gap: 32px; }
+  .ilke__kutu, .ilke__kutu + .ilke__kutu { padding: 0; border: 0; }
   .kapanis { padding-block: 44px; }
 }
