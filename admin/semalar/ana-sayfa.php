@@ -90,8 +90,8 @@ return [
             ],
         ],
         'dunya' => [
-            'baslik'  => 'İhracat',
-            'nerede'  => 'Dünya haritalı kapanış bölümü.',
+            'baslik'  => 'İletişim',
+            'nerede'  => 'Footer üstündeki iletişim bölümü.',
             'alanlar' => [
                 ...km_baslik('dunya'),
                 ['yol' => 'dunya.buton', 'tip' => 'metin', 'etiket' => 'Düğme yazısı', 'zorunlu' => true, 'max' => 30, 'ipucu' => 'Düğme İletişim sayfasına gider.'],

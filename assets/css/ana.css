@@ -850,27 +850,6 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); }
 
 /* ---------- İletişim & Konum (gri) ---------- */
 .contact { padding-block: var(--sec); }
-.contact__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: stretch; }
-.contact__info { display: flex; flex-direction: column; }
-.contact__list { margin-top: 36px; border-top: 1px solid var(--line); }
-.contact__list li { border-bottom: 1px solid var(--line); }
-.contact__row { display: flex; align-items: center; gap: 16px; padding: 18px 0; }
-.contact__ico { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: var(--lime-ink); transition: background-color .3s var(--ease), color .3s var(--ease); }
-.contact__txt { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
-.contact__txt small { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.contact__txt strong { font-size: 17px; font-weight: 500; color: var(--ink); overflow-wrap: anywhere; transition: color .3s var(--ease); }
-.contact__go { flex: none; display: grid; color: var(--muted); transition: transform .35s var(--ease), color .3s var(--ease); }
-.contact__row:hover .contact__ico { background: var(--lime); color: var(--white); }
-.contact__row:hover strong, .contact__row:hover .contact__go { color: var(--green); }
-.contact__row:hover .contact__go { transform: translate(2px, -2px); }
-.contact__row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.contact__area { display: flex; align-items: center; gap: 10px; margin-top: auto; padding-top: 28px; font-size: 14px; color: var(--ink-2); }
-.contact__area .ico { flex: none; color: var(--lime-ink); }
-.contact__map { display: flex; flex-direction: column; margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--white); }
-.contact__map iframe { flex: 1 1 auto; display: block; width: 100%; min-height: 460px; border: 0; background: var(--stone); }
-.contact__pin { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 14px 14px 20px; }
-.contact__pin span { display: grid; font-size: 13px; color: var(--muted); }
-.contact__pin strong { font-size: 15px; font-weight: 500; color: var(--ink); }
 
 /* ---------- Bölümler — tablet / mobil ---------- */
 @media (max-width: 1100px) {
@@ -905,10 +884,6 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); }
   .qa summary { padding: 18px 0; font-size: 16px; gap: 14px; }
   .qa__no { width: 24px; }
   .qa__a { padding: 0 0 20px 38px; }
-  .contact__grid { grid-template-columns: 1fr; gap: 32px; }
-  .contact__list { margin-top: 24px; }
-  .contact__txt strong { font-size: 16px; }
-  .contact__map iframe { min-height: 340px; }
 }
 
 /* Sağ kenar butonları — kenara sıfır, bitişik. Üzerine gelinende yazı, butonun soluna
@@ -1005,9 +980,6 @@ html { scroll-padding-top: calc(var(--header-h) + 24px); }
 .calc__p, .calc__p span { height: 100%; }
 .calc__p span { align-items: center; }
 /* Harita ile "Yol tarifi" kutusu arasında boşluk */
-.contact__map { gap: 10px; background: transparent; }
-.contact__map iframe { border-radius: var(--radius); }
-.contact__pin { border-radius: var(--radius); background: var(--white); }
 
 @media (max-width: 960px) {
   /* 1 — Slider: iki düğme yan yana, eşit genişlik */
@@ -1162,51 +1134,7 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 .drop--kurumsal .drop__link[aria-current] { background: var(--grey); }
 .nav__link[aria-current="page"] { color: var(--ink); }
 
-/* ---------- Makineler (Arda 2026-12-21): solda numaralı liste kutusu, sağda teknik kutu — metin + ölçülü endüstriyel görsel ---------- */
-.mk { padding-block: var(--sec); }
-.mk__wrap { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 12px; align-items: stretch; scroll-margin-top: calc(var(--header-h) + 40px); }
-.mk__list { display: flex; flex-direction: column; gap: 2px; padding: 8px; border-radius: var(--radius); background: var(--grey); }
-.mk__tab { display: grid; grid-template-columns: 34px minmax(0, 1fr) 16px; align-items: center; gap: 12px; padding: 14px 14px 14px 10px; border-radius: 4px; text-align: left; transition: background-color .25s var(--ease); }
-.mk__tab:hover { background: rgba(255, 255, 255, .6); }
-.mk__tab.is-on { background: var(--white); }
-.mk__no { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 4px; background: var(--white); font-size: 12px; font-weight: 500; letter-spacing: .04em; color: var(--muted); font-variant-numeric: tabular-nums; transition: background-color .25s var(--ease), color .25s var(--ease); }
-.mk__tab.is-on .mk__no { background: var(--lime); color: var(--white); }
-.mk__ad { display: grid; gap: 1px; font-size: 15.5px; font-weight: 500; letter-spacing: -.005em; line-height: 1.3; }
-.mk__ad small { font-size: 12.5px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
-.mk__ok { color: var(--muted); opacity: 0; transform: translateX(-4px); transition: opacity .25s var(--ease), transform .3s var(--ease); }
-.mk__tab.is-on .mk__ok, .mk__tab:hover .mk__ok { opacity: 1; transform: none; }
-.mk__tab.is-on .mk__ok { color: var(--lime); }
 
-.mk__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 8px; padding: 8px; border-radius: var(--radius); background: var(--grey); animation: step-in .5s var(--ease-out); }
-.mk__body { display: flex; flex-direction: column; padding: 28px 28px 26px; border-radius: 4px; background: var(--white); }
-.mk__count { font-size: 12px; font-weight: 500; letter-spacing: .1em; color: var(--lime-ink); font-variant-numeric: tabular-nums; }
-.mk__title { margin-top: 10px; font-size: clamp(26px, 2.2vw, 34px); font-weight: 500; letter-spacing: -.02em; line-height: 1.1; }
-.mk__desc { margin-top: 12px; font-size: 15px; color: var(--ink-2); }
-.mk__uses { display: grid; gap: 8px; margin-top: 20px; }
-.mk__uses li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px; align-items: start; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
-.mk__uses .ico { display: grid; place-items: center; width: 22px; height: 22px; padding: 4px; border-radius: 50%; background: var(--grey); color: var(--lime-ink); }
-.mk__ctas { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 26px; }
-.mk__media { position: relative; min-height: 380px; overflow: hidden; border-radius: 4px; background: #2b2b2b; }
-.mk__media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.mk__etiket { position: absolute; z-index: 1; left: 14px; top: 14px; padding: 6px 10px; border-radius: 4px; background: rgba(255, 255, 255, .92); font-size: 12px; font-weight: 500; letter-spacing: .02em; color: var(--ink); }
-/* Beyaz fonlu ürün fotoğrafı kalırsa: gri zemine karışır, kırpılmaz */
-.mk__panel--beyaz .mk__media { background: var(--white); }
-.mk__panel--beyaz .mk__media img { object-fit: contain; padding: 28px; }
-
-@media (max-width: 1100px) {
-  .mk__wrap { grid-template-columns: 1fr; }
-  .mk__list { flex-direction: row; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x mandatory; }
-  .mk__list::-webkit-scrollbar { display: none; }
-  .mk__tab { flex: 0 0 auto; grid-template-columns: 30px auto; scroll-snap-align: start; padding: 10px 14px 10px 8px; }
-  .mk__no { width: 30px; height: 30px; }
-  .mk__ok { display: none; }
-}
-@media (max-width: 760px) {
-  .mk__panel { grid-template-columns: 1fr; }
-  .mk__media { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
-  .mk__body { padding: 20px 18px; }
-  .mk__ctas .btn { flex: 1 1 auto; }
-}
 
 /* ---------- Çizgi yerine kutu (Arda 2026-12-21): bölüm içi ayraç çizgileri kaldırıldı, öğeler gri/beyaz kutularda ---------- */
 .scale__card:hover .scale__service, .scale__card:focus-visible .scale__service { max-height: 28px; }
@@ -1219,10 +1147,6 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 .qa__a { padding: 0 64px 22px 74px; }
 @media (max-width: 960px) { .qa summary { padding: 16px; gap: 12px; font-size: 16px; } .qa__no { width: 24px; } .qa__a { padding: 0 16px 18px 52px; } }
 /* İletişim: satırlar beyaz kutular (bölüm gri) */
-.contact__list { display: grid; gap: 8px; border-top: 0; }
-.contact__list li { border-bottom: 0; }
-.contact__row { padding: 14px 18px 14px 14px; border-radius: var(--radius); background: var(--white); transition: background-color .3s var(--ease); }
-.contact__ico { background: var(--grey); }
 /* Header kaydırılınca alt çizgi yerine yalnız gölge; mega/arama paneli üst çizgisiz */
 .site-header.is-scrolled .header-main { box-shadow: 0 12px 30px -24px rgba(17, 17, 19, .45); }
 .site-header.is-scrolled .mega, .site-header:not(.is-overlay) .mega, .site-header.is-scrolled .search-panel, .site-header:not(.is-overlay) .search-panel { border-top: 0; box-shadow: 0 30px 60px -30px rgba(10, 10, 10, .45); }
@@ -1406,9 +1330,6 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
   .hk__rakam { grid-template-columns: 1fr; }
 }
 /* Makine görseli: sabit 16:10 kutu (makine kırpılmasın, metin uzadıkça görsel büyümesin) */
-.mk__panel { align-items: start; }
-.mk__media { min-height: 0; aspect-ratio: 16 / 10; }
-.mk__body { align-self: stretch; }
 
 /* ==========================================================================
    SADELEŞTİRME (Arda 2026-12-21: "box yoğunluğunu çok düşür, site minimal olsun")
@@ -1422,21 +1343,6 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 .feats--izgara { gap: 32px; }
 @media (max-width: 960px) { .feats--izgara { gap: 22px 20px; } .feats--izgara .feats__item { padding: 0; } }
 
-/* Makineler: liste ve panel zeminsiz; seçili makine hafif gri zemin */
-.mk__wrap { gap: 48px; grid-template-columns: 280px minmax(0, 1fr); }
-.mk__list { padding: 0; background: none; gap: 2px; }
-.mk__tab:hover { background: var(--grey); }
-.mk__tab.is-on { background: var(--grey); }
-.mk__no { background: none; width: 28px; }
-.mk__tab.is-on .mk__no { background: none; color: var(--lime); }
-.mk__panel { padding: 0; gap: 40px; background: none; align-items: center; }
-.mk__body { padding: 0; background: none; }
-.mk__uses .ico { background: none; padding: 0; width: 16px; height: 16px; margin-top: 3px; }
-.mk__uses li { grid-template-columns: 16px minmax(0, 1fr); }
-.mk__media { border-radius: var(--radius); }
-@media (max-width: 1100px) { .mk__wrap { gap: 24px; } .mk__list { gap: 4px; } }
-@media (max-width: 760px) { .mk__panel { gap: 20px; } .mk__body { padding: 0; } }
-
 /* SSS: kutu yok; açık soru hafif gri zemin */
 .qa { background: none; }
 .qa[open] { background: var(--grey); }
@@ -1445,9 +1351,6 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 .faq__list { gap: 2px; }
 
 /* İletişim satırları: zeminsiz */
-.contact__list { gap: 4px; }
-.contact__row { padding: 12px 0; background: none; }
-.contact__ico { background: var(--white); }
 
 /* Footer alt şeridi ve mobil menü: zeminsiz */
 .footer-bottom { padding: 18px 0; background: none; border-radius: 0; margin-bottom: 0; }
@@ -1496,7 +1399,6 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
   .ref { gap: 44px; }
   .hk__rakam { gap: 16px; } .hk__rakam li { padding: 0; }
 }
-.mk__ctas { margin-top: 0; padding-top: 28px; }
 
 /* ==========================================================================
    MİNİMAL (Arda 2026-12-21: "iconlara gerek yok, butonlar ve başlıklar çok büyük olmasın")
@@ -1506,14 +1408,12 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 @media (max-width: 960px) { :root { --sec: 56px; } }
 
 /* Süs ikonları */
-.btn .ico, .btn__ico, .mk__uses .ico, .kr__nitelik .ico, .contact__ico, .contact__go, .footer-nap .ico,
+.btn .ico, .btn__ico, .kr__nitelik .ico, .footer-nap .ico,
 .mm1__link .ico, .drop__link .ico, .bkart__oku .ico, .yz__diger .ico, .yz__tum .ico,
-.galeri__btn .car__zoom, .car__zoom, .mobile-bar .ico, .mk__ok { display: none; }
+.galeri__btn .car__zoom, .car__zoom, .mobile-bar .ico { display: none; }
 .footer-nap a { gap: 0; }
-.mk__uses li, .kr__nitelik li { display: block; }
-.mk__uses li::before, .kr__nitelik li::before { content: "–"; margin-right: 8px; color: var(--muted); }
-.mk__tab { grid-template-columns: 26px minmax(0, 1fr); }
-.contact__row { gap: 0; }
+.kr__nitelik li { display: block; }
+.kr__nitelik li::before { content: "–"; margin-right: 8px; color: var(--muted); }
 .mobile-bar a { gap: 0; }
 .drop__link { padding-right: 14px; }
 
@@ -1527,12 +1427,9 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 .hero__lead { font-size: 15px; }
 .s-title { font-size: clamp(24px, 2vw, 32px); }
 .s-lead { font-size: 14.5px; }
-.mk__title { font-size: clamp(22px, 1.7vw, 26px); }
-.mk__ad { font-size: 14.5px; }
 .scale__title { font-size: 18px; }
 .scale__stats strong { font-size: clamp(26px, 2vw, 32px); }
 .qa summary { font-size: 15.5px; padding-block: 16px; }
-.contact__txt strong { font-size: 15.5px; }
 .ic-h2 { font-size: clamp(22px, 1.8vw, 28px); }
 .pbas__baslik { font-size: clamp(30px, 3vw, 42px); }
 .pbas__metin { font-size: 15.5px; }
@@ -1546,10 +1443,6 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
 @media (max-width: 960px) {
   .hero__title { font-size: clamp(28px, 8vw, 36px); }
   .s-title { font-size: clamp(22px, 6vw, 28px); }
-}
-@media (max-width: 1100px) {
-  .mk__wrap { grid-template-columns: 1fr; gap: 24px; }
-  .mk__tab { grid-template-columns: 22px auto; }
 }
 
 /* ==========================================================================
@@ -1582,3 +1475,56 @@ a.hero__tab:hover .hero__tab-bar { background: rgba(255, 255, 255, .7); }
   top: calc(100% + 8px); border-radius: var(--radius);
 }
 .mega__inner { max-width: none; }
+
+/* ==========================================================================
+   MAKİNELER (Efe 2026-12-24): yan yana paneller; üzerine gelinen genişler, mobilde dokunulan aşağı açılır (ana.js › data-paneller)
+   ========================================================================== */
+.mk { display: flex; gap: 8px; height: 500px; margin-top: 40px; scroll-margin-top: calc(var(--header-h) + 40px); }
+.mk__panel { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: var(--radius); background: #2b2b2b; color: #fff; transition: flex-grow .6s var(--ease-out); }
+.mk__panel.is-on { flex-grow: 8; }
+.mk__panel img { position: absolute; left: 50%; top: 0; width: auto; max-width: none; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; transform: translateX(-50%); }
+.mk__panel::after { content: ""; position: absolute; inset: 0; background: rgba(16, 16, 16, .5); transition: opacity .4s var(--ease); pointer-events: none; }
+.mk__panel.is-on::after { background: linear-gradient(0deg, rgba(12, 12, 12, .92), rgba(12, 12, 12, .82) 36%, transparent 66%); }
+.mk__ac { position: absolute; z-index: 2; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 24px; }
+.mk__ac span { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.mk__ac:focus-visible { outline-offset: -4px; }
+.mk__panel.is-on .mk__ac { visibility: hidden; }
+.mk__yazi { position: absolute; z-index: 3; inset-inline-start: 28px; bottom: 28px; width: min(560px, calc(100% - 56px)); visibility: hidden; opacity: 0; }
+.mk__panel.is-on .mk__yazi { visibility: visible; opacity: 1; transition: opacity .4s var(--ease) .3s; }
+.mk__yazi h3 { font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
+.mk__yazi p { margin-top: 6px; font-size: 15px; color: rgba(255, 255, 255, .85); }
+.mk__yazi .btn { margin-top: 18px; }
+@media (max-width: 960px) {
+  .mk { flex-direction: column; height: auto; margin-top: 28px; }
+  .mk__panel { flex: none; height: 64px; transition: height .5s var(--ease-out); }
+  .mk__panel.is-on { height: 400px; }
+  .mk__panel img { height: 240px; }
+  .mk__panel:not(.is-on) img { top: 50%; transform: translate(-50%, -50%); }
+  .mk__panel.is-on::after { background: linear-gradient(0deg, #151515 42%, transparent 62%); }
+  .mk__ac { align-items: center; justify-content: flex-start; padding: 0 20px; }
+  .mk__ac span { writing-mode: horizontal-tb; transform: none; }
+  .mk__yazi { inset-inline-start: 20px; bottom: 20px; width: calc(100% - 40px); }
+  .mk__yazi h3 { font-size: 22px; }
+  .mk__yazi p { font-size: 14.5px; }
+}
+
+/* ==========================================================================
+   İLETİŞİM (Efe 2026-12-24: "sade ve temiz"): kutu, harita ve ikon yok; başlık + düz bilgiler
+   ========================================================================== */
+.contact__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: 64px; align-items: start; }
+.contact__grid .s-title { margin-top: 0; }
+.contact__grid .btn { margin-top: 28px; }
+.contact__liste { display: grid; gap: 28px; margin: 0; }
+.contact__liste dt { font-size: 14px; color: var(--muted); }
+.contact__liste dd { margin: 4px 0 0; font-size: 17px; font-weight: 500; line-height: 1.5; overflow-wrap: anywhere; }
+.contact__liste a { transition: color .2s var(--ease); }
+.contact__liste a:hover { color: var(--lime); }
+@media (max-width: 960px) {
+  .contact__grid { grid-template-columns: 1fr; gap: 24px; }
+  .contact__grid .btn { margin: 22px 0 12px; }
+  .contact__liste { gap: 24px; }
+  .contact__liste dd { font-size: 16px; }
+}
+
+/* Arapça: telefon numarası soldan sağa okunur (rakam grupları ters dizilmesin) */
+[dir="rtl"] .contact__liste a, [dir="rtl"] .faq__more a, [dir="rtl"] .footer-nap a[href^="tel:"] span { direction: ltr; unicode-bidi: isolate; }

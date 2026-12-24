@@ -208,3 +208,5 @@
 - Site genişliği 1300px (--container).
 - Logo SVG: assets/logo/kirmaksan.svg (dişli koyu) ve kirmaksan-acik.svg (dişli beyaz, footer); kaynak: masaüstündeki kirmaksan-logo.svg. Eski PNG dosyaları duruyor (panelde kullanılıyor olabilir).
 - Ana sayfadan Referanslar bölümü kaldırıldı; referanslar yalnız /referanslar sayfasında.
+- (56) 2026-12-24 KARAR — Efe: Makineler "C olacak". Altı makine yan yana panel; masaüstünde üzerine gelinen, mobilde dokunulan genişler (ad, özet, Teklif Al → WhatsApp). #hizmet-<makine> bağlantıları o paneli açar. Eski numaralı liste düzeni ve sekme kodu silindi.
+- (57) 2026-12-24 KARAR — Efe: footer üstü iletişim "bir iletişim alanı gibi, sade ve temiz". Başlık "İletişim" (panel › Ana Sayfa › İletişim), solda başlık + Teklif Al, sağda telefon/WhatsApp/e-posta ve adresler; harita, kutu, ikon ve fotoğraf yok. Denenen altı düzen (form, harita kartı, tesis fotoğrafı, ürün seçici, yarım fotoğraf, iki harita) beğenilmedi, silindi.

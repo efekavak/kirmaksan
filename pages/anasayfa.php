@@ -1,6 +1,6 @@
 <?php
 /* Ana sayfa (Arda 2026-12-21): Çim Dünyası tasarım kimliği, Kırmaksan içeriği ve marka renkleri (beyaz · siyah · kırmızı).
-   Akış: hero videosu → hakkımızda → tesisler (ölçek şeridi) → makineler (sekmeler) → SSS → iletişim.
+   Akış: hero videosu → hakkımızda → tesisler (ölçek şeridi) → makineler (açılan paneller) → SSS → iletişim.
    Metinler panelden: content/<dil>/home.json, urunler.json, site.json. Referanslar yalnız kendi sayfasında (pages/referanslar.php). */
 $sayfa_baslik   = ic('home', 'seo.baslik') ?: null;
 $sayfa_aciklama = ic('home', 'seo.aciklama');
@@ -14,22 +14,16 @@ $tesisler  = URUN_GRUPLARI['tesisler'];
 $makineler = URUN_GRUPLARI['makineler'];
 $hk        = (array) ic('home', 'hakkimizda', []);
 
-/* Makine sekmeleri: menüdeki kısa bilgi + ürün içeriğinden özet, görsel ve öne çıkan özellikler */
-$sekmeler = [];
-foreach ($makineler['urunler'] as $i => $u) {
+/* Makine panelleri: ad ve görsel menüden, özet ürün içeriğinden */
+$paneller = [];
+foreach ($makineler['urunler'] as $u) {
     $key = basename($u['yol']);
     $ic  = URUN_ICERIK[$key] ?? [];
-    $sekmeler[] = [
-        'key' => $key, 'ad' => $u['ad'], 'ozellik' => $u['ozellik'], 'no' => sprintf('%02d', $i + 1),
+    $paneller[] = [
+        'key' => $key, 'ad' => $u['ad'],
         'metin' => ($ic['ozet'] ?? '') ?: $u['kisa'], 'gorsel' => urun_gorsel($key, ($ic['gorsel'] ?? '') ?: $u['gorsel'], 'makine'),
-        'beyaz' => !empty($ic['beyaz']) && !is_file(MK_ROOT . '/assets/img/makine/' . $key . '.webp'),
-        'maddeler' => array_slice(array_values(array_filter((array) ($ic['ozellikler'] ?? []), 'is_string')), 0, 4),
     ];
 }
-
-$fabrika  = ADRESLER[0] ?? ['ad' => 'Fabrika', 'metin' => SITE['fabrika']];
-$harita   = 'https://maps.google.com/maps?q=' . rawurlencode($fabrika['metin']) . '&z=14&hl=tr&output=embed';
-$yolTarif = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($fabrika['metin']);
 ?>
 
 <main id="icerik">
@@ -112,46 +106,21 @@ $yolTarif = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode
     </div>
   </section>
 
-  <?php /* ---------- Makineler: solda numaralı makine listesi, sağda teknik kutu — metin + ölçülü görsel (teknik ızgara zemin).
-     Beyaz fonlu ürün fotoğrafları kutunun gri zeminine karışır (multiply); menüden #hizmet-<makine> ile gelince o makine açılır. ---------- */ ?>
-  <section class="services mk" id="urunler" aria-labelledby="urunler-baslik">
+  <?php /* ---------- Makineler: yan yana paneller; üzerine gelinen (mobilde dokunulan) genişler.
+     Menüden #hizmet-<makine> ile gelince o makine açılır (ana.js › data-paneller). ---------- */ ?>
+  <section class="services" id="urunler" aria-labelledby="urunler-baslik">
     <div class="container">
-      <div class="sec-top">
-        <?= bolum_bas($makineler['baslik'], 'urunler-baslik', 'Hattı oluşturan makineleri kendi fabrikamızda üretiyoruz.') ?>
-        <a class="btn btn--green" href="#iletisim" data-reveal>Teklif Al<?= ico('ok', 16) ?></a>
-      </div>
-
-      <div class="mk__wrap" data-tabs data-reveal>
-        <div class="mk__list" role="tablist" aria-label="<?= e($makineler['ad']) ?>" aria-orientation="vertical">
-          <?php foreach ($sekmeler as $i => $s): ?>
-            <button class="mk__tab<?= $i === 0 ? ' is-on' : '' ?>" type="button" role="tab" id="tab-<?= e($s['key']) ?>" aria-controls="hizmet-<?= e($s['key']) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>"<?= $i === 0 ? '' : ' tabindex="-1"' ?> data-tab>
-              <span class="mk__no"><?= $s['no'] ?></span>
-              <span class="mk__ad"><?= e($s['ad']) ?><small><?= e($s['ozellik']) ?></small></span>
-              <span class="mk__ok"><?= ico('ok', 16) ?></span>
-            </button>
-          <?php endforeach; ?>
-        </div>
-
-        <?php foreach ($sekmeler as $i => $s): ?>
-          <article class="mk__panel<?= $s['beyaz'] ? ' mk__panel--beyaz' : '' ?>" role="tabpanel" id="hizmet-<?= e($s['key']) ?>" aria-labelledby="tab-<?= e($s['key']) ?>" data-tab-panel<?= $i === 0 ? '' : ' hidden' ?>>
-            <div class="mk__body">
-              <p class="mk__count"><?= $s['no'] ?> / <?= sprintf('%02d', count($sekmeler)) ?></p>
-              <h3 class="mk__title"><?= e($s['ad']) ?></h3>
-              <p class="mk__desc"><?= e($s['metin']) ?></p>
-              <?php if ($s['maddeler']): ?>
-                <ul class="mk__uses">
-                  <?php foreach ($s['maddeler'] as $m): ?><li><?= ico('tik', 14) ?><span><?= e($m) ?></span></li><?php endforeach; ?>
-                </ul>
-              <?php endif; ?>
-              <div class="mk__ctas">
-                <a class="btn btn--green" href="<?= e(wa_bag('Merhaba, ' . $s['ad'] . ' için teklif almak istiyorum.')) ?>" target="_blank" rel="noopener">Teklif iste<?= ico('ok', 16) ?></a>
-                <a class="btn btn--line" href="tel:<?= SITE['tel_href'] ?>"><?= ico('telefon', 16) ?><?= e(SITE['tel']) ?></a>
-              </div>
+      <?= bolum_bas($makineler['baslik'], 'urunler-baslik', 'Hattı oluşturan makineleri kendi fabrikamızda üretiyoruz.') ?>
+      <div class="mk" data-paneller data-reveal>
+        <?php foreach ($paneller as $i => $m): ?>
+          <article class="mk__panel<?= $i === 0 ? ' is-on' : '' ?>" id="hizmet-<?= e($m['key']) ?>">
+            <img src="<?= asset($m['gorsel']) ?>" alt="<?= e($m['ad']) ?>" width="1600" height="900" loading="lazy" decoding="async">
+            <button class="mk__ac" type="button" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>"><span><?= e($m['ad']) ?></span></button>
+            <div class="mk__yazi">
+              <h3><?= e($m['ad']) ?></h3>
+              <p><?= e($m['metin']) ?></p>
+              <a class="btn btn--green" href="<?= e(wa_bag('Merhaba, ' . $m['ad'] . ' için teklif almak istiyorum.')) ?>" target="_blank" rel="noopener">Teklif Al</a>
             </div>
-            <figure class="mk__media">
-              <span class="mk__etiket"><?= e($s['ozellik']) ?></span>
-              <img src="<?= asset($s['gorsel']) ?>" alt="<?= e($s['ad']) ?>" loading="lazy" decoding="async">
-            </figure>
           </article>
         <?php endforeach; ?>
       </div>
@@ -181,53 +150,23 @@ $yolTarif = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode
     <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($s) => ['@type' => 'Question', 'name' => $s['soru'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $s['cevap']]], SSS)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
   </section>
 
-  <?php /* ---------- İletişim ve konum ---------- */ ?>
+  <?php /* ---------- İletişim: solda başlık ve buton, sağda düz bilgiler ---------- */ ?>
   <section class="contact sec--grey" id="iletisim" aria-labelledby="iletisim-baslik">
     <div class="container contact__grid">
-      <div class="contact__info">
+      <div>
         <?= bolum_bas((string) ic('home', 'dunya.baslik'), 'iletisim-baslik', (string) ic('home', 'dunya.metin')) ?>
-
-        <ul class="contact__list" data-reveal>
-          <li>
-            <a class="contact__row" href="tel:<?= SITE['tel_href'] ?>">
-              <span class="contact__ico"><?= ico('telefon', 18) ?></span>
-              <span class="contact__txt"><small>Telefon</small><strong><?= e(SITE['tel']) ?></strong></span>
-              <span class="contact__go"><?= ico('ok-capraz', 16) ?></span>
-            </a>
-          </li>
-          <li>
-            <a class="contact__row" href="<?= e(wa_bag('Merhaba, teklif almak istiyorum.')) ?>" target="_blank" rel="noopener">
-              <span class="contact__ico"><?= ico('whatsapp', 18) ?></span>
-              <span class="contact__txt"><small>WhatsApp</small><strong><?= e(SITE['wa']) ?></strong></span>
-              <span class="contact__go"><?= ico('ok-capraz', 16) ?></span>
-            </a>
-          </li>
-          <li>
-            <a class="contact__row" href="mailto:<?= e(SITE['eposta']) ?>">
-              <span class="contact__ico"><?= ico('posta', 18) ?></span>
-              <span class="contact__txt"><small>E-posta</small><strong><?= e(SITE['eposta']) ?></strong></span>
-              <span class="contact__go"><?= ico('ok-capraz', 16) ?></span>
-            </a>
-          </li>
-          <?php foreach (ADRESLER as $a): ?>
-          <li>
-            <a class="contact__row" href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode($a['metin']) ?>" target="_blank" rel="noopener">
-              <span class="contact__ico"><?= ico('konum', 18) ?></span>
-              <span class="contact__txt"><small><?= e($a['ad']) ?></small><strong><?= e($a['metin']) ?></strong></span>
-              <span class="contact__go"><?= ico('ok-capraz', 16) ?></span>
-            </a>
-          </li>
-          <?php endforeach; ?>
-        </ul>
+        <a class="btn btn--green" href="<?= e(wa_bag('Merhaba, teklif almak istiyorum.')) ?>" target="_blank" rel="noopener" data-reveal>Teklif Al</a>
       </div>
-
-      <figure class="contact__map" data-reveal>
-        <iframe src="<?= e($harita) ?>" title="Kırmaksan fabrika konumu — Google Haritalar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <figcaption class="contact__pin">
-          <span><strong><?= e(SITE['ad']) ?></strong><?= e(SITE['fabrika']) ?></span>
-          <a class="btn btn--green btn--sm" href="<?= e($yolTarif) ?>" target="_blank" rel="noopener">Yol tarifi<?= ico('ok', 14) ?></a>
-        </figcaption>
-      </figure>
+      <dl class="contact__liste" data-reveal>
+        <div><dt>Telefon</dt><dd><a href="tel:<?= SITE['tel_href'] ?>"><?= e(SITE['tel']) ?></a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="<?= e(wa_bag('Merhaba, teklif almak istiyorum.')) ?>" target="_blank" rel="noopener"><?= e(SITE['wa']) ?></a></dd></div>
+        <div><dt>E-posta</dt><dd><a href="mailto:<?= e(SITE['eposta']) ?>"><?= e(SITE['eposta']) ?></a></dd></div>
+      </dl>
+      <dl class="contact__liste" data-reveal>
+        <?php foreach (ADRESLER as $a): ?>
+          <div><dt><?= e($a['ad']) ?></dt><dd><a href="https://www.google.com/maps/search/?api=1&query=<?= rawurlencode($a['metin']) ?>" target="_blank" rel="noopener"><?= e($a['metin']) ?></a></dd></div>
+        <?php endforeach; ?>
+      </dl>
     </div>
   </section>
 

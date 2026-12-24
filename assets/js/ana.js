@@ -393,48 +393,27 @@
   }
   onScroll();
 
-  /* ---------- Hizmetler: sekmeler (menüden #hizmet-... ile gelince o sekme açılır) ---------- */
-  const tabsBox = $('[data-tabs]');
-  if (tabsBox) {
-    const tabs = $$('[data-tab]', tabsBox);
-    const panels = $$('[data-tab-panel]', tabsBox);
-    const ink = $('[data-tabs-ink]', tabsBox);
-    const moveInk = () => {
-      const t = tabs.find((x) => x.classList.contains('is-on'));
-      if (!ink || !t) return;
-      ink.style.width = `${t.offsetWidth}px`;
-      ink.style.transform = `translateX(${t.offsetLeft}px)`;
-    };
-    const act = (i, focus) => {
-      tabs.forEach((t, k) => {
-        const on = k === i;
-        t.classList.toggle('is-on', on);
-        t.setAttribute('aria-selected', on);
-        t.tabIndex = on ? 0 : -1;
+  /* ---------- Makineler: açılan paneller (menüden #hizmet-... ile gelince o panel açılır) ---------- */
+  const panelBox = $('[data-paneller]');
+  if (panelBox) {
+    const panels = $$('.mk__panel', panelBox);
+    const hover = window.matchMedia('(hover: hover) and (min-width: 961px)');
+    const act = (p) => panels.forEach((x) => {
+      x.classList.toggle('is-on', x === p);
+      $('.mk__ac', x).setAttribute('aria-expanded', x === p);
+    });
+    panels.forEach((p) => {
+      $('.mk__ac', p).addEventListener('click', (e) => {
+        act(p);
+        if (e.detail === 0) $('.btn', p).focus();   // klavyeyle açınca odak kaybolmasın
       });
-      panels.forEach((p, k) => { p.hidden = k !== i; });
-      if (focus) tabs[i].focus();
-      const list = tabs[i].parentElement;
-      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: tabs[i].offsetLeft - (list.clientWidth - tabs[i].offsetWidth) / 2, behavior: 'smooth' });
-      moveInk();
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => act(i));
-      t.addEventListener('keydown', (e) => {
-        const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
-        if (d) { e.preventDefault(); act((i + d + tabs.length) % tabs.length, true); }
-        if (e.key === 'Home') { e.preventDefault(); act(0, true); }
-        if (e.key === 'End') { e.preventDefault(); act(tabs.length - 1, true); }
-      });
+      p.addEventListener('mouseenter', () => { if (hover.matches) act(p); });
     });
     const fromHash = () => {
-      const k = panels.findIndex((p) => `#${p.id}` === location.hash);
-      if (k > -1) { act(k); tabsBox.scrollIntoView({ block: 'start' }); }
+      const p = panels.find((x) => `#${x.id}` === location.hash);
+      if (p) { act(p); panelBox.scrollIntoView({ block: 'start' }); }
     };
     window.addEventListener('hashchange', fromHash);
-    window.addEventListener('resize', moveInk);
-    if (document.fonts) document.fonts.ready.then(moveInk);
-    moveInk();
     fromHash();
   }
 
