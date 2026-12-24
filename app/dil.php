@@ -1,13 +1,14 @@
 <?php
 declare(strict_types=1);
 
-/* Çok dil (Efe 2026-12-17): TR kök, AR /ar/…, GR /gr/… (adresler Türkçe kalır).
+/* Çok dil (Efe 2026-12-17): TR kök, EN /en/…, AR /ar/…, GR /gr/… (adresler Türkçe kalır).
    Şablonlara dokunmadan çeviri: sayfa TR üretilir, çıktıdaki her metin parçası ve alt/aria-label/title/placeholder/content
    değeri app/dil/<dil>.json sözlüğünde birebir aranır, bulunursa değiştirilir; bulunmazsa Türkçe kalır.
    Sözlük anahtarları: araclar dışında, scratchpad'deki çıkarma betiğiyle TR sayfalardan toplanır. */
 
 const DIL_AYAR = [
     'tr' => ['onek' => '',   'lang' => 'tr', 'dir' => 'ltr', 'og' => 'tr_TR'],
+    'en' => ['onek' => 'en', 'lang' => 'en', 'dir' => 'ltr', 'og' => 'en_GB'],
     'ar' => ['onek' => 'ar', 'lang' => 'ar', 'dir' => 'rtl', 'og' => 'ar_AR'],
     'gr' => ['onek' => 'gr', 'lang' => 'el', 'dir' => 'ltr', 'og' => 'el_GR'],
 ];
@@ -16,7 +17,7 @@ const DIL_AYAR = [
 function dil_baslat(string $slug): string
 {
     $dil = 'tr';
-    if (preg_match('#^(ar|gr)(?:/(.*))?$#', $slug, $m)) {
+    if (preg_match('#^(en|ar|gr)(?:/(.*))?$#', $slug, $m)) {
         $dil = $m[1];
         $slug = $m[2] ?? '';
     }

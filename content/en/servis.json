@@ -1,0 +1,80 @@
+{
+  "sayfa": {
+    "baslik": "Service",
+    "metin": "We take care of the maintenance, repair and spare parts of the lines we install, all season long.",
+    "_tr": {
+      "baslik": "30691eb11389",
+      "metin": "a5ea5b133c2c"
+    }
+  },
+  "hizmetler": {
+    "baslik": "Our Services",
+    "gorsel_alt": "Service work on an olive oil line",
+    "liste": [
+      {
+        "ad": "Repair",
+        "metin": "We repair faults in the working parts on site.",
+        "_tr": {
+          "ad": "ad4dafe7f1cf",
+          "metin": "3dc343574cee"
+        }
+      },
+      {
+        "ad": "Maintenance",
+        "metin": "Timely maintenance prevents the problems that lead to constant repairs.",
+        "_tr": {
+          "ad": "d7174e60e591",
+          "metin": "35da24c11131"
+        }
+      },
+      {
+        "ad": "Overhaul",
+        "metin": "We restore parts that are close to failure to their original condition.",
+        "_tr": {
+          "ad": "bf9a2f6d4f80",
+          "metin": "53a93e416d1d"
+        }
+      },
+      {
+        "ad": "Spare Parts",
+        "metin": "We use original spare parts in all the products we install.",
+        "_tr": {
+          "ad": "4a971e36bb28",
+          "metin": "8b993bcc8cf5"
+        }
+      }
+    ],
+    "_tr": {
+      "baslik": "332a4f01de83",
+      "gorsel_alt": "21c34dc0d645"
+    }
+  },
+  "muhendislik": {
+    "baslik": "Engineering Services",
+    "paragraflar": [
+      "Architectural drawings for food industry buildings are prepared in-house by our experienced architects and engineers. We also handle the permit procedures.",
+      "We are here for your food processing and machinery needs, above all for olive production and processing plants."
+    ],
+    "kapsam": [
+      "Installation",
+      "Staff Assignment",
+      "Training",
+      "Corrective Maintenance",
+      "Preventive Maintenance",
+      "Spare Parts"
+    ],
+    "_tr": {
+      "baslik": "90dba71ffc29",
+      "paragraflar": "9642f3721f1c",
+      "kapsam": "8468aa1e59a6"
+    }
+  },
+  "seo": {
+    "baslik": "Olive Oil Machinery Service, Maintenance and Spare Parts",
+    "aciklama": "Service for olive oil mill machinery: repair, maintenance, overhaul and original spare parts. Installation, training and engineering services all season long.",
+    "_tr": {
+      "baslik": "42ee730f79fa",
+      "aciklama": "e03812566e40"
+    }
+  }
+}

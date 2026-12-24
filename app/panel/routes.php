@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 /**
  * Sitenin sayfaları (panel için: bağlantı seçimi, SEO, site haritası, "adres canlı mı").
- * Asıl yönlendirici kökteki index.php. Adresler üç dilde aynıdır (AR /ar/…, GR /gr/… öneki alır), bu yüzden yalnız TR listelenir.
+ * Asıl yönlendirici kökteki index.php. Adresler dört dilde aynıdır (EN /en/…, AR /ar/…, GR /gr/… öneki alır), bu yüzden yalnız TR listelenir.
  * Ürün adresleri urunler.json'dan (yayında olmayan ürünün adresi yok). Anahtar: başta / olmadan yol; '' ana sayfa.
  */
 $urunler = [];

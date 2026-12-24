@@ -5,7 +5,7 @@ declare(strict_types=1);
 $kokDizin = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/')), '/');
 define('BASE_PATH', $kokDizin === '/' ? '' : $kokDizin);
 
-/* Sayfa adresi; AR/GR'de dil öneki eklenir (app/dil.php). */
+/* Sayfa adresi; EN/AR/GR'de dil öneki eklenir (app/dil.php). */
 function url(string $yol = ''): string
 {
     $onek = defined('DIL') ? DIL_AYAR[DIL]['onek'] : '';

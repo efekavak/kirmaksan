@@ -1,0 +1,44 @@
+{
+  "sayfa": {
+    "baslik": "References",
+    "metin": "Photos from the olive oil mills where we have installed lines and supplied machinery.",
+    "_tr": {
+      "baslik": "06c8b00c90e6",
+      "metin": "edfac221e3c0"
+    }
+  },
+  "referanslar": [
+    {
+      "ad": "Alemizade Olive Oil Mill",
+      "_tr": {
+        "ad": "c6634be053f4"
+      }
+    },
+    {
+      "ad": "Anbarlıoğlu Olive Oil Mill",
+      "_tr": {
+        "ad": "620acfe87d76"
+      }
+    },
+    {
+      "ad": "Havran Tariş Olive Oil Mill",
+      "_tr": {
+        "ad": "92a9e7663338"
+      }
+    },
+    {
+      "ad": "Alemizade Pomace Hopper",
+      "_tr": {
+        "ad": "c087102dabbb"
+      }
+    }
+  ],
+  "seo": {
+    "baslik": "References: Olive Oil Mills We Have Installed",
+    "aciklama": "Kırmaksan references: olive oil mills where we have installed lines and supplied machinery, with photos from the Alemizade, Anbarlıoğlu and Havran Tariş plants.",
+    "_tr": {
+      "baslik": "6fd530eefe9b",
+      "aciklama": "66f0949ac4ad"
+    }
+  }
+}

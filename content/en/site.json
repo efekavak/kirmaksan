@@ -1,0 +1,57 @@
+{
+  "ad": "Kırmaksan",
+  "unvan": "İKMS Makine İmalat İthalat İhracat San. Tic. Ltd. Şti.",
+  "adresler": [
+    {
+      "ad": "Factory",
+      "metin": "Gaziosmanpaşa OSB Mah. Haddeciler OSB/1. Sk. No: 12 İç Kapı B, Altıeylül / Balıkesir",
+      "_tr": {
+        "ad": "89e4198168f2",
+        "metin": "3cf5c4780a5b"
+      }
+    },
+    {
+      "ad": "Office",
+      "metin": "Gazicelal Mah. Akçay Cad. Körfez İşhanı No: 54/39, Edremit / Balıkesir",
+      "_tr": {
+        "ad": "c39faef5dd0a",
+        "metin": "0b28bf147840"
+      }
+    }
+  ],
+  "footer": {
+    "kapanis_baslik": "Let's Plan Your Line Together",
+    "kapanis_metin": "Tell us about your capacity and your space, and we'll design the right line together.",
+    "marka_metin": "Olive oil mill machinery, plant installation and service. In Edremit, Balıkesir since 2012.",
+    "_tr": {
+      "kapanis_baslik": "bffa1cfc268d",
+      "kapanis_metin": "d039e603b727",
+      "marka_metin": "34749c1b0171"
+    }
+  },
+  "seo": {
+    "baslik": "Kırmaksan | Olive Oil Mill Machinery and Plant Installation",
+    "aciklama": "From boutique plants to 400 tonnes/day olive oil mills: decanters, separators, malaxers, installation and service. In Edremit, Balıkesir since 2012.",
+    "_tr": {
+      "baslik": "6edb9c842793",
+      "aciklama": "93108043b233"
+    }
+  },
+  "olcum": {
+    "cerez": {
+      "metin": "We use cookies to measure visitor statistics and improve our website.",
+      "kabul": "Accept",
+      "ret": "Decline",
+      "tercih": "Cookie preferences",
+      "_tr": {
+        "metin": "f42894e8ca38",
+        "kabul": "b4e5e540731e",
+        "ret": "08b2e3e3ed4f",
+        "tercih": "01352101da28"
+      }
+    }
+  },
+  "_tr": {
+    "unvan": "09f83985bf5c"
+  }
+}

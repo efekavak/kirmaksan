@@ -2,7 +2,7 @@
 /**
  * SEO › Ölçüm ve doğrulama — content/<dil>/site.json › olcum (2026-12-17, Efe: "vufitmutfakta aynı yapıyı istiyorum").
  * Search Console ve Meta doğrulama etiketleri; Google Analytics, Tag Manager, Meta Pixel ve Clarity kimlikleri; çerez onay bandı
- * (üç dilde); sayfaya eklenen kod. Ölçüm kimliği girilmedikçe sitede ne kod ne bant basılır; kodlar Consent Mode v2 ile "izinsiz"
+ * (dört dilde); sayfaya eklenen kod. Ölçüm kimliği girilmedikçe sitede ne kod ne bant basılır; kodlar Consent Mode v2 ile "izinsiz"
  * başlar, Clarity yalnız onaydan sonra yüklenir (includes/head.php, includes/footer.php, app/veri.php › olcum_kodlari()).
  * Her servis kendi ekranında açılır: admin/sayfalar/seo.php bölümü ve alanları süzer. $arg['bolum']: dogrulama | olcum | cerez | ozel-kod.
  */
@@ -56,7 +56,7 @@ $sema = [
         'ozel-kod' => [
             'baslik'  => 'Sayfaya eklenen kod (HTML)',
             'ikon'    => 'fi-edit',
-            'nerede'  => 'Yukarıdaki alanlara sığmayan bir şey için: chat/canlı destek, randevu widget’ı, reklam kodu. Yapıştırdığınız kod SİTENİN HER SAYFASINDA (üç dilde) olduğu gibi çalışır; kaynağına güvenmediğiniz kodu eklemeyin, ekledikten sonra siteyi bir kez kontrol edin.',
+            'nerede'  => 'Yukarıdaki alanlara sığmayan bir şey için: chat/canlı destek, randevu widget’ı, reklam kodu. Yapıştırdığınız kod SİTENİN HER SAYFASINDA (dört dilde) olduğu gibi çalışır; kaynağına güvenmediğiniz kodu eklemeyin, ekledikten sonra siteyi bir kez kontrol edin.',
             'acik'    => true,
             'alanlar' => [
                 ['yol' => 'olcum.kod.head', 'tip' => 'uzun', 'ortak' => true, 'etiket' => '<head> içine (sayfa yüklenirken)', 'satir' => 5, 'max' => 8000,

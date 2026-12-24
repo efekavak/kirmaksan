@@ -19,10 +19,10 @@ if (str_ends_with(strtolower($scriptDir), '/admin')) {
 }
 define('BASE_PATH', $scriptDir === '/' ? '' : $scriptDir);
 
-// Site üç dilli (TR kök, AR /ar/, GR /gr/). Çeviri alan başına: her metin alanının üstünde TR · AR · GR seçimi (alanlar.php).
-define('MK_LANGS', ['tr', 'ar', 'gr']);
-const MK_DIL_ADLARI = ['tr' => 'TR', 'ar' => 'AR', 'gr' => 'GR'];
-const MK_DIL_UZUN   = ['tr' => 'Türkçe', 'ar' => 'Arapça', 'gr' => 'Yunanca'];
+// Site dört dilli (TR kök, EN /en/, AR /ar/, GR /gr/). Çeviri alan başına: her metin alanının üstünde TR · EN · AR · GR seçimi (alanlar.php).
+define('MK_LANGS', ['tr', 'en', 'ar', 'gr']);
+const MK_DIL_ADLARI = ['tr' => 'TR', 'en' => 'EN', 'ar' => 'AR', 'gr' => 'GR'];
+const MK_DIL_UZUN   = ['tr' => 'Türkçe', 'en' => 'İngilizce', 'ar' => 'Arapça', 'gr' => 'Yunanca'];
 define('MK_DEFAULT_LANG', 'tr');
 
 // Kanonik alan adı — canlıya alınırken tek yerden değişir.

@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /* Sitenin içeriği content/<dil>/*.json dosyalarında; panel (admin/) bu dosyalara yazar.
-   TR asıl dosyadır. AR/GR dosyaları yalnız çevrilmiş metinleri taşır: boş ya da eksik alan TR'den gelir.
+   TR asıl dosyadır. EN/AR/GR dosyaları yalnız çevrilmiş metinleri taşır: boş ya da eksik alan TR'den gelir.
    Şablonlar eski sabit adlarını (SITE, HERO, URUN_GRUPLARI …) kullanmaya devam eder; değerleri burada dosyalardan kurulur.
    Önce app/dil.php yüklenip dil_baslat() çağrılmış olmalı (DIL). */
 
@@ -129,9 +129,10 @@ const MENU = [
     ['ad' => 'İletişim',    'yol' => 'iletisim',    'tur' => 'link'],
 ];
 
-/* Dil seçici: TR, AR, GR (çeviri altyapısı app/dil.php). */
+/* Dil seçici: TR, EN, AR, GR (çeviri altyapısı app/dil.php). */
 const DILLER = [
     ['kod' => 'TR', 'ad' => 'Türkçe',   'lang' => 'tr', 'dil' => 'tr'],
+    ['kod' => 'EN', 'ad' => 'English',  'lang' => 'en', 'dil' => 'en'],
     ['kod' => 'AR', 'ad' => 'العربية',  'lang' => 'ar', 'dil' => 'ar'],
     ['kod' => 'GR', 'ad' => 'Ελληνικά', 'lang' => 'el', 'dil' => 'gr'],
 ];

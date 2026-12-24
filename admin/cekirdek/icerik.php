@@ -327,7 +327,7 @@ function sayfa_secenekleri(): array
 function adres_kullanimda(string $slug, string $kapsam = ''): bool
 {
     $dolu = array_map('strval', array_keys((require MK_ROOT . '/app/panel/routes.php')['tr']));
-    $dolu = array_merge($dolu, ['ar', 'gr', 'admin', 'assets', 'content', 'storage', 'app', 'sitemap.xml', 'robots.txt']);
+    $dolu = array_merge($dolu, ['en', 'ar', 'gr', 'admin', 'assets', 'content', 'storage', 'app', 'sitemap.xml', 'robots.txt']);
     $tam  = trim($kapsam . '/' . $slug, '/');
     if ($kapsam === 'urunler') {   // taslak ürünlerin adresleri de dolu sayılır
         foreach (icerik_oku('urunler')['urunler'] ?? [] as $u) {
@@ -337,12 +337,12 @@ function adres_kullanimda(string $slug, string $kapsam = ''): bool
     return in_array($tam, $dolu, true);
 }
 
-/* ── Çeviri (AR, GR) ───────────────────────────────────────────────────
-   TR asıl kayıttır; AR/GR dosyaları yalnız çevrilen metin yapraklarını taşır (eksik/boş alan sitede TR görünür,
+/* ── Çeviri (EN, AR, GR) ───────────────────────────────────────────────────
+   TR asıl kayıttır; EN/AR/GR dosyaları yalnız çevrilen metin yapraklarını taşır (eksik/boş alan sitede TR görünür,
    app/veri.php › ceviri_bindir). Listeler TR ile aynı sıradadır. Her çevrilmiş alanın, çevrildiği andaki TR metninin
    kısa özeti kapsayan nesnenin `_tr` haritasında durur: TR metni sonradan değişirse çeviri "güncel değil" sayılır. */
 
-const CEVIRI_DILLERI = ['ar', 'gr'];
+const CEVIRI_DILLERI = ['en', 'ar', 'gr'];
 
 /** Çeviri dosyasında yalnız sayı anahtarlı dizileri sıralı listeye çevirir; aradaki boş sıralar [] olur (TR ile hizalı kalsın). */
 function ceviri_listele(mixed $v): mixed

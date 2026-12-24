@@ -178,7 +178,7 @@ function alan_ciz(array $a, array $veri, string $onek, array $bag): void
                     if ($tip === 'paragraflar') {
                         $c = $c === null ? '' : paragraf_html($c);
                     }
-                    echo '<div class="pf__dil" data-dil-kutu="' . $dil . '" lang="' . ($dil === 'gr' ? 'el' : 'ar') . '"' . ($dil === 'ar' ? ' dir="rtl"' : '') . ' hidden>'
+                    echo '<div class="pf__dil" data-dil-kutu="' . $dil . '" lang="' . ($dil === 'gr' ? 'el' : $dil) . '"' . ($dil === 'ar' ? ' dir="rtl"' : '') . ' hidden>'
                         . ceviri_notu_html($tip, $deger, $c, yol_al($bag['dv'][$dil] ?? [], ceviri_iz_yolu($yol)))
                         . metin_girdisi(array_diff_key($a, ['yer_tutucu' => true]) + ['etiket_ek' => ' (' . MK_DIL_UZUN[$dil] . ')'], $id . '-' . $dil, alan_adi($onek, ceviri_form_yolu($yol, $dil)), $c, '')
                         . '</div>';
@@ -567,7 +567,7 @@ function madde_satiri_ciz(string $onek, string $k, string $deger, array $a, ?arr
         <?php foreach ($ceviri as $dil => $c): ?>
           <span class="pf__dil" data-dil-kutu="<?= $dil ?>" hidden>
             <?php if ($deger !== ''): ?><span class="pdil__kaynak" dir="ltr" lang="tr"><?= e($deger) ?></span><?php endif; ?>
-            <?= madde_girdisi($a, $onek . '[v__' . $dil . ']', $c, ($a['oge'] ?? 'Madde') . ' (' . MK_DIL_UZUN[$dil] . ')', ' lang="' . ($dil === 'gr' ? 'el' : 'ar') . '"' . ($dil === 'ar' ? ' dir="rtl"' : '')) ?>
+            <?= madde_girdisi($a, $onek . '[v__' . $dil . ']', $c, ($a['oge'] ?? 'Madde') . ' (' . MK_DIL_UZUN[$dil] . ')', ' lang="' . ($dil === 'gr' ? 'el' : $dil) . '"' . ($dil === 'ar' ? ' dir="rtl"' : '')) ?>
           </span>
         <?php endforeach; ?>
       <?php endif; ?>
@@ -622,7 +622,7 @@ function gorsel_ciz(array $a, array $veri, string $onek, string $ad, string $id,
           <?php foreach ($altCevrilir ? CEVIRI_DILLERI : [] as $dil): $c = (string) yol_al($bag['dv'][$dil] ?? [], $a['alt'], ''); ?>
             <div class="pf__dil" data-dil-kutu="<?= $dil ?>" hidden>
               <?= ceviri_notu_html('metin', $altVal, $c, yol_al($bag['dv'][$dil] ?? [], ceviri_iz_yolu($a['alt']))) ?>
-              <input type="text" class="pf__girdi" name="<?= e(alan_adi($onek, ceviri_form_yolu($a['alt'], $dil))) ?>" value="<?= e($c) ?>" lang="<?= $dil === 'gr' ? 'el' : 'ar' ?>"<?= $dil === 'ar' ? ' dir="rtl"' : '' ?> aria-label="<?= e('Görsel açıklaması (' . MK_DIL_UZUN[$dil] . ')') ?>">
+              <input type="text" class="pf__girdi" name="<?= e(alan_adi($onek, ceviri_form_yolu($a['alt'], $dil))) ?>" value="<?= e($c) ?>" lang="<?= $dil === 'gr' ? 'el' : $dil ?>"<?= $dil === 'ar' ? ' dir="rtl"' : '' ?> aria-label="<?= e('Görsel açıklaması (' . MK_DIL_UZUN[$dil] . ')') ?>">
             </div>
           <?php endforeach; ?>
           </div>

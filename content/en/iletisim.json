@@ -1,0 +1,28 @@
+{
+  "sayfa": {
+    "baslik": "Contact",
+    "metin": "To find out more about our products and services, fill in the form, call or write to us.",
+    "_tr": {
+      "baslik": "6cdb7124d4f3",
+      "metin": "031eedbc75a3"
+    }
+  },
+  "form": {
+    "baslik": "Write to Us",
+    "tamam_baslik": "We Have Received Your Message",
+    "tamam_metin": "We will get back to you as soon as possible.",
+    "_tr": {
+      "baslik": "b70d2a67a1f7",
+      "tamam_baslik": "735327daa01b",
+      "tamam_metin": "f42b9fcb6cdb"
+    }
+  },
+  "seo": {
+    "baslik": "Contact: Phone, WhatsApp and Addresses",
+    "aciklama": "Kırmaksan contact details: phone, WhatsApp, e-mail, and the addresses of our Balıkesir factory and Edremit office. Fill in the form for a quote or information.",
+    "_tr": {
+      "baslik": "6d58e05df3a3",
+      "aciklama": "295a2a9fd6d9"
+    }
+  }
+}

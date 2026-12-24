@@ -1,0 +1,855 @@
+{
+  "sayfa": {
+    "baslik": "Products",
+    "metin": "Olive oil lines from boutique plants to 400 tonnes/day mills, and the machines that make up the line.",
+    "_tr": {
+      "baslik": "a51fbcd86af6",
+      "metin": "0ab0d15a950f"
+    }
+  },
+  "gruplar": [
+    {
+      "ad": "Olive oil plants",
+      "baslik": "Olive Oil Plants",
+      "diger": "Other Olive Oil Plants",
+      "_tr": {
+        "ad": "bc7d0f420e6f",
+        "baslik": "4a68df1cf626",
+        "diger": "80dd545a408a"
+      }
+    },
+    {
+      "ad": "Machines",
+      "baslik": "Machines",
+      "diger": "Other Machines",
+      "_tr": {
+        "ad": "73bfbc6ec991",
+        "baslik": "73bfbc6ec991",
+        "diger": "86217ca5609a"
+      }
+    }
+  ],
+  "urunler": [
+    {
+      "ad": "Boutique Plants",
+      "ozellik": "50 – 850 kg/hour",
+      "kisa": "Compact, low-maintenance lines for small producers.",
+      "hakkinda": "About Boutique Plants",
+      "ozet": "Compact olive oil lines for small producers, processing from 50 kg to 850 kg of olives per hour.",
+      "giris": [
+        "Boutique olive oil machinery is a combination of technologically advanced machines working in coordination and at full efficiency. Our lines are efficient, cost little to maintain and consist of products we developed for olive oil extraction.",
+        "Alongside the machines, our specialist teams provide after-sales maintenance, technical support and spare parts."
+      ],
+      "modeller": [
+        {
+          "ad": "50 kg/hour",
+          "ozellik": "1.2 tonnes per day",
+          "metin": "Processes 50 kg of olives per hour, or 1.2 tonnes per day.",
+          "_tr": {
+            "ad": "a7d764c52b04",
+            "ozellik": "46fad8f5641d",
+            "metin": "7c57fc0b84bc"
+          }
+        },
+        {
+          "ad": "100 kg/hour",
+          "ozellik": "2.4 tonnes per day",
+          "metin": "Processes 100 kg of olives per hour, or 2.4 tonnes per day.",
+          "_tr": {
+            "ad": "b73f4fe8a84b",
+            "ozellik": "f97df4044960",
+            "metin": "cd7f49268aef"
+          }
+        },
+        {
+          "ad": "250 kg/hour",
+          "ozellik": "6 tonnes per day",
+          "metin": "Processes 250 kg of olives per hour, or 6 tonnes per day.",
+          "_tr": {
+            "ad": "d0688ff4cb20",
+            "ozellik": "574f77ac1d56",
+            "metin": "f73485614f7f"
+          }
+        },
+        {
+          "ad": "500 kg/hour",
+          "ozellik": "12 tonnes per day",
+          "metin": "Processes 500 kg of olives per hour, or 12 tonnes per day. Runs with an Adramis 10 decanter and a 2×350 kg malaxer.",
+          "_tr": {
+            "ad": "83a71792966e",
+            "ozellik": "84805c6335ae",
+            "metin": "80e1444e94ad"
+          }
+        },
+        {
+          "ad": "850 kg/hour",
+          "ozellik": "20 tonnes per day",
+          "metin": "Processes 850 kg of olives per hour, or 20 tonnes per day. Runs with an Adramis 10 decanter and a 3×350 kg malaxer.",
+          "_tr": {
+            "ad": "a646e58e742b",
+            "ozellik": "9b89caa42a1a",
+            "metin": "ba30a2125369"
+          }
+        }
+      ],
+      "detay": [
+        {
+          "baslik": "How Does the Line Work?",
+          "paragraflar": [
+            "The olive conveyor separates the olives from their leaves and sends them to the washing section. It consists of a hopper, a frame and a leaf removal fan, all in stainless steel. In the washing machine, foreign matter such as sand and soil is removed from the olives.",
+            "The crusher elevator carries the washed olives to the crusher, which breaks them down into a paste. The paste is kneaded for a set time in the malaxer's independent tanks until the oil is released.",
+            "The paste from the malaxer is pumped into the decanter, where high centrifugal force separates the oil, water and pomace. The oil passes through the vibrating screen into the settling tank, while the pomace is carried to the storage area by the pomace screw conveyor."
+          ],
+          "_tr": {
+            "baslik": "d2d747a35e93",
+            "paragraflar": "5a541e2660e4"
+          }
+        }
+      ],
+      "parcalar": [
+        {
+          "ad": "Adramis 10 Decanter",
+          "_tr": {
+            "ad": "2c685244d5bf"
+          }
+        },
+        {
+          "ad": "Vibrating Screen",
+          "_tr": {
+            "ad": "c65ea3684266"
+          }
+        },
+        {
+          "ad": "2×350 kg Malaxer",
+          "_tr": {
+            "ad": "75a112e5109c"
+          }
+        },
+        {
+          "ad": "Crusher",
+          "_tr": {
+            "ad": "df279af5fff0"
+          }
+        },
+        {
+          "ad": "Crusher Elevator",
+          "_tr": {
+            "ad": "68e0595c5485"
+          }
+        },
+        {
+          "ad": "Olive Washing",
+          "_tr": {
+            "ad": "7b5682cc72cd"
+          }
+        },
+        {
+          "ad": "Olive Hopper, Conveyor Belt, Aspirator",
+          "_tr": {
+            "ad": "345d6a8e1d3d"
+          }
+        }
+      ],
+      "tablolar": [
+        {
+          "ad": "Power and weight data for the 500 kg/hour line",
+          "_tr": {
+            "ad": "46e097ca53c1"
+          }
+        }
+      ],
+      "seo": {
+        "baslik": "Boutique Plants: 50–850 kg/hour Olive Oil Lines",
+        "aciklama": "Boutique plant lines processing 50 kg to 850 kg of olives per hour: compact, low-maintenance olive oil machinery for small producers.",
+        "_tr": {
+          "baslik": "a73dec03b46d",
+          "aciklama": "89e08c6b9a7c"
+        }
+      },
+      "_tr": {
+        "ad": "3bb93623f2f1",
+        "ozellik": "b86ecd455f3a",
+        "kisa": "498cb78e972a",
+        "hakkinda": "6b98e024af95",
+        "ozet": "4f61004a4042",
+        "giris": "cac8a18239c6"
+      }
+    },
+    {
+      "ad": "Medium-Scale Plants",
+      "ozellik": "40 – 120 tonnes/day",
+      "kisa": "A line of decanter, separator and malaxer working in sync.",
+      "hakkinda": "About Medium-Scale Plants",
+      "ozet": "Lines with a synchronised decanter, separator and malaxer, processing 40 to 120 tonnes of olives per day.",
+      "giris": [
+        "Medium-scale olive oil plants come in four models, based on hourly and daily production capacity.",
+        "Kırmaksan Engineering is an authorised sales representative of the leading brands in this synchronised production technology, and provides after-sales maintenance, technical support and spare parts."
+      ],
+      "modeller": [
+        {
+          "ad": "40 tonnes/day",
+          "ozellik": "1,700 kg per hour",
+          "metin": "Installed with an Alfa Laval X4 decanter, an Alfa Laval 507 separator and a 4×800 kg malaxer.",
+          "_tr": {
+            "ad": "cab60000e6cb",
+            "ozellik": "894649c924af",
+            "metin": "6c5a013030e1"
+          }
+        },
+        {
+          "ad": "60 tonnes/day",
+          "ozellik": "2,500 kg per hour",
+          "metin": "Installed with an Alfa Laval X6 decanter, an Alfa Laval 510 separator and a 6×800 kg malaxer.",
+          "_tr": {
+            "ad": "74fd491a64bd",
+            "ozellik": "99a29e00da8a",
+            "metin": "a5029dbd3735"
+          }
+        },
+        {
+          "ad": "80 tonnes/day",
+          "ozellik": "3,300 kg per hour",
+          "metin": "Installed with an Alfa Laval Y8 decanter, an Alfa Laval 510 separator and a 4×800 kg malaxer.",
+          "_tr": {
+            "ad": "5925635a79c3",
+            "ozellik": "fa9b52a4b633",
+            "metin": "cfde09f16fb5"
+          }
+        },
+        {
+          "ad": "120 tonnes/day",
+          "ozellik": "5,000 kg per hour",
+          "metin": "Installed with an Alfa Laval Y8 decanter and an 8×800 kg malaxer.",
+          "_tr": {
+            "ad": "14d0310a3004",
+            "ozellik": "5b13c51de655",
+            "metin": "f6f223d495de"
+          }
+        }
+      ],
+      "parcalar": [
+        {
+          "ad": "Alfa Laval 507 Separator",
+          "_tr": {
+            "ad": "351c5210de5b"
+          }
+        },
+        {
+          "ad": "Vibrating Screen",
+          "_tr": {
+            "ad": "c65ea3684266"
+          }
+        },
+        {
+          "ad": "Alfa Laval X4 Decanter",
+          "_tr": {
+            "ad": "f13d09f65b4b"
+          }
+        },
+        {
+          "ad": "4×800 kg Malaxer",
+          "_tr": {
+            "ad": "de872b1f3f51"
+          }
+        },
+        {
+          "ad": "Crusher",
+          "_tr": {
+            "ad": "df279af5fff0"
+          }
+        },
+        {
+          "ad": "Crusher Elevator",
+          "_tr": {
+            "ad": "68e0595c5485"
+          }
+        },
+        {
+          "ad": "Olive Washing",
+          "_tr": {
+            "ad": "7b5682cc72cd"
+          }
+        },
+        {
+          "ad": "Olive Hopper, Conveyor Belt, Aspirator",
+          "_tr": {
+            "ad": "345d6a8e1d3d"
+          }
+        }
+      ],
+      "seo": {
+        "baslik": "Medium-Scale Plants: 40–120 Tonnes/Day",
+        "aciklama": "Medium-scale plant lines processing 40 to 120 tonnes of olives per day: efficient olive oil production with a synchronised decanter, separator and malaxer.",
+        "_tr": {
+          "baslik": "f0658d1b7d24",
+          "aciklama": "79e0be166c77"
+        }
+      },
+      "_tr": {
+        "ad": "1eac1209cc0c",
+        "ozellik": "7e4d0b0d9817",
+        "kisa": "8140a6f713ba",
+        "hakkinda": "0254878e9a93",
+        "ozet": "d7261b5f8d37",
+        "giris": "b0a0959c0d33"
+      }
+    },
+    {
+      "ad": "Large-Scale Plants",
+      "ozellik": "200 – 400 tonnes/day",
+      "kisa": "High-capacity industrial olive oil mills.",
+      "hakkinda": "About Large-Scale Plants",
+      "ozet": "High-capacity industrial olive oil mills processing 200 to 400 tonnes of olives per day.",
+      "giris": [
+        "Large-scale olive oil plants come in three models, based on daily production capacity.",
+        "Our lines consist of efficient, low-maintenance machines that work in coordination to extract olive oil. After installation, we also provide maintenance, technical support and spare parts."
+      ],
+      "modeller": [
+        {
+          "ad": "200 tonnes/day",
+          "ozellik": "8,300 kg per hour",
+          "metin": "Processes 8,300 kg of olives per hour, or 200 tonnes per day.",
+          "_tr": {
+            "ad": "ac93da71ed51",
+            "ozellik": "ab032d1c3614",
+            "metin": "e3fd7f2b1939"
+          }
+        },
+        {
+          "ad": "300 tonnes/day",
+          "ozellik": "12,500 kg per hour",
+          "metin": "Processes 12,500 kg of olives per hour, or 300 tonnes per day.",
+          "_tr": {
+            "ad": "1c28f4d7d2ba",
+            "ozellik": "bd14d595311c",
+            "metin": "6fd27c949f86"
+          }
+        },
+        {
+          "ad": "400 tonnes/day",
+          "ozellik": "16,600 kg per hour",
+          "metin": "Processes 16,600 kg of olives per hour, or 400 tonnes per day.",
+          "_tr": {
+            "ad": "86d82afdd04d",
+            "ozellik": "f8e1ebaa72fb",
+            "metin": "6575492c8d3c"
+          }
+        }
+      ],
+      "seo": {
+        "baslik": "Large-Scale Plants: 200–400 Tonnes/Day",
+        "aciklama": "Large-scale plant solutions processing 200 to 400 tonnes of olives per day: design and installation of high-capacity industrial olive oil mills.",
+        "_tr": {
+          "baslik": "5c1ad44ff191",
+          "aciklama": "1b97f9717fc3"
+        }
+      },
+      "_tr": {
+        "ad": "5889d008a168",
+        "ozellik": "2be891d4dbc6",
+        "kisa": "3534ab45cc2d",
+        "hakkinda": "74084588af54",
+        "ozet": "d7f061d6d668",
+        "giris": "faac1256e751"
+      }
+    },
+    {
+      "ad": "Pomace Plants",
+      "ozellik": "Second extraction",
+      "kisa": "Decanters that dewater pomace while recovering its oil.",
+      "hakkinda": "About Pomace Plants",
+      "ozet": "Decanters and pomace plant machinery that dewater the pomace in the second extraction while recovering its oil.",
+      "giris": [
+        "Pomace is a high-energy material used as solid and liquid fuel. Our engineering team installs the machinery needed to prepare and produce it at your plant.",
+        "We complete the drawings, manufacturing and installation around your production area and capacity, and provide maintenance, repair and authorised service afterwards."
+      ],
+      "secenek": {
+        "baslik": "Pomace Plant Equipment",
+        "liste": [
+          "Redler (drag chain) conveyors",
+          "Screw conveyors",
+          "Rotary drum pomace dryers",
+          "Drying boilers",
+          "Tanks"
+        ],
+        "_tr": {
+          "baslik": "c9a80011ac78",
+          "liste": "863bc238278b"
+        }
+      },
+      "modeller": [
+        {
+          "ad": "Alfa Laval X9T",
+          "ozellik": "Pomace decanter",
+          "metin": "High-yield decanter designed to dewater pomace and extract oil at the same time in the second extraction. The patented Direct Drive (DD) system maintains the balance between oil clarity and pomace dryness, and reduces power consumption and maintenance costs.",
+          "_tr": {
+            "ad": "94c957a8cb7d",
+            "ozellik": "4f0cc87ed1a0",
+            "metin": "643434810f5c"
+          }
+        },
+        {
+          "ad": "Alfa Laval X11T",
+          "ozellik": "Pomace decanter",
+          "metin": "High-yield decanter for the second extraction. Its special internal design minimises turbulence during centrifugation, with a focus on reliability, easy maintenance and quiet operation.",
+          "_tr": {
+            "ad": "f419971f1bd5",
+            "ozellik": "4f0cc87ed1a0",
+            "metin": "6b2608dff5e9"
+          }
+        }
+      ],
+      "seo": {
+        "baslik": "Pomace Plants and Pomace Decanters",
+        "aciklama": "Decanters and pomace plant machinery that dewater the pomace in the second extraction while recovering its oil; pomace plant installation.",
+        "_tr": {
+          "baslik": "249c648204fd",
+          "aciklama": "792c3fc408b6"
+        }
+      },
+      "_tr": {
+        "ad": "b825fb81c12b",
+        "ozellik": "f6edfde596f0",
+        "kisa": "2cbda84f024a",
+        "hakkinda": "90dc9907dff7",
+        "ozet": "4307d8bc0289",
+        "giris": "1bff41efeb03"
+      }
+    },
+    {
+      "ad": "Decanters",
+      "ozellik": "2-phase",
+      "kisa": "Centrifuge for high-yield 2-phase olive oil production.",
+      "hakkinda": "About Decanters",
+      "ozet": "The main machine that separates the oil, water and pomace in the olive paste by centrifugal force and determines the capacity of the line.",
+      "giris": [
+        "A decanter applies centrifugal force to separate the oil, water and pomace in the olive paste according to their densities. Olive paste is fed in continuously while oil comes out at the same time, which makes the decanter the key equipment that determines a mill's capacity.",
+        "Alongside Alfa Laval decanters, we offer the Adramis series, which we manufacture ourselves."
+      ],
+      "modeller": [
+        {
+          "ad": "Alfa Laval Sigma 6",
+          "ozellik": "2-phase",
+          "metin": "For high-yield 2-phase production, with twin motors and reverse feed. It recovers escaping oil and delivers clean oil with less temperature rise. 2-stage planetary gearbox and patented Direct Drive system.",
+          "_tr": {
+            "ad": "6fd4cd250707",
+            "ozellik": "a0140e596f99",
+            "metin": "e669f82ddf88"
+          }
+        },
+        {
+          "ad": "Alfa Laval X4",
+          "ozellik": "2- and 3-phase",
+          "metin": "Designed for high yield, reliability, easy maintenance and quiet operation. AISI 316 stainless steel, hinged top cover and overload protection system.",
+          "_tr": {
+            "ad": "19c51fcc10c2",
+            "ozellik": "af935c89a506",
+            "metin": "59242771d6a1"
+          }
+        },
+        {
+          "ad": "Alfa Laval Y8",
+          "ozellik": "2-phase",
+          "metin": "Compact and efficient for cost-effective operation. High yield in the first and second extraction, with tungsten wear protection and twin motors.",
+          "_tr": {
+            "ad": "3c39930c2779",
+            "ozellik": "a0140e596f99",
+            "metin": "1d8410c7e5a9"
+          }
+        },
+        {
+          "ad": "Alfa Laval X9T / X11T",
+          "ozellik": "Pomace",
+          "metin": "High-yield decanters designed to dewater pomace and extract its oil in the second extraction.",
+          "_tr": {
+            "ad": "a828280e28c7",
+            "ozellik": "aa8a997f474e",
+            "metin": "7adca89a6d87"
+          }
+        },
+        {
+          "ad": "Kırmaksan Adramis 10 / 10E",
+          "ozellik": "7.5 kW / 11 kW",
+          "metin": "Consists of a bowl and a screw rotating in the same direction at high speed, a gearbox and a body. Equipped with vibration and bearing temperature sensors, a safety pin in the gearbox and a speed control system.",
+          "_tr": {
+            "ad": "ea6b1bc40afa",
+            "ozellik": "0a46a4890b7b",
+            "metin": "cbf426265530"
+          }
+        }
+      ],
+      "detay": [
+        {
+          "baslik": "Advantages of the Decanter Centrifuge",
+          "paragraflar": [
+            "A decanter is a horizontal centrifuge that separates mixtures of solids and liquids with different specific gravities. Changes in operating conditions or in the product do not affect the result, so separation stays consistent and uniform.",
+            "Fast separation saves time, labour and energy. It is made of materials resistant to wear and rust, so it is suitable for the food industry, and it is easy to install and use."
+          ],
+          "_tr": {
+            "baslik": "6baeb9fea3cb",
+            "paragraflar": "6af34f0f6937"
+          }
+        },
+        {
+          "baslik": "Decanter Maintenance",
+          "paragraflar": [
+            "Olive paste left on the surfaces can ferment over time and cause bad odours. For this reason, the machine's parts should be removed, washed and dried before every season."
+          ],
+          "_tr": {
+            "baslik": "ba4bf13e359e",
+            "paragraflar": "832ec843f080"
+          }
+        }
+      ],
+      "seo": {
+        "baslik": "Decanter: 2-Phase Olive Oil Centrifuge",
+        "aciklama": "Decanter that separates the oil, water and pomace in olive paste by centrifugal force: the main machine of the line in high-yield 2-phase olive oil production.",
+        "_tr": {
+          "baslik": "129ce8d29fd3",
+          "aciklama": "8b9d442cf69a"
+        }
+      },
+      "_tr": {
+        "ad": "c5a767546602",
+        "ozellik": "a0140e596f99",
+        "kisa": "612aba4ab4cf",
+        "hakkinda": "c7526ffd47ea",
+        "ozet": "b25af254e272",
+        "giris": "fad4fddcee51"
+      }
+    },
+    {
+      "ad": "Separators",
+      "ozellik": "Clarification",
+      "kisa": "Clarifies the oil and recovers the oil left in the olive water.",
+      "hakkinda": "About Separators",
+      "ozet": "Alfa Laval separators that clarify olive oil and recover the residual oil in the olive water.",
+      "giris": [
+        "A separator is a machine that separates solids and liquids of different densities. In the olive oil industry, it removes the solids in the oil to obtain a purer, cleaner oil.",
+        "A bowl assembly rotating at high speed performs the centrifugal separation; even small molecules that cannot be separated under normal conditions are removed from the mixture."
+      ],
+      "ozellikler": [
+        "Bowl, discs, covers and pipes in stainless steel",
+        "Electronic speed counter, speed limit indicator and vibration sensor",
+        "CIP cleaning in place, without dismantling the machine",
+        "No water consumption other than operating water",
+        "Lower electricity consumption for the same oil output"
+      ],
+      "modeller": [
+        {
+          "ad": "Alfa Laval 507",
+          "ozellik": "UVPX",
+          "metin": "Separates two mixed, insoluble liquid phases while discharging the solids at intervals. Mostly used to clarify oil and to recover the oil in the olive water.",
+          "_tr": {
+            "ad": "c7b67d72c076",
+            "ozellik": "d737ddf7e80a",
+            "metin": "cc9d349f7898"
+          }
+        },
+        {
+          "ad": "Alfa Laval 510",
+          "ozellik": "UVPX",
+          "metin": "High separation efficiency, easy installation, convenient operation and fast service. Because the final purity of the oil depends on the last separator, it is an ideal choice for clarification.",
+          "_tr": {
+            "ad": "ee1084a3212f",
+            "ozellik": "d737ddf7e80a",
+            "metin": "914b5a64c889"
+          }
+        }
+      ],
+      "detay": [
+        {
+          "baslik": "How Does a Separator Work?",
+          "paragraflar": [
+            "The oil enters the rotating centrifuge bowl through a fixed inlet pipe and is gently accelerated in the distributor. Separation takes place between the discs: the oil phase moves towards the centre and flows out into the upper collection section, while water and heavy solids move towards the periphery.",
+            "Thanks to the bowl discharge system and pressure control, the oil can be extracted to the last drop. As separation takes place without adding water, no water-borne polluting waste is produced."
+          ],
+          "_tr": {
+            "baslik": "9aa996dd8cb1",
+            "paragraflar": "fd020acc0c89"
+          }
+        }
+      ],
+      "seo": {
+        "baslik": "Separator: Olive Oil Clarification",
+        "aciklama": "Alfa Laval separator solutions that clarify olive oil and recover the residual oil in the olive water, with installation and service support.",
+        "_tr": {
+          "baslik": "d75906e4fa76",
+          "aciklama": "15694ed6702f"
+        }
+      },
+      "_tr": {
+        "ad": "b767bc2c8aa4",
+        "ozellik": "79ed66e10d67",
+        "kisa": "d6ad2279926f",
+        "hakkinda": "2480b979e0b0",
+        "ozet": "3f9dbfb718f5",
+        "giris": "eb61004549bc",
+        "ozellikler": "8c2cfee0a931"
+      }
+    },
+    {
+      "ad": "Malaxers",
+      "ozellik": "2×350 – 8×800 kg",
+      "kisa": "Water-jacketed stainless steel kneading tanks.",
+      "hakkinda": "About Malaxers",
+      "ozet": "Water-jacketed tanks that knead the olive paste at a set temperature so that the oil is ready to separate.",
+      "giris": [
+        "The malaxer mixes the paste of free oil, olive juice, olive flesh and crushed stones, creating the conditions the oil needs to separate easily.",
+        "The number of tanks depends on production capacity and regional conditions. Each tank is driven by a constant-speed gearbox and contains a special internal screw that kneads the paste gently."
+      ],
+      "ozellikler": [
+        "Closed-circuit water jacket that keeps the paste at a set temperature",
+        "Water spray cleaning system for the inner surfaces",
+        "Sensors that prevent overflow",
+        "Entirely stainless steel",
+        "Main plant control panel mounted on the malaxer"
+      ],
+      "modeller": [
+        {
+          "ad": "2×350 kg Malaxer",
+          "ozellik": "3 kW",
+          "metin": "Two-tank malaxer for boutique plants.",
+          "_tr": {
+            "ad": "75a112e5109c",
+            "ozellik": "0318245795d2",
+            "metin": "8697c91fbed2"
+          }
+        },
+        {
+          "ad": "3×350 kg Malaxer",
+          "ozellik": "4.5 kW",
+          "metin": "Three-tank malaxer.",
+          "_tr": {
+            "ad": "a9f8983a5dca",
+            "ozellik": "cf3a1c04ba93",
+            "metin": "46433e07a423"
+          }
+        },
+        {
+          "ad": "4×350 kg Malaxer",
+          "ozellik": "6 kW",
+          "metin": "Four-tank malaxer.",
+          "_tr": {
+            "ad": "b2a1d1648ba3",
+            "ozellik": "f2a447e5f4ae",
+            "metin": "5b49cf978be6"
+          }
+        },
+        {
+          "ad": "4×800 kg Malaxer",
+          "ozellik": "Medium scale",
+          "metin": "Malaxer with four large tanks for medium-scale plants.",
+          "_tr": {
+            "ad": "de872b1f3f51",
+            "ozellik": "a48cc5910bba",
+            "metin": "2a525256e09b"
+          }
+        },
+        {
+          "ad": "6×800 kg Malaxer",
+          "ozellik": "8.8 kW",
+          "metin": "Six-tank malaxer.",
+          "_tr": {
+            "ad": "4b35fa2df91d",
+            "ozellik": "61b453fb762a",
+            "metin": "69d667f055ae"
+          }
+        },
+        {
+          "ad": "8×800 kg Malaxer",
+          "ozellik": "10.1 kW",
+          "metin": "Eight-tank malaxer.",
+          "_tr": {
+            "ad": "a9c7acbee069",
+            "ozellik": "894e2fde8299",
+            "metin": "05c7e6e0847e"
+          }
+        }
+      ],
+      "detay": [
+        {
+          "baslik": "Working Principle",
+          "paragraflar": [
+            "Olives broken in the crusher are carried by a screw conveyor to the malaxer's independent tanks. The internal screw kneads the paste for a set time until the oil is released.",
+            "When the paste is ready, the operator opens the butterfly valve under the tank and the paste flows to the screw conveyor below, then to the paste pump that feeds the decanter."
+          ],
+          "_tr": {
+            "baslik": "02d68645550d",
+            "paragraflar": "6c72cd869b85"
+          }
+        },
+        {
+          "baslik": "What Makes a Good Malaxer?",
+          "paragraflar": [
+            "The tanks should have glass covers, so that the paste does not come into contact with the outside environment and the oil does not pick up other flavours. Glass panels also make it easier to watch the oil collect and decide whether kneading is complete.",
+            "All equipment in direct contact with the olives should be stainless steel and easy to clean. This protects hygiene and extends the machine's service life."
+          ],
+          "_tr": {
+            "baslik": "9845b698c985",
+            "paragraflar": "a74e948566e8"
+          }
+        }
+      ],
+      "seo": {
+        "baslik": "Malaxer: Water-Jacketed Kneading Tanks",
+        "aciklama": "Water-jacketed stainless steel malaxer tanks that knead olive paste at a set temperature, with options from 2×350 kg to 8×800 kg.",
+        "_tr": {
+          "baslik": "0281cf5c2f0e",
+          "aciklama": "e1f148a9ec63"
+        }
+      },
+      "_tr": {
+        "ad": "bd5798d0e649",
+        "ozellik": "afdc172326d3",
+        "kisa": "b9b2c59adbbc",
+        "hakkinda": "7125d363926a",
+        "ozet": "fd13517c804e",
+        "giris": "cfdab2df01f7",
+        "ozellikler": "83be24326692"
+      }
+    },
+    {
+      "ad": "Crushers",
+      "ozellik": "22 – 45 kW",
+      "kisa": "Stainless steel crushers with four hammers and an interchangeable screen.",
+      "hakkinda": "About Crushers",
+      "ozet": "Stainless steel crushers with four hammers and an interchangeable screen that break olives down into a paste.",
+      "giris": [
+        "The crusher performs the first step in turning olives into oil: it breaks the olives down into a paste.",
+        "Fed from the centre, the olives are crushed against the screen by a four-armed hammer connected directly to the motor shaft. In case of overload, a safety sensor stops the feed line automatically."
+      ],
+      "secenek": {
+        "baslik": "Power Options",
+        "liste": [
+          "22 kW",
+          "34 kW",
+          "45 kW"
+        ],
+        "_tr": {
+          "baslik": "7c453d7a3b02",
+          "liste": "d5bd9b041ad2"
+        }
+      },
+      "ozellikler": [
+        "All stainless steel",
+        "Interchangeable fixed screen",
+        "4-hammer type",
+        "Easy maintenance",
+        "User-friendly"
+      ],
+      "seo": {
+        "baslik": "Olive Crusher: 22–45 kW Hammer Crushers",
+        "aciklama": "Stainless steel olive crushers with four hammers and an interchangeable screen that break olives down into a paste; 22 – 45 kW motor power.",
+        "_tr": {
+          "baslik": "b0f31a2b3918",
+          "aciklama": "8ae50b616eda"
+        }
+      },
+      "_tr": {
+        "ad": "e8ed43c9e5a9",
+        "ozellik": "44e96021e942",
+        "kisa": "02ef24376988",
+        "hakkinda": "624c4d1a45a0",
+        "ozet": "0c73f24b83e4",
+        "giris": "e3f974adade5",
+        "ozellikler": "9be8f8cfd8ee"
+      }
+    },
+    {
+      "ad": "Olive Washing",
+      "ozellik": "40 – 150 tonnes/day",
+      "kisa": "All stainless steel washing machines with leaf removal.",
+      "hakkinda": "About Olive Washing",
+      "ozet": "All stainless steel washing machines with leaf removal that clean olives of leaves, sand and soil.",
+      "giris": [
+        "A conveyor belt drops the olives into a tank filled with water. The lifting force of the pressurised water carries them along afloat and undamaged, while foreign matter heavier than olives sinks to the bottom of the tank.",
+        "The dirt that collects is removed by a screw conveyor, so the washing water stays clean. The crusher elevator then takes the washed olives to the next stage."
+      ],
+      "secenek": {
+        "baslik": "Capacity Options",
+        "liste": [
+          "40 tonnes/day",
+          "60 tonnes/day",
+          "80 tonnes/day",
+          "120 tonnes/day",
+          "150 tonnes/day"
+        ],
+        "_tr": {
+          "baslik": "6e295f415767",
+          "liste": "8083ee30aa51"
+        }
+      },
+      "ozellikler": [
+        "All stainless steel",
+        "Open-type stainless steel pump",
+        "Bottom cleaning valve",
+        "Dirt discharge screw",
+        "2 tonnes of washing water",
+        "Secondary fan and belt",
+        "Easy maintenance",
+        "User-friendly"
+      ],
+      "seo": {
+        "baslik": "Olive Washing Machine: 40–150 Tonnes/Day",
+        "aciklama": "All stainless steel olive washing machines with leaf removal that clean olives of leaves, sand and soil; 40 – 150 tonnes/day capacity.",
+        "_tr": {
+          "baslik": "63440a601469",
+          "aciklama": "cfc061a2ecef"
+        }
+      },
+      "_tr": {
+        "ad": "7b5682cc72cd",
+        "ozellik": "120920ab99e4",
+        "kisa": "b03409a265d8",
+        "hakkinda": "8e54a99dfedb",
+        "ozet": "e8d69917d3fd",
+        "giris": "8ad60fa2e3a3",
+        "ozellikler": "d67d961d4d07"
+      }
+    },
+    {
+      "ad": "Olive Colour Sorting",
+      "ozellik": "2 tonnes/hour · 12 outlets",
+      "kisa": "Turkish-made machine that sorts olives by colour, size and defects.",
+      "hakkinda": "About Olive Colour Sorting",
+      "ozet": "Turkish-made colour sorter, developed by Turkish engineers, that sorts olives by colour, size and defects.",
+      "giris": [
+        "The Kırmaksan olive colour sorter was developed entirely by Turkish engineers to meet the needs of the industry. Because it is made in Türkiye, it is more affordable than imported machines.",
+        "The V14 olive colour sorter processes 2 tonnes of olives per hour with 90% efficiency. The optical system separates olives of the colour you choose with compressed air and collects them in different tanks."
+      ],
+      "ozellikler": [
+        "2 tonnes per hour capacity",
+        "90% sorting efficiency",
+        "Optical colour sorting with compressed air separation",
+        "Separate tanks for the sorted olives",
+        "Process monitoring with a computer-connected camera"
+      ],
+      "seo": {
+        "baslik": "Olive Colour Sorting Machine: 2 Tonnes/Hour",
+        "aciklama": "Turkish-made colour sorter, developed by Turkish engineers, that sorts olives by colour, size and defects; 2 tonnes/hour capacity, 12 outlets.",
+        "_tr": {
+          "baslik": "1818a1a8e0ce",
+          "aciklama": "787e0c0c3e9c"
+        }
+      },
+      "_tr": {
+        "ad": "7f06fbefe086",
+        "ozellik": "bdb0091e22ed",
+        "kisa": "e87b4a0c878a",
+        "hakkinda": "27bfa5fa76c2",
+        "ozet": "0127af462db2",
+        "giris": "e171103429ca",
+        "ozellikler": "9db225346891"
+      }
+    }
+  ],
+  "seo": {
+    "baslik": "Olive Oil Plants and Machinery",
+    "aciklama": "Boutique, medium and large-scale olive oil plants and pomace plants; decanters, separators, malaxers, crushers, washing and colour sorting machines.",
+    "_tr": {
+      "baslik": "62b2036a4a12",
+      "aciklama": "a07848d0ec58"
+    }
+  }
+}

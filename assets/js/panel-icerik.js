@@ -283,7 +283,7 @@
     kirlet();
   });
 
-  /* Dil seçimi: sayfa başlığının altındaki Türkçe · Arapça · Yunanca seçimi bütün alanları o dile geçirir.
+  /* Dil seçimi: sayfa başlığının altındaki Türkçe · İngilizce · Arapça · Yunanca seçimi bütün alanları o dile geçirir.
      Öbür dillerin kutuları gizlenir ama formda kalır; kaydet hepsini birlikte gönderir. Seçim kayıttan
      sonra da kalır (sessionStorage); listeye yeni eklenen satır da seçili dilde açılır. */
   var etkinDil = 'tr';

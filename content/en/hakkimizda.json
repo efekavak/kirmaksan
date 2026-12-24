@@ -1,0 +1,118 @@
+{
+  "sayfa": {
+    "baslik": "About Us",
+    "metin": "Founded in Edremit in 2012, Kırmaksan builds, installs and supports the machinery of olive oil mills.",
+    "_tr": {
+      "baslik": "2ad05d384961",
+      "metin": "e7210a7a763e"
+    }
+  },
+  "hikaye": {
+    "baslik": "From 2012 to Today",
+    "paragraflar": [
+      "Kırmaksan was founded in 2012 in Edremit, Balıkesir, by Mechanical Engineer İlkan Kırdan. It started out as a project consultancy for the food production sector with a team of specialists.",
+      "Having come to know the problems and needs of the Turkish food industry at first hand, the company made new investments in 2016 and became the Turkish distributor of internationally recognised European machinery manufacturers.",
+      "Today our head office is in Edremit and our factory is in the Balıkesir 2nd Organised Industrial Zone, where we manufacture on 2,000 m² of indoor and 5,000 m² of outdoor space."
+    ],
+    "gorsel_alt": "Stainless steel body in production at the Kırmaksan factory",
+    "_tr": {
+      "baslik": "8827efecfdc0",
+      "paragraflar": "d1b4baa65f7c",
+      "gorsel_alt": "7508de7f9683"
+    }
+  },
+  "artilar": [
+    {
+      "metin": "Manufactured in our own factory",
+      "_tr": {
+        "metin": "ddb9f0c49cfb"
+      }
+    },
+    {
+      "metin": "One point of contact, from design to permits",
+      "_tr": {
+        "metin": "685cb66be7e4"
+      }
+    },
+    {
+      "metin": "50 kg/hour – 400 tonnes/day",
+      "_tr": {
+        "metin": "cdb9134f7cd2"
+      }
+    },
+    {
+      "metin": "Original spare parts",
+      "_tr": {
+        "metin": "7659ef8bdc9f"
+      }
+    }
+  ],
+  "misyon": {
+    "baslik": "Our Mission",
+    "metin": "With our dynamic, young and enterprising team, to manufacture, install and sell the machines used in olive and olive oil production according to each mill's needs, and to provide technical support alongside production.",
+    "_tr": {
+      "baslik": "d4750403341c",
+      "metin": "239f319df042"
+    }
+  },
+  "vizyon": {
+    "baslik": "Our Vision",
+    "metin": "To bring new technologies to mill machinery, to always put customer satisfaction first, and to create innovative products that make life easier while staying true to the values of people, science, labour and technology.",
+    "_tr": {
+      "baslik": "2bfeb0832850",
+      "metin": "1600a3dcfd52"
+    }
+  },
+  "fuar": {
+    "baslik": "Kırmaksan at Trade Fairs",
+    "gorseller": [
+      {
+        "alt": "Kırmaksan trade fair stand",
+        "_tr": {
+          "alt": "a2e694eca0aa"
+        }
+      },
+      {
+        "alt": "Kırmaksan trade fair stand",
+        "_tr": {
+          "alt": "a2e694eca0aa"
+        }
+      },
+      {
+        "alt": "Kırmaksan trade fair stand",
+        "_tr": {
+          "alt": "a2e694eca0aa"
+        }
+      },
+      {
+        "alt": "Kırmaksan trade fair stand",
+        "_tr": {
+          "alt": "a2e694eca0aa"
+        }
+      },
+      {
+        "alt": "Kırmaksan trade fair stand",
+        "_tr": {
+          "alt": "a2e694eca0aa"
+        }
+      },
+      {
+        "alt": "Kırmaksan trade fair stand",
+        "_tr": {
+          "alt": "a2e694eca0aa"
+        }
+      }
+    ],
+    "_tr": {
+      "baslik": "fd1eb3b323c0"
+    }
+  },
+  "seo": {
+    "baslik": "About Us: Kırmaksan, in Edremit Since 2012",
+    "aciklama": "Kırmaksan was founded in Edremit in 2012. We build and install olive oil mill machinery and provide technical support on site.",
+    "_tr": {
+      "baslik": "a16111368aa4",
+      "aciklama": "a86b747406df"
+    }
+  }
+}

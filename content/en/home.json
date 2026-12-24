@@ -1,0 +1,208 @@
+{
+  "hero": {
+    "baslik": "From Olive to Oil, One Continuous Line.",
+    "metin": "From boutique plants to 400 tonnes/day mills: design, installation and service from a single source.",
+    "alt": "Fresh olive oil flowing from the separators into a stainless steel vat",
+    "ikinci": {
+      "ad": "View Our Plants",
+      "_tr": {
+        "ad": "0a0f76ede108"
+      }
+    },
+    "_tr": {
+      "baslik": "8b850a6a6717",
+      "metin": "e1e8da1af38e",
+      "alt": "d25a59179477"
+    }
+  },
+  "hakkimizda": {
+    "baslik": "In the Capital of Olives Since 2012.",
+    "metin": "Kırmaksan was founded in Edremit in 2012 by Mechanical Engineer İlkan Kırdan. Today we build and install the continuous lines, washing and crushing machines, decanters and separators that olive oil mills need, and provide technical support for them.",
+    "gorsel_alt": "Olive oil machinery being built at the Kırmaksan factory",
+    "gorsel2_alt": "Olives moving along a conveyor belt",
+    "ozellikler": [
+      {
+        "ad": "Manufactured in our own factory",
+        "_tr": {
+          "ad": "ddb9f0c49cfb"
+        }
+      },
+      {
+        "ad": "One point of contact, from design to permits",
+        "_tr": {
+          "ad": "685cb66be7e4"
+        }
+      },
+      {
+        "ad": "50 kg/hour – 400 tonnes/day",
+        "_tr": {
+          "ad": "cdb9134f7cd2"
+        }
+      },
+      {
+        "ad": "Original spare parts",
+        "_tr": {
+          "ad": "7659ef8bdc9f"
+        }
+      }
+    ],
+    "buton": "About Us",
+    "_tr": {
+      "baslik": "61809f1c9f68",
+      "metin": "c27661b67caf",
+      "gorsel_alt": "2c87d21166d9",
+      "gorsel2_alt": "3126ed3c2693",
+      "buton": "2ad05d384961"
+    }
+  },
+  "hizmetler": {
+    "baslik": "With You from Design to Service.",
+    "liste": [
+      {
+        "ad": "Design",
+        "metin": "We plan the line together, based on your capacity and your space.",
+        "_tr": {
+          "ad": "4b279bfb1e56",
+          "metin": "ecf986e36e0c"
+        }
+      },
+      {
+        "ad": "Manufacturing and Installation",
+        "metin": "We build the machines at our factory in Balıkesir and install them on site.",
+        "_tr": {
+          "ad": "0445abdac1c1",
+          "metin": "a675e6714d21"
+        }
+      },
+      {
+        "ad": "Service",
+        "metin": "Pre-season maintenance and spare parts keep your line running.",
+        "_tr": {
+          "ad": "30691eb11389",
+          "metin": "6d296b58aad8"
+        }
+      }
+    ],
+    "_tr": {
+      "baslik": "ee9eda013810"
+    }
+  },
+  "rakamlar": {
+    "baslik": "Kırmaksan in Numbers",
+    "metin": "Founded in Edremit, Kırmaksan now manufactures at its 7,000 m² factory in the Balıkesir 2nd Organised Industrial Zone. Let's plan your line together around your capacity.",
+    "liste": [
+      {
+        "metin": "Founded in Edremit",
+        "_tr": {
+          "metin": "de6f7b42c5ad"
+        }
+      },
+      {
+        "ek": "m²",
+        "metin": "Factory area in the Balıkesir 2nd Organised Industrial Zone",
+        "_tr": {
+          "ek": "a643abca1128",
+          "metin": "889415dc09cb"
+        }
+      },
+      {
+        "ek": "tonnes/day",
+        "metin": "The largest plant size we offer",
+        "_tr": {
+          "ek": "0c7200bd3637",
+          "metin": "958c6f8f4878"
+        }
+      },
+      {
+        "ek": "outlets",
+        "metin": "On our Turkish-made colour sorter",
+        "_tr": {
+          "ek": "a20ed3f66da2",
+          "metin": "1b053abe7a46"
+        }
+      }
+    ],
+    "_tr": {
+      "baslik": "18512fa5534c",
+      "metin": "762e4858b14d"
+    }
+  },
+  "blog": {
+    "baslik": "From Our Blog",
+    "metin": "Guides on setting up olive oil mills, machinery and production.",
+    "_tr": {
+      "baslik": "00fdc8d7d715",
+      "metin": "6263ab4a7d8e"
+    }
+  },
+  "sss": {
+    "baslik": "Frequently Asked Questions",
+    "metin": "The most common questions about Kırmaksan, our machines, plant capacities and service.",
+    "tel_metin": "Couldn't find your answer? Call us.",
+    "sorular": [
+      {
+        "soru": "When and where was Kırmaksan founded?",
+        "cevap": "Kırmaksan was founded in 2012 by Mechanical Engineer İlkan Kırdan in Edremit, Balıkesir, the capital of olives.",
+        "_tr": {
+          "soru": "e2ce87bd1c5b",
+          "cevap": "2ac030de9031"
+        }
+      },
+      {
+        "soru": "Which machines do you manufacture?",
+        "cevap": "For olive and olive oil mills we manufacture continuous lines, washing machines, crushers, malaxers, decanters, separators, screw conveyors and an olive colour sorting machine.",
+        "_tr": {
+          "soru": "5c74cf517a44",
+          "cevap": "3a2600a2dc34"
+        }
+      },
+      {
+        "soru": "What plant capacities do you install?",
+        "cevap": "We offer 50 – 850 kg/hour for boutique plants, 40 – 120 tonnes/day for medium-scale plants and 200 – 400 tonnes/day for large-scale plants. We also provide solutions for pomace plants.",
+        "_tr": {
+          "soru": "bdcb26e8453e",
+          "cevap": "be7562a3216f"
+        }
+      },
+      {
+        "soru": "Do you also design the mill building?",
+        "cevap": "Yes. The architectural drawings for food processing buildings are prepared by our in-house architects and engineers, and we also handle permit applications.",
+        "_tr": {
+          "soru": "47e4cdc64639",
+          "cevap": "0c1a55327766"
+        }
+      },
+      {
+        "soru": "Do you provide service after installation?",
+        "cevap": "For every product we sell and install, we provide installation, training, staff assignment, preventive and corrective maintenance, and spare parts support. We use original spare parts.",
+        "_tr": {
+          "soru": "96fe44de98af",
+          "cevap": "d7ae370e6a69"
+        }
+      }
+    ],
+    "_tr": {
+      "baslik": "95aba05f6dc3",
+      "metin": "33e9c5733a3d",
+      "tel_metin": "bf8f29de4dbf"
+    }
+  },
+  "dunya": {
+    "baslik": "Contact",
+    "metin": "Wherever you want to set up your line, contact us for design, installation and service.",
+    "buton": "Contact Us",
+    "_tr": {
+      "baslik": "6cdb7124d4f3",
+      "metin": "3769e7c3772f",
+      "buton": "7e6ec54c1d60"
+    }
+  },
+  "seo": {
+    "baslik": "Kırmaksan | Olive Oil Mill Machinery and Installation",
+    "aciklama": "From boutique plants to 400 tonnes/day olive oil mills: decanters, separators, malaxers, design, installation and service. In Edremit since 2012.",
+    "_tr": {
+      "baslik": "6e7646abb5a4",
+      "aciklama": "ebebe046fed3"
+    }
+  }
+}

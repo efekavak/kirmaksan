@@ -18,7 +18,7 @@ foreach (panel_moduller() as $kod => $m) {
 
 $temeller = [
     ['fi-check', 'Kaydet ve yayın', 'Kaydettiğiniz değişiklik hemen sitede görünür. Bir değişiklik yaptığınızda ekranın altında “Kaydedilmemiş değişiklikler var” çubuğu çıkar; Kaydet ile yayına alır, Vazgeç ile geri alırsınız. Klavyede Ctrl+S (Mac’te Cmd+S) de kaydeder.'],
-    ['fi-globe', 'Üç dil', 'Metin alanlarının üstünde TR · AR · GR düğmeleri vardır. Türkçe yazıp kaydedin, sonra AR ya da GR’ye geçip çeviriyi yazın. Çevirisi boş olan alan o dilde Türkçesiyle görünür. Türkçe metni değiştirirseniz çeviri yerinde kalır ama düğmenin yanında uyarı noktası çıkar ve Özet’te “Türkçesi değişen çeviri” olarak listelenir.'],
+    ['fi-globe', 'Dört dil', 'Metin alanlarının üstünde TR · EN · AR · GR düğmeleri vardır. Türkçe yazıp kaydedin, sonra EN, AR ya da GR’ye geçip çeviriyi yazın. Çevirisi boş olan alan o dilde Türkçesiyle görünür. Türkçe metni değiştirirseniz çeviri yerinde kalır ama düğmenin yanında uyarı noktası çıkar ve Özet’te “Türkçesi değişen çeviri” olarak listelenir.'],
     ['fi-clock', 'Otomatik saklama', 'Yazarken birkaç saniyede bir kaydedilmemiş hâliniz sunucuda saklanır (siteye gitmez). Tarayıcı kapanırsa ekrana döndüğünüzde “Geri yükle” sorulur.'],
     ['fi-time-past', 'Geçmiş', 'Her düzenleme ekranının Yayınla kutusunda “Geçmiş” bağlantısı vardır: eski hâlleri alan alan görür, istediğinize tek tıkla dönersiniz. Dönüş de geçmişe eklenir.'],
     ['fi-trash', 'Silme', 'Silinen blog yazısı, mesaj ve görsel 30 gün Site Ayarları › Çöp Kutusu’nda durur; oradan geri gelir. Silme düğmeleri iki kez tıklama ister.'],
@@ -28,7 +28,7 @@ $temeller = [
 ];
 $sorular = [
     ['Kaydettim ama sitede göremiyorum.', 'Önce sayfayı yenileyin (tarayıcı eski hâli gösteriyor olabilir). Ürünse durumunun “Taslak” olmadığını, blog yazısıysa tarihinin bugünden ileri olmadığını kontrol edin.'],
-    ['Arapça ya da Yunanca sayfada Türkçe metin görünüyor.', 'O alanın çevirisi boş. Alanın üstündeki AR ya da GR düğmesine geçip çeviriyi yazın ve kaydedin. Kutunun altında Türkçe kaynak metin gösterilir.'],
+    ['İngilizce, Arapça ya da Yunanca sayfada Türkçe metin görünüyor.', 'O alanın çevirisi boş. Alanın üstündeki EN, AR ya da GR düğmesine geçip çeviriyi yazın ve kaydedin. Kutunun altında Türkçe kaynak metin gösterilir.'],
     ['Yanlışlıkla bir şeyi değiştirdim ya da sildim.', 'Değiştirdiğiniz ekranın “Geçmiş” bağlantısından eski hâline dönün. Yazı, mesaj ya da görsel sildiyseniz Site Ayarları › Çöp Kutusu’ndan geri yükleyin.'],
     ['Görsel yüklenmiyor.', 'JPG, PNG ya da WEBP olmalı, en fazla 8 MB ve en az 200 x 200 piksel. Güvenlik nedeniyle SVG kabul edilmez. Her görselin açıklamasını (alt metin) yazmanız istenir.'],
     ['Blog yazısı eklemek istiyorum.', 'Blog ekranında “Yeni yazı”ya basın; başlığı ve metni yazın, kapak görselini seçin. “Taslak olarak kaydet” sitede göstermez, “Önizle” yeni sekmede gösterir, “Yayınla” Blog sayfasına koyar. Tarihi ileri bir güne alırsanız yazı o gün kendiliğinden yayına girer.'],
