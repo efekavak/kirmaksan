@@ -34,12 +34,6 @@ $sb = [
     'baslik' => ic('iletisim', 'sayfa.baslik'),
     'metin'  => ic('iletisim', 'sayfa.metin'),
 ];
-$kanallar = [
-    ['Telefon',  'tel:' . SITE['tel_href'], SITE['tel']],
-    ['WhatsApp / Viber', 'https://wa.me/' . SITE['wa_href'], SITE['wa']],
-    ['E-posta', 'mailto:' . SITE['eposta'], SITE['eposta']],
-];
-foreach (ADRESLER as $a) $kanallar[] = [$a['ad'], 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode($a['metin']), $a['metin']];
 $hata = fn(string $k): string => isset($hatalar[$k]) ? '<span class="frm__hata" role="alert">' . e($hatalar[$k]) . '</span>' : '';
 ?>
 
@@ -48,11 +42,9 @@ $hata = fn(string $k): string => isset($hatalar[$k]) ? '<span class="frm__hata" 
 
   <section class="ic-sec" aria-label="İletişim bilgileri ve form">
     <div class="container ilt">
-      <dl class="ilt__bilgi">
-        <?php foreach ($kanallar as [$ad, $h, $deger]): ?>
-          <div><dt><?= e($ad) ?></dt><dd><a href="<?= e($h) ?>"<?= str_starts_with($h, 'http') ? ' target="_blank" rel="noopener"' : '' ?>><?= e($deger) ?></a></dd></div>
-        <?php endforeach; ?>
-      </dl>
+      <div class="ilt__bilgi">
+        <?php require __DIR__ . '/../includes/iletisim-satirlar.php'; ?>
+      </div>
 
       <div class="ilt__form" id="form">
         <?php if ($gonderildi): ?>
@@ -76,6 +68,12 @@ $hata = fn(string $k): string => isset($hatalar[$k]) ? '<span class="frm__hata" 
           </form>
         <?php endif; ?>
       </div>
+    </div>
+  </section>
+
+  <section class="ilt__harita" aria-label="Fabrika konumu">
+    <div class="container">
+      <?php require __DIR__ . '/../includes/iletisim-harita.php'; ?>
     </div>
   </section>
 </main>

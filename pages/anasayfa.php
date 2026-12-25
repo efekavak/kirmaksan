@@ -28,12 +28,30 @@ foreach ($makineler['urunler'] as $u) {
 
 <main id="icerik">
 
-  <?php /* ---------- Hero: tam ekran tek parça video, başlık dikeyde ortada, soldan hafif siyah gradyan ---------- */ ?>
-  <section class="hero" aria-label="Kırmaksan">
-    <div class="hero__frame">
-      <div class="hero__media is-active">
-        <video src="<?= asset(HERO['video']) ?>" poster="<?= asset(HERO['poster']) ?>" autoplay muted loop playsinline preload="auto" aria-label="<?= e(HERO['alt']) ?>"></video>
-      </div>
+  <?php /* ---------- Hero (Arda 2026-12-25, samsuncimdunyasi.com düzeni): başlık, metin ve butonlar sabit, alta yaslı;
+           altta sekme şeridi. Sekmenin çizgisi dolunca arka plan sıradaki görsele geçer: ilk sekme hero videosu,
+           diğerleri makine görselleri (assets/img/makine, 1600×900). ---------- */
+  $ikinciYol = str_starts_with(HERO['ikinci']['yol'], '/#') ? substr(HERO['ikinci']['yol'], 1) : url(HERO['ikinci']['yol']);
+  $heroSlayt = [['ad' => 'Zeytinyağı Tesisleri', 'video' => HERO['video'], 'poster' => HERO['poster'], 'alt' => HERO['alt']]];
+  foreach (['dekantor', 'separator', 'malaksor', 'renk-ayirma'] as $k) {
+      foreach ($makineler['urunler'] as $u) {
+          if (basename($u['yol']) === $k && is_file(MK_ROOT . "/assets/img/makine/$k.webp")) {
+              $heroSlayt[] = ['ad' => $u['ad'], 'gorsel' => "assets/img/makine/$k.webp", 'alt' => $u['ad']];
+          }
+      }
+  }
+  ?>
+  <section class="hero" aria-label="Kırmaksan" data-hero>
+    <div class="hero__frame" data-hero-frame>
+      <?php foreach ($heroSlayt as $i => $sl): ?>
+        <div class="hero__media<?= $i === 0 ? ' is-active' : '' ?>" id="hero-slayt-<?= $i ?>" role="tabpanel" aria-labelledby="hero-sekme-<?= $i ?>" data-hero-slide<?= $i ? ' aria-hidden="true"' : '' ?>>
+          <?php if (!empty($sl['video'])): ?>
+            <video src="<?= asset($sl['video']) ?>" poster="<?= asset($sl['poster']) ?>" muted playsinline preload="auto" aria-label="<?= e($sl['alt']) ?>"></video>
+          <?php else: ?>
+            <img data-src="<?= asset($sl['gorsel']) ?>" alt="<?= e($sl['alt']) ?>" width="1600" height="900" decoding="async">
+          <?php endif; ?>
+        </div>
+      <?php endforeach; ?>
     </div>
 
     <div class="container hero__inner">
@@ -41,7 +59,15 @@ foreach ($makineler['urunler'] as $u) {
       <p class="hero__lead"><?= e(HERO['metin']) ?></p>
       <div class="hero__ctas">
         <a class="btn btn--light" href="#iletisim">Teklif Al<?= ico('ok', 18) ?></a>
-        <a class="btn btn--ghost" href="<?= str_starts_with(HERO['ikinci']['yol'], '/#') ? e(substr(HERO['ikinci']['yol'], 1)) : url(HERO['ikinci']['yol']) ?>"><?= e(HERO['ikinci']['ad']) ?></a>
+        <a class="btn btn--ghost" href="<?= e($ikinciYol) ?>"><?= e(HERO['ikinci']['ad']) ?></a>
+      </div>
+    </div>
+
+    <div class="container hero__bottom">
+      <div class="hero__tabs" role="tablist" aria-label="Ürünler" style="--n: <?= count($heroSlayt) ?>">
+        <?php foreach ($heroSlayt as $i => $sl): ?>
+          <button type="button" class="hero__tab<?= $i === 0 ? ' is-active' : '' ?>" id="hero-sekme-<?= $i ?>" role="tab" aria-controls="hero-slayt-<?= $i ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" data-hero-tab><span class="hero__tab-bar"><i></i></span><span class="hero__tab-name"><?= e($sl['ad']) ?></span></button>
+        <?php endforeach; ?>
       </div>
     </div>
   </section>
@@ -65,7 +91,7 @@ foreach ($makineler['urunler'] as $u) {
     </div>
 
     <div class="container">
-      <ul class="feats feats--izgara" aria-label="Öne çıkan özellikler">
+      <ul class="feats feats--izgara feats--koyu" aria-label="Öne çıkan özellikler">
         <?php foreach (HK_OZELLIK as $i => $o): ?>
           <li class="feats__item" data-reveal style="--d: <?= min($i, 4) * 80 ?>ms">
             <span class="feats__ikon"><?= ikon($o['ikon'] ?? 'tik') ?></span>
@@ -135,7 +161,10 @@ foreach ($makineler['urunler'] as $u) {
     <div class="container faq__grid">
       <div class="faq__head">
         <?= bolum_bas((string) ic('home', 'sss.baslik'), 'sss-baslik', (string) ic('home', 'sss.metin')) ?>
-        <p class="faq__more" data-reveal><?= e((string) ic('home', 'sss.tel_metin')) ?> <a href="tel:<?= SITE['tel_href'] ?>"><?= e(SITE['tel']) ?></a></p>
+        <div class="faq__more" data-reveal>
+          <p><?= e((string) ic('home', 'sss.tel_metin')) ?></p>
+          <a class="btn btn--dark" href="tel:<?= SITE['tel_href'] ?>"><?= ico('telefon', 18) ?><span><?= e(SITE['tel']) ?></span></a>
+        </div>
       </div>
       <div class="faq__list">
         <?php foreach (SSS as $i => $s): ?>
@@ -153,21 +182,15 @@ foreach ($makineler['urunler'] as $u) {
     <script type="application/ld+json"><?= json_encode(['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => array_map(fn($s) => ['@type' => 'Question', 'name' => $s['soru'], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $s['cevap']]], SSS)], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) ?></script>
   </section>
 
-  <?php /* ---------- İletişim: solda kırmızı ana blok, sağda dört sade blok ---------- */ ?>
-  <section class="contact" id="iletisim" aria-labelledby="iletisim-baslik">
-    <div class="container contact__grid" data-reveal>
-      <div class="contact__ana">
-        <div>
-          <h2 class="s-title" id="iletisim-baslik"><?= e((string) ic('home', 'dunya.baslik')) ?></h2>
-          <p class="s-lead"><?= e((string) ic('home', 'dunya.metin')) ?></p>
-        </div>
-        <a class="btn" href="<?= e(wa_bag('Merhaba, teklif almak istiyorum.')) ?>" target="_blank" rel="noopener">Teklif Al</a>
+  <?php /* ---------- İletişim (Arda 2026-12-25, samsuncimdunyasi.com düzeni): solda başlık ve satır satır kanallar,
+           sağda fabrika haritası + yol tarifi kartı. Satırlar: includes/iletisim-satirlar.php ---------- */ ?>
+  <section class="contact sec--grey" id="iletisim" aria-labelledby="iletisim-baslik">
+    <div class="container ctc">
+      <div class="ctc__info">
+        <?= bolum_bas((string) ic('home', 'dunya.baslik'), 'iletisim-baslik', (string) ic('home', 'dunya.metin')) ?>
+        <?php require __DIR__ . '/../includes/iletisim-satirlar.php'; ?>
       </div>
-      <a class="contact__blok" href="tel:<?= SITE['tel_href'] ?>"><small>Telefon</small><strong><?= e(SITE['tel']) ?></strong></a>
-      <a class="contact__blok" href="mailto:<?= e(SITE['eposta']) ?>"><small>E-posta</small><strong><?= e(SITE['eposta']) ?></strong></a>
-      <?php foreach (ADRESLER as $a): ?>
-        <a class="contact__blok" href="https://www.google.com/maps/dir/?api=1&destination=<?= rawurlencode($a['metin']) ?>" target="_blank" rel="noopener"><small><?= e($a['ad']) ?></small><strong><?= e($a['metin']) ?></strong></a>
-      <?php endforeach; ?>
+      <?php require __DIR__ . '/../includes/iletisim-harita.php'; ?>
     </div>
   </section>
 
